@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2019-11-26_elasticsearch-index-management/" />
   <link rel="canonical" href="https://chamila.dev/blog/2019-11-26_elasticsearch-index-management/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "ElasticSearch Index Management",
       "description" : "A few tricks to manage data in an ElasticSearch cluster",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2019",
       "datePublished": "2019-11-26 22:03:00 \u002b1300 NZDT",
       "dateModified" : "2019-11-26 22:03:00 \u002b1300 NZDT",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,80 +101,108 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/k8s/">K8s</a></li>
+        
+        <li><a href="/tags/logging/">Logging</a></li>
+        
+        <li><a href="/tags/elasticsearch/">ElasticSearch</a></li>
+        
+        <li><a href="/tags/logstash/">Logstash</a></li>
+        
+        <li><a href="/tags/log-aggregation/">Log aggregation</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">ElasticSearch Index Management</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2019-11-26 22:03:00 NZDT">
-                26 Nov 2019
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~9 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">ElasticSearch Index Management</h1>
+
+      
+      <p class="post-description">A few tricks to manage data in an ElasticSearch cluster</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2019-11-26">
+          26 November 2019
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>9 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#segregating-data-into-indices">Segregating Data into Indices</a></li>
-    <li><a href="#automating-data-retention-policies">Automating Data Retention Policies</a></li>
-    <li><a href="#explicit-vs-dynamic-mapping">Explicit vs Dynamic Mapping</a></li>
-    <li><a href="#managing-the-query-load">Managing the Query Load</a>
+    <li>
       <ul>
-        <li><a href="#automated-index-pattern-creation">Automated Index Pattern Creation</a></li>
+        <li><a href="#segregating-data-into-indices">Segregating Data into Indices</a></li>
+        <li><a href="#automating-data-retention-policies">Automating Data Retention Policies</a></li>
+        <li><a href="#explicit-vs-dynamic-mapping">Explicit vs Dynamic Mapping</a></li>
+        <li><a href="#managing-the-query-load">Managing the Query Load</a>
+          <ul>
+            <li><a href="#automated-index-pattern-creation">Automated Index Pattern Creation</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2019-11-26_elasticsearch-index-management_01.jpeg"><figcaption>
-      <h4>The comms tower on top of Riverston, Sri Lanka</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#segregating-data-into-indices">Segregating Data into Indices</a></li>
+        <li><a href="#automating-data-retention-policies">Automating Data Retention Policies</a></li>
+        <li><a href="#explicit-vs-dynamic-mapping">Explicit vs Dynamic Mapping</a></li>
+        <li><a href="#managing-the-query-load">Managing the Query Load</a>
+          <ul>
+            <li><a href="#automated-index-pattern-creation">Automated Index Pattern Creation</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2019-11-26_elasticsearch-index-management_01.jpeg"><figcaption>
+			<h4>The comms tower on top of Riverston, Sri Lanka</h4>
+		</figcaption>
 </figure>
 
 <p>As the series on ElasticSearch deployment management in K8s is complete, I thought of writing down some of the Index Management tasks that I had to implement in order to reduce the manual work involved in cluster maintenance.</p>
 <blockquote>
-<p>Following is the series of posts on ElasticSearch on K8s.</p></blockquote>
+<p>Following is the series of posts on ElasticSearch on K8s.</p>
+</blockquote>
 <ol>
 <li><a href="/elasticsearch-on-k8s-01-basic-design-ecfdaccbb63a">ElasticSearch on K8s: 01 — Basic Design</a></li>
 <li><a href="/post/2019-09-21_elasticsearch-on-k8s-02log-collection-with-filebeat/">ElasticSearch on K8s: 02 — Log Collection with Filebeat</a></li>
@@ -183,7 +233,7 @@
 <p>With these behaviors in mind, we can start implementing a data retention policy to define what the time period should be within which data will be available for querying. Any indices that fall out of this window can be safely deleted. Deleting these &ldquo;unwanted&rdquo; indices will free up memory that will have to be committed to keep shards running, and it will also reduce the number of query threads spawned for a query with an unsafe index pattern.</p>
 <p>We can decide on a number of days for an index to be active. After this count is passed for each index, they should be deleted. ElasticSearch has a function named <strong>Index Lifecycle Managmenet Policy</strong> that makes it easier to write down policies like these and have them enforced automatically.</p>
 <p>For an example, we can define an ILM policy to delete any matching index older than 30 days.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -XPUT -H <span style="color:#a6e3a1">&#34;Content-Type: application/json&#34;</span> <span style="color:#a6e3a1">&#34;http://elasticsearch:9200/_ilm/policy/delete_after_30d&#34;</span> -d<span style="color:#a6e3a1">&#39;
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -XPUT -H <span style="color:#a6e3a1">&#34;Content-Type: application/json&#34;</span> <span style="color:#a6e3a1">&#34;http://elasticsearch:9200/_ilm/policy/delete_after_30d&#34;</span> -d<span style="color:#a6e3a1">&#39;
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e3a1">{
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e3a1">  &#34;policy&#34;: {
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e3a1">    &#34;phases&#34;: {
@@ -199,7 +249,7 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e3a1">&#39;</span>
 </span></span></code></pre></div><p>Now the policy is defined, however it&rsquo;s not enforced on any index. To do that, the newly created policy has to be associated to an <em>Index Template</em>. An Index Template is a collection of settings applied to an index when it&rsquo;s created. Which template to be applied for a newly created index depends on the name of the index and the <code>index_patterns</code> specified on the templates. This means, zero or more templates could be potentially applied for an index.</p>
 <p>For an example, if we want the above policy to be applied to any index with name that matches with <code>logstash-*</code>, we can define the following index template.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -XPUT -H <span style="color:#a6e3a1">&#34;Content-Type: application/json&#34;</span> <span style="color:#a6e3a1">&#34;http://elasticsearch:9200/_template/logstash_ilm&#34;</span> -d<span style="color:#a6e3a1">&#39;
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -XPUT -H <span style="color:#a6e3a1">&#34;Content-Type: application/json&#34;</span> <span style="color:#a6e3a1">&#34;http://elasticsearch:9200/_template/logstash_ilm&#34;</span> -d<span style="color:#a6e3a1">&#39;
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e3a1">{
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e3a1">  &#34;order&#34;: 10,
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e3a1">  &#34;index_patterns&#34;: [
@@ -218,7 +268,8 @@
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e3a1">&#39;</span>
 </span></span></code></pre></div><p>The ILM policy defined above will start getting applied to indices created after creating the above index template, with a matching name that starts with <code>logstash-</code>.</p>
 <blockquote>
-<p>If an ILM policy is changed later (ex: changing the number of days before the index is deleted), the changes will be applied immediately to all the indices the particular ILM policy is applied to.</p></blockquote>
+<p>If an ILM policy is changed later (ex: changing the number of days before the index is deleted), the changes will be applied immediately to all the indices the particular ILM policy is applied to.</p>
+</blockquote>
 <p>For an index that an ILM policy is applied to, the current <strong>phase</strong> and the time that the index will go into the next phase can be checked from the index metadata.</p>
 <p>As mentioned above, separating data into daily indices can be useful in index management policies. If such a separation is not made, efficiently deleting outdated data will become complex, as parts of indices will contain outdated data while other parts may have active and relevant data.</p>
 <h2 id="explicit-vs-dynamic-mapping">Explicit vs Dynamic Mapping</h2>
@@ -254,48 +305,61 @@ curl -XPOST -H &#34;Content-type: application/json&#34; -H &#34;kbn-xsrf: kibana
 &#39;
 </code></pre><p>The above two API calls creates an index pattern and marks it as the default one.</p>
 <blockquote>
-<p>Marking an index pattern as default saves the user from an astonishing level frustration when it comes to querying on Kibana.</p></blockquote>
+<p>Marking an index pattern as default saves the user from an astonishing level frustration when it comes to querying on Kibana.</p>
+</blockquote>
 <p>These two API calls can be configured to run once each day at the start of the day (ex: using a K8s <code>CronJob</code>). That should take care of the mundane task of creating efficient index patterns.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2019-11-25_elasticsearch-on-k8s-05---visualization-and-production-readying/">&lt; ElasticSearch on K8s: 05 - Visualization and Production Readying</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2019-11-27_authentication-and-authorization-for-elasticsearch-01---a-blueprint-for-multi-tenant-sso/">Authentication and Authorization for ElasticSearch: 01 - A Blueprint for Multi-tenant SSO &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2019-11-25_elasticsearch-on-k8s-05---visualization-and-production-readying/">ElasticSearch on K8s: 05 - Visualization and Production Readying</a>
+            
+            <p>Visualization and Production Tweaks</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2019-11-23_elasticsearch-on-k8s-04---log-storage-and-search-with-elasticsearch/">ElasticSearch on K8s: 04 - Log Storage and Search with ElasticSearch</a>
+            
+            <p>Log storage with ElasticSearch</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2019-11-22_elasticsearch-on-k8s-03-log-enrichment-with-logstash/">ElasticSearch on K8s: 03 - Log Enrichment with Logstash</a>
+            
+            <p>Log enrichment</p>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2019-11-25_elasticsearch-on-k8s-05---visualization-and-production-readying/">ElasticSearch on K8s: 05 - Visualization and Production Readying</a></li>
-    
-    <li><a href="/blog/2019-11-23_elasticsearch-on-k8s-04---log-storage-and-search-with-elasticsearch/">ElasticSearch on K8s: 04 - Log Storage and Search with ElasticSearch</a></li>
-    
-    <li><a href="/blog/2019-11-22_elasticsearch-on-k8s-03-log-enrichment-with-logstash/">ElasticSearch on K8s: 03 - Log Enrichment with Logstash</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2019-11-25_elasticsearch-on-k8s-05---visualization-and-production-readying/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">ElasticSearch on K8s: 05 - Visualization and Production Readying</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2019-11-27_authentication-and-authorization-for-elasticsearch-01---a-blueprint-for-multi-tenant-sso/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Authentication and Authorization for ElasticSearch: 01 - A Blueprint for Multi-tenant SSO</span>
+      </a>
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -310,16 +374,11 @@ curl -XPOST -H &#34;Content-type: application/json&#34; -H &#34;kbn-xsrf: kibana
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -335,7 +394,6 @@ curl -XPOST -H &#34;Content-type: application/json&#34; -H &#34;kbn-xsrf: kibana
 </script>
 
   
-
 </body>
 
 </html>

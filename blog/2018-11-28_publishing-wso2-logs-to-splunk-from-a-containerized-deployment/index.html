@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2018-11-28_publishing-wso2-logs-to-splunk-from-a-containerized-deployment/" />
   <link rel="canonical" href="https://chamila.dev/blog/2018-11-28_publishing-wso2-logs-to-splunk-from-a-containerized-deployment/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Publishing WSO2 Logs to Splunk from a Containerized Deployment",
       "description" : "\u003ch4 id=\u0022or-how-to-publish-to-splunk-from-any-docker-environment\u0022\u003eOr how to publish to Splunk from any Docker environment\u003c\/h4\u003e\n\u003cp\u003eWSO2 products follow a standard structure when it comes to configuration, data, artifacts, and logging. Configuration files are found in \u0026lt;CARBON_HOME\u0026gt;\/repository\/conf folder, data in \u0026lt;CARBON_HOME\u0026gt;\/repository\/data, artifacts in \u0026lt;CARBON_HOME\u0026gt;\/repository\/deployment (or in \u0026lt;CARBON_HOME\u0026gt;\/repository\/tenants folder if you’re in to multi-tenancy). All the log files are written into \u0026lt;CARBON_HOME\u0026gt;\/repository\/logs folder.\u003c\/p\u003e\n\u003ch4 id=\u0022log-aggregation\u0022\u003eLog Aggregation\u003c\/h4\u003e\n\u003cp\u003eAll log events are output as entries to files through Log4J. Because of this, when it’s time to attach WSO2 logging to a log aggregator, it’s a matter of incorporating a tailing file reader agent and directing it towards \u0026lt;CARBON_HOME\u0026gt;\/repository\/logs folder. For an example, for ELK this could be something like \u003cstrong\u003eFileBeat\u003c\/strong\u003e.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2018",
       "datePublished": "2018-11-28 09:51:30.307 \u002b0000 UTC",
       "dateModified" : "2018-11-28 09:51:30.307 \u002b0000 UTC",
@@ -45,6 +45,7 @@ All log events are output as entries to files through Log4J. Because of this, wh
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -68,10 +69,31 @@ All log events are output as entries to files through Log4J. Because of this, wh
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -82,74 +104,99 @@ All log events are output as entries to files through Log4J. Because of this, wh
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/docker/">Docker</a></li>
+        
+        <li><a href="/tags/aws-ecs/">Aws Ecs</a></li>
+        
+        <li><a href="/tags/wso2/">Wso2</a></li>
+        
+        <li><a href="/tags/log-analysis/">Log Analysis</a></li>
+        
+        <li><a href="/tags/splunk/">Splunk</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Publishing WSO2 Logs to Splunk from a Containerized Deployment</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2018-11-28 09:51:30 UTC">
-                28 Nov 2018
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~5 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Publishing WSO2 Logs to Splunk from a Containerized Deployment</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2018-11-28">
+          28 November 2018
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>5 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li></li>
+        <li>
+          <ul>
+            <li></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <h4 id="or-how-to-publish-to-splunk-from-any-docker-environment">Or how to publish to Splunk from any Docker environment</h4>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <h4 id="or-how-to-publish-to-splunk-from-any-docker-environment">Or how to publish to Splunk from any Docker environment</h4>
 <p>WSO2 products follow a standard structure when it comes to configuration, data, artifacts, and logging. Configuration files are found in &lt;CARBON_HOME&gt;/repository/conf folder, data in &lt;CARBON_HOME&gt;/repository/data, artifacts in &lt;CARBON_HOME&gt;/repository/deployment (or in &lt;CARBON_HOME&gt;/repository/tenants folder if you’re in to multi-tenancy). All the log files are written into &lt;CARBON_HOME&gt;/repository/logs folder.</p>
 <h4 id="log-aggregation">Log Aggregation</h4>
 <p>All log events are output as entries to files through Log4J. Because of this, when it’s time to attach WSO2 logging to a log aggregator, it’s a matter of incorporating a tailing file reader agent and directing it towards &lt;CARBON_HOME&gt;/repository/logs folder. For an example, for ELK this could be something like <strong>FileBeat</strong>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#cba6f7">filebeat.prospectors</span>:
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#cba6f7">filebeat.prospectors</span>:
 </span></span><span style="display:flex;"><span>- <span style="color:#cba6f7">input_type</span>: log
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">paths</span>:
 </span></span><span style="display:flex;"><span>    - /mnt/wso2am-2.6.0/repository/logs/*.log
@@ -171,7 +218,8 @@ All log events are output as entries to files through Log4J. Because of this, wh
 <p>When creating a Task Definition for the WSO2 deployment, in the Container definition, go down <strong>Storage and Logging</strong>section. Select the drop down list for <strong>Log Configuration</strong> to view the list of OOTB supported logging drivers.</p>
 <p><img src="/blog/img/2018-11-28_publishing-wso2-logs-to-splunk-from-a-containerized-deployment_0.png#layoutTextWidth" alt=""></p>
 <blockquote>
-<p>While there are a list of available logging drivers, the entries in this list will not be edited depending on the values added for above mentioned ECS_AVAILABLE_LOGGING_DRIVERS agent configuration. These are only a static list of options. The existence of an option here does not necessarily mean that Docker daemon on the Cluster Instances may support them without the necessary configuration.</p></blockquote>
+<p>While there are a list of available logging drivers, the entries in this list will not be edited depending on the values added for above mentioned ECS_AVAILABLE_LOGGING_DRIVERS agent configuration. These are only a static list of options. The existence of an option here does not necessarily mean that Docker daemon on the Cluster Instances may support them without the necessary configuration.</p>
+</blockquote>
 <p>Select <strong>Splunk</strong> as the <strong>Log Driver</strong> and add the following <strong>Log Options</strong>.</p>
 <ul>
 <li><code>splunk-url</code> — The Splunk HTTP Event Collector endpoint e.g.: <code>https://input-&lt;splunk-cloud-url&gt;:8089</code></li>
@@ -187,45 +235,51 @@ All log events are output as entries to files through Log4J. Because of this, wh
 <p>Written on November 28, 2018 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/publishing-wso2-logs-to-splunk-from-a-containerized-deployment-a19ab743c84e">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2018-11-25_cicd-apis-with-wso2-api-manager/">&lt; CI/CD APIs with WSO2 API Manager</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2018-12-24_how-to-design-a-wso2-docker-image/">How to Design a WSO2 Docker Image &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2018-11-25_cicd-apis-with-wso2-api-manager/">CI/CD APIs with WSO2 API Manager</a></li>
-    
-    <li><a href="/blog/2017-02-21_ballerina-with-container-support/">Ballerina with Container Support</a></li>
-    
-    <li><a href="/blog/2017-01-22_thinking-of-moving-your-wso2-deployment-on-to-kubernetes/">Thinking of Moving Your WSO2 Deployment On to Kubernetes?</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2018-11-25_cicd-apis-with-wso2-api-manager/">CI/CD APIs with WSO2 API Manager</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2017-02-21_ballerina-with-container-support/">Ballerina with Container Support</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2017-01-22_thinking-of-moving-your-wso2-deployment-on-to-kubernetes/">Thinking of Moving Your WSO2 Deployment On to Kubernetes?</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2018-11-25_cicd-apis-with-wso2-api-manager/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">CI/CD APIs with WSO2 API Manager</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2018-12-24_how-to-design-a-wso2-docker-image/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">How to Design a WSO2 Docker Image</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -240,16 +294,11 @@ All log events are output as entries to files through Log4J. Because of this, wh
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -265,7 +314,6 @@ All log events are output as entries to files through Log4J. Because of this, wh
 </script>
 
   
-
 </body>
 
 </html>

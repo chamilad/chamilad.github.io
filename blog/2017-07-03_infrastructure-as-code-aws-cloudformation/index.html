@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2017-07-03_infrastructure-as-code-aws-cloudformation/" />
   <link rel="canonical" href="https://chamila.dev/blog/2017-07-03_infrastructure-as-code-aws-cloudformation/" /><script type="application/ld+json">
   {
@@ -19,13 +19,13 @@
       "articleSection" : "blog",
       "name" : "Infrastructure as Code : AWS CloudFormation",
       "headline" : "Infrastructure as Code : AWS CloudFormation",
-      "description" : "\u003cblockquote\u003e\n\u003cp\u003eThis blog post is based on a talk I did on AWS CloudFormation as an introduction.\u003c\/p\u003e\u003c\/blockquote\u003e\n\u003ciframe src=\u0022https:\/\/www.slideshare.net\/slideshow\/embed_code\/key\/8br68UFQtb7qpF\u0022 width=\u0022595\u0022 height=\u0022485\u0022 frameborder=\u00220\u0022 marginwidth=\u00220\u0022 marginheight=\u00220\u0022 scrolling=\u0022no\u0022 style=\u0022border:1px solid #CCC; border-width:1px; margin-bottom:5px; \u0022 allowfullscreen\u003e \u003c\/iframe\u003e\n\u003ch4 id=\u0022the-case-for-infrastructure-ascode\u0022\u003eThe case for Infrastructure as Code\u003c\/h4\u003e\n\u003cp\u003eImagine a typical deployment of a software stack. The process might look like the following.\u003c\/p\u003e\n\u003col\u003e\n\u003cli\u003eDesign solution architecture\u003c\/li\u003e\n\u003cli\u003eEstimate infrastructure specs\u003c\/li\u003e\n\u003cli\u003eConfigure compute, network, and database resources manually\u003c\/li\u003e\n\u003cli\u003eDeploy the applications and prepare databases\u003c\/li\u003e\n\u003cli\u003eTest and ship\u003c\/li\u003e\n\u003c\/ol\u003e\n\u003cp\u003ePretty simple from the looks of it doesn’t it? The catch is this. This is just half of the solution maintenance. There are several more scenarios involved that can quickly turn this in to a complex fragile piece of engineering.\u003c\/p\u003e",
+      "description" : "\u003cblockquote\u003e\n\u003cp\u003eThis blog post is based on a talk I did on AWS CloudFormation as an introduction.\u003c\/p\u003e\n\u003c\/blockquote\u003e\n\u003ciframe src=\u0022https:\/\/www.slideshare.net\/slideshow\/embed_code\/key\/8br68UFQtb7qpF\u0022 width=\u0022595\u0022 height=\u0022485\u0022 frameborder=\u00220\u0022 marginwidth=\u00220\u0022 marginheight=\u00220\u0022 scrolling=\u0022no\u0022 style=\u0022border:1px solid #CCC; border-width:1px; margin-bottom:5px; \u0022 allowfullscreen\u003e \u003c\/iframe\u003e\n\u003ch4 id=\u0022the-case-for-infrastructure-ascode\u0022\u003eThe case for Infrastructure as Code\u003c\/h4\u003e\n\u003cp\u003eImagine a typical deployment of a software stack. The process might look like the following.\u003c\/p\u003e\n\u003col\u003e\n\u003cli\u003eDesign solution architecture\u003c\/li\u003e\n\u003cli\u003eEstimate infrastructure specs\u003c\/li\u003e\n\u003cli\u003eConfigure compute, network, and database resources manually\u003c\/li\u003e\n\u003cli\u003eDeploy the applications and prepare databases\u003c\/li\u003e\n\u003cli\u003eTest and ship\u003c\/li\u003e\n\u003c\/ol\u003e\n\u003cp\u003ePretty simple from the looks of it doesn’t it? The catch is this. This is just half of the solution maintenance. There are several more scenarios involved that can quickly turn this in to a complex fragile piece of engineering.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2017",
       "datePublished": "2017-07-03 11:40:50.965 \u002b0000 UTC",
       "dateModified" : "2017-07-03 11:40:50.965 \u002b0000 UTC",
@@ -38,6 +38,7 @@
   <meta property="og:type" content="article" />
   <meta name="description" content="
 This blog post is based on a talk I did on AWS CloudFormation as an introduction.
+
  
 The case for Infrastructure as Code
 Imagine a typical deployment of a software stack. The process might look like the following.
@@ -54,6 +55,7 @@ Pretty simple from the looks of it doesn’t it? The catch is this. This is just
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -77,10 +79,31 @@ Pretty simple from the looks of it doesn’t it? The catch is this. This is just
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -91,71 +114,97 @@ Pretty simple from the looks of it doesn’t it? The catch is this. This is just
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/aws/">AWS</a></li>
+        
+        <li><a href="/tags/cloudformation/">Cloudformation</a></li>
+        
+        <li><a href="/tags/wso2/">Wso2</a></li>
+        
+        <li><a href="/tags/puppet/">Puppet</a></li>
+        
+        <li><a href="/tags/infrastructure-as-code/">Infrastructure As Code</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Infrastructure as Code : AWS CloudFormation</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2017-07-03 11:40:50 UTC">
-                03 Jul 2017
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~20 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Infrastructure as Code : AWS CloudFormation</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2017-07-03">
+          3 July 2017
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>20 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li></li>
+        <li>
+          <ul>
+            <li></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <blockquote>
-<p>This blog post is based on a talk I did on AWS CloudFormation as an introduction.</p></blockquote>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <blockquote>
+<p>This blog post is based on a talk I did on AWS CloudFormation as an introduction.</p>
+</blockquote>
 <iframe src="https://www.slideshare.net/slideshow/embed_code/key/8br68UFQtb7qpF" width="595" height="485" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; " allowfullscreen> </iframe>
 <h4 id="the-case-for-infrastructure-ascode">The case for Infrastructure as Code</h4>
 <p>Imagine a typical deployment of a software stack. The process might look like the following.</p>
@@ -183,7 +232,8 @@ Pretty simple from the looks of it doesn’t it? The catch is this. This is just
 <p>Aside from the cumbersome maintenance involved, manual configuration almost always leads to a state that is now famously named “Snowflake” servers.</p>
 <p>Martin Fowler <a href="https://martinfowler.com/bliki/SnowflakeServer.html">describes Snowflake servers</a> as follows.</p>
 <blockquote>
-<p>Snowflakes soon become hard to understand and modify. Upgrades of one bit software cause unpredictable knock-on effects. You’re not sure what parts of the configuration are important, or just the way it came out of the box many years ago. Their fragility leads to long, stressful bouts of debugging. You need manual processes and documentation to support any audit requirements. This is one reason why you often see important software running on ancient operating systems.</p></blockquote>
+<p>Snowflakes soon become hard to understand and modify. Upgrades of one bit software cause unpredictable knock-on effects. You’re not sure what parts of the configuration are important, or just the way it came out of the box many years ago. Their fragility leads to long, stressful bouts of debugging. You need manual processes and documentation to support any audit requirements. This is one reason why you often see important software running on ancient operating systems.</p>
+</blockquote>
 <p>In other words, making configuration changes on the running system is a trail-less, mostly in-auditable task that could potentially ruin a system that should be best left untouched, like a unique Snowflake. Once it’s ruined, you never reach the state it was when it was “perfect”. Even if you somehow manage to traverse the risk-filled path, you will ultimately end up at a state where even you don’t know what the logic was behind certain design and deployment decisions.</p>
 <p>In contrast, Martin Fowler suggests the <a href="https://martinfowler.com/bliki/ImmutableServer.html">Immutable</a> approach for deployments. Immutable servers’ configurations are not modified. Instead, their configurations lie outside of the actual deployment. These tools that manage externalized configuration are called Configuration Automation Tools. For immutable deployments to be changed, their external configuration has to be first changed. This demands disciplined and traceable actions. After the change is reviewed, it is applied on top of the deployment. This action mostly deploys new servers while taking down ones with the old configuration, hence causing the immutability of a deployed server.</p>
 <p>For these tools to work with application configuration, they have to be codified in to a language that is understood by machines. Tools like Puppet and Chef use Domain Specific Languages while others like Ansible use templating tools and YAML. In any case, the configuration now exists as code.</p>
@@ -205,7 +255,7 @@ Pretty simple from the looks of it doesn’t it? The catch is this. This is just
 <li><strong>Resources</strong></li>
 </ol>
 <p>Resources section is where the required AWS resources are defined, in any order. For example, if there is a need for an EC2 instance, an Elastic Load Balancer, and a Security Group to manage access, those can be defined in the Resources section as follows.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;Resources&#34;</span>: {
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&#34;SampleEC2Instance&#34;</span>: {
 </span></span><span style="display:flex;"><span>      <span style="color:#cba6f7">&#34;Type&#34;</span>: <span style="color:#a6e3a1">&#34;AWS::EC2::Instance&#34;</span>,
@@ -380,10 +430,11 @@ Pretty simple from the looks of it doesn’t it? The catch is this. This is just
 },
 </code></pre><p>The same function as above, <code>Ref</code> is used here.</p>
 <blockquote>
-<p>It is possible to manipulate the User Interface that prompts the user for Parameter input through the use of <code>AWS::CloudFormation::Interface</code> resource in <code>Metadata</code> section, including changing field names, descriptions, grouping of Parameters and their order of appearance.</p></blockquote>
+<p>It is possible to manipulate the User Interface that prompts the user for Parameter input through the use of <code>AWS::CloudFormation::Interface</code> resource in <code>Metadata</code> section, including changing field names, descriptions, grouping of Parameters and their order of appearance.</p>
+</blockquote>
 <p><strong>3. Outputs</strong></p>
 <p>Outputs are the opposite of Parameters in terms of functionality. A CF Template’s Outputs are its return values. For an example, if the following CF Template that contains the above Resources block along with an additional Outputs block that contains the Elastic Load Balancer’s Public DNS name, then that value could be used by another CF Template (which is possible. A CF Template can include another CF Template via the use of a <code>Stack</code> resource type) that includes this one.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;Resources&#34;</span>: {
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&#34;SampleEC2Instance&#34;</span>: {
 </span></span><span style="display:flex;"><span>      <span style="color:#cba6f7">&#34;Type&#34;</span>: <span style="color:#a6e3a1">&#34;AWS::EC2::Instance&#34;</span>,
@@ -648,7 +699,8 @@ Pretty simple from the looks of it doesn’t it? The catch is this. This is just
 <p>A sample CloudFormation script can be found <a href="https://github.com/chamilad/cf-demo">here</a> including above sections in the Template (sans Conditions and Mapping) that will create a WSO2 Enterprise Integrator 6.1.1 Stack. The stack will include an Elastic Load Balancer, an Autoscaling Group, a corresponding LaunchConfiguration, an Elastic File System Mount, and a RDS DB Instance.</p>
 <p><img src="/blog/img/2017-07-03_infrastructure-as-code-aws-cloudformation_5.png#layoutTextWidth" alt=""></p>
 <blockquote>
-<p>Be mindful of the AWS costs that would occur when you create this script.</p></blockquote>
+<p>Be mindful of the AWS costs that would occur when you create this script.</p>
+</blockquote>
 <p>To create this script, login to the AWS Console and change region to <strong>US East 2 (Ohio)</strong> (this script can only be run in Ohio as I’ve not used Mappings contrary to own advice), then navigate to CloudFormation.</p>
 <p><img src="/blog/img/2017-07-03_infrastructure-as-code-aws-cloudformation_6.png#layoutTextWidth" alt=""></p>
 <p>In the resulting screen select “<strong>Create New Stack</strong>” and then upload the file <code>EI611-CF.template.json</code> (you can also make use of the YAML file, CloudFormation accepts either JSON or YAML). The next screen will prompt for a Stack name, and the inputs for Parameters defined in the template.</p>
@@ -659,7 +711,8 @@ Pretty simple from the looks of it doesn’t it? The catch is this. This is just
 <p>After the stack creation completes (which will take a certain amount of time), clicking on the stack will take you to a page with Outputs. You will be able to access the Carbon console for the WSO2 Enterprise Integrator 6.1.1 by clicking the URL provided as <code>ServerURL</code> Output (For this URL to be accessible, it will take sometime as the instance would take a certain time to configure the server, including steps like downloading the JDK etc. This is one of the primary reasons to use a customized AMI where you can embed all the needed filed beforehand).</p>
 <p>To understand what happened after Resource creation, you can refer to the <a href="https://github.com/chamilad/cf-demo/blob/812834645a26f02a8b4a409b433db02d747059e8/EI611-CF.template.json#L884-L1062"><code>UserData</code></a><a href="https://github.com/chamilad/cf-demo/blob/812834645a26f02a8b4a409b433db02d747059e8/EI611-CF.template.json#L884-L1062"> field in the LaunchConfiguration</a>. It mounts the EFS resource, installs needed packages, modified WSO2 EI configuration files using the run-time data such as IP address, ELB Public DNS names, DB Instance’s JDBC URL etc. At the end of the modifications, it then starts the WSO2 EI 6.1.1 server. This script is the solution that gaps Infrastructure as Code and Application Provisioning.</p>
 <blockquote>
-<p>Be sure to delete the Stack after you’re done to avoid racking up costs on AWS.</p></blockquote>
+<p>Be sure to delete the Stack after you’re done to avoid racking up costs on AWS.</p>
+</blockquote>
 <h4 id="tips-andtricks">Tips and Tricks</h4>
 <ul>
 <li>Use Parameters, Mappings, Conditions, and Outputs to make the Template more flexible and reusable. At the same time, try to keep the logic sane as CF Templates are nothing more than JSON/YAML declarations. Trying too much to make the Templates reusable will quickly result in a Template that is incomprehensible.</li>
@@ -688,45 +741,51 @@ Pretty simple from the looks of it doesn’t it? The catch is this. This is just
 <p>Written on July 3, 2017 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/infrastructure-as-code-aws-cloudformation-d5f4945fdb27">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2017-02-21_ballerina-with-container-support/">&lt; Ballerina with Container Support</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2017-07-13_haproxy-config-syntax-highlighting/">HAProxy Config Syntax Highlighting &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2016-02-09_running-wso2-products-on-kubernetes/">Running WSO2 Products on Kubernetes</a></li>
-    
-    <li><a href="/blog/2017-02-21_ballerina-with-container-support/">Ballerina with Container Support</a></li>
-    
-    <li><a href="/blog/2017-01-22_thinking-of-moving-your-wso2-deployment-on-to-kubernetes/">Thinking of Moving Your WSO2 Deployment On to Kubernetes?</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2016-02-09_running-wso2-products-on-kubernetes/">Running WSO2 Products on Kubernetes</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2017-02-21_ballerina-with-container-support/">Ballerina with Container Support</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2017-01-22_thinking-of-moving-your-wso2-deployment-on-to-kubernetes/">Thinking of Moving Your WSO2 Deployment On to Kubernetes?</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2017-02-21_ballerina-with-container-support/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Ballerina with Container Support</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2017-07-13_haproxy-config-syntax-highlighting/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">HAProxy Config Syntax Highlighting</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -741,16 +800,11 @@ Pretty simple from the looks of it doesn’t it? The catch is this. This is just
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -766,7 +820,6 @@ Pretty simple from the looks of it doesn’t it? The catch is this. This is just
 </script>
 
   
-
 </body>
 
 </html>

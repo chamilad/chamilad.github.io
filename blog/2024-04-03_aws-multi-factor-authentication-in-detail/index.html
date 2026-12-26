@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2024-04-03_aws-multi-factor-authentication-in-detail/" />
   <link rel="canonical" href="https://chamila.dev/blog/2024-04-03_aws-multi-factor-authentication-in-detail/" /><script type="application/ld+json">
   {
@@ -19,13 +19,13 @@
       "articleSection" : "blog",
       "name" : "AWS Multi-factor Authentication in Detail",
       "headline" : "AWS Multi-factor Authentication in Detail",
-      "description" : "\u003cdiv style=\u0022position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;\u0022\u003e\n      \u003ciframe allow=\u0022accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\u0022 loading=\u0022eager\u0022 referrerpolicy=\u0022strict-origin-when-cross-origin\u0022 src=\u0022https:\/\/www.youtube.com\/embed\/_QegkHWsJSc?autoplay=0\u0026amp;controls=1\u0026amp;end=0\u0026amp;loop=0\u0026amp;mute=0\u0026amp;start=0\u0022 style=\u0022position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;\u0022 title=\u0022YouTube video\u0022\u003e\u003c\/iframe\u003e\n    \u003c\/div\u003e\n\n\u003cp\u003eMulti-factor Authentication (MFA) is an easy way to enhance the security of your AWS cloud architecture with minimal work.\nIt takes two minutes to enable, and minimizes the possibility of an account being compromised by tenfolds.\nThis post and the associated video explores MFA in AWS and how to use it to control access to critical parts of your cloud architecture\u003c\/p\u003e",
+      "description" : "\u003cdiv style=\u0022position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;\u0022\u003e\n\t\t\t\u003ciframe allow=\u0022accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\u0022 loading=\u0022eager\u0022 referrerpolicy=\u0022strict-origin-when-cross-origin\u0022 src=\u0022https:\/\/www.youtube.com\/embed\/_QegkHWsJSc?autoplay=0\u0026amp;controls=1\u0026amp;end=0\u0026amp;loop=0\u0026amp;mute=0\u0026amp;start=0\u0022 style=\u0022position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;\u0022 title=\u0022YouTube video\u0022\u003e\u003c\/iframe\u003e\n\t\t\u003c\/div\u003e\n\n\u003cp\u003eMulti-factor Authentication (MFA) is an easy way to enhance the security of your AWS cloud architecture with minimal work.\nIt takes two minutes to enable, and minimizes the possibility of an account being compromised by tenfolds.\nThis post and the associated video explores MFA in AWS and how to use it to control access to critical parts of your cloud architecture\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2024",
       "datePublished": "2024-04-03 11:21:09 \u002b1300 NZDT",
       "dateModified" : "2024-04-03 11:21:09 \u002b1300 NZDT",
@@ -37,8 +37,8 @@
   <meta property="og:title" content="AWS Multi-factor Authentication in Detail - chamila.dev" />
   <meta property="og:type" content="article" />
   <meta name="description" content="
-      
-    
+			
+		
 
 Multi-factor Authentication (MFA) is an easy way to enhance the security of your AWS cloud architecture with minimal work.
 It takes two minutes to enable, and minimizes the possibility of an account being compromised by tenfolds.
@@ -48,6 +48,7 @@ This post and the associated video explores MFA in AWS and how to use it to cont
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -71,10 +72,31 @@ This post and the associated video explores MFA in AWS and how to use it to cont
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -85,76 +107,102 @@ This post and the associated video explores MFA in AWS and how to use it to cont
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/aws/">aws</a></li>
+        
+        <li><a href="/tags/mfa/">mfa</a></li>
+        
+        <li><a href="/tags/yubikey/">yubikey</a></li>
+        
+        <li><a href="/tags/fido/">fido</a></li>
+        
+        <li><a href="/tags/totp/">totp</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">AWS Multi-factor Authentication in Detail</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2024-04-03 11:21:09 NZDT">
-                03 Apr 2024
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~11 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">AWS Multi-factor Authentication in Detail</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2024-04-03">
+          3 April 2024
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>11 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#single-factor-vs-multi-factor">Single factor vs Multi factor</a></li>
-    <li><a href="#mfa-standards">MFA Standards</a></li>
-    <li><a href="#mfa-in-aws">MFA in AWS</a>
+    <li>
       <ul>
-        <li><a href="#mfa-for-iam-users">MFA for IAM Users</a></li>
-        <li><a href="#mfa-for-iam-identity-center-users">MFA for IAM Identity Center Users</a></li>
-        <li><a href="#mfa-for-api-calls">MFA for API Calls</a></li>
+        <li><a href="#single-factor-vs-multi-factor">Single factor vs Multi factor</a></li>
+        <li><a href="#mfa-standards">MFA Standards</a></li>
+        <li><a href="#mfa-in-aws">MFA in AWS</a>
+          <ul>
+            <li><a href="#mfa-for-iam-users">MFA for IAM Users</a></li>
+            <li><a href="#mfa-for-iam-identity-center-users">MFA for IAM Identity Center Users</a></li>
+            <li><a href="#mfa-for-api-calls">MFA for API Calls</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/_QegkHWsJSc?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#single-factor-vs-multi-factor">Single factor vs Multi factor</a></li>
+        <li><a href="#mfa-standards">MFA Standards</a></li>
+        <li><a href="#mfa-in-aws">MFA in AWS</a>
+          <ul>
+            <li><a href="#mfa-for-iam-users">MFA for IAM Users</a></li>
+            <li><a href="#mfa-for-iam-identity-center-users">MFA for IAM Identity Center Users</a></li>
+            <li><a href="#mfa-for-api-calls">MFA for API Calls</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/_QegkHWsJSc?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>Multi-factor Authentication (MFA) is an easy way to enhance the security of your AWS cloud architecture with minimal work.
 It takes two minutes to enable, and minimizes the possibility of an account being compromised by tenfolds.
@@ -181,7 +229,8 @@ have&rdquo;, but this is not the only pattern.</p>
 <blockquote>
 <p>The term <strong>Two-factor Authentication</strong> or <strong>2FA</strong> is basically the same,
 except for fact that it only allows two, and exactly two factors. In my mind,
-<strong>MFA</strong> is the term, and <strong>2FA</strong> is to be left behind.</p></blockquote>
+<strong>MFA</strong> is the term, and <strong>2FA</strong> is to be left behind.</p>
+</blockquote>
 <p>Unless you took a big break from the Internet in late 2000s, you might have
 already used MFA in one or more online services you use. Most social media
 services enforce, or at least encourage MFA. If you&rsquo;ve been working with AWS
@@ -214,10 +263,11 @@ CLI (if you&rsquo;re using a virtual MFA device, only OATH-TOTP is involved).</p
 <blockquote>
 <p>I went into details about FIDO-U2F and OATH-TOTP usage in AWS in <a href="/blog/2024-01-18_setting-yubikey-mfa-for-aws-cli-temporary-credentials/">my previous
 post about enabling Yubikeys for AWS CLI and API
-operations</a></p></blockquote>
+operations</a></p>
+</blockquote>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/SC16gBxok-w?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/SC16gBxok-w?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>OATH-TOTP is a TOTP (Time based One Time Password) protocol, where a pre-shared
 secret is used along with the current time to generate a reproducible token.
@@ -233,7 +283,8 @@ the tokens for you. Major password managers provide the functionality where
 ALthe MFA token can also be generated by it (in my opinion, this is not
 advisable, because it provides a single place where both factors can be
 siphoned out, but there are arguments out there that are on the opposite
-side).</p></blockquote>
+side).</p>
+</blockquote>
 <p>FIDO-U2F on the other hand makes use of Public Key Cryptography, where the
 public keys of the user and the service are exchanged. The tokens are then
 generated and signed with the self public keys which are cryptographically
@@ -253,13 +304,15 @@ sequence to siphon the token off you. FIDO-U2F only goes through if the public
 key registered for the service matches the public key provided by the service
 that is asking for the token.</p>
 <blockquote>
-<p>Passkeys is also a protocol based on FIDO-U2F</p></blockquote>
+<p>Passkeys is also a protocol based on FIDO-U2F</p>
+</blockquote>
 <h2 id="mfa-in-aws">MFA in AWS</h2>
 <p>AWS supports MFA for IAM users and built-in SSO (IAM Identity Center) user store.</p>
 <blockquote>
 <p>Both these services can have users from federated identity providers, so MFA
 for those users is a matter for those external identity providers to
-implement.</p></blockquote>
+implement.</p>
+</blockquote>
 <p>It takes 2 minutes to enable MFA on both these places.</p>
 <h3 id="mfa-for-iam-users">MFA for IAM Users</h3>
 <p>In IAM, the place to enable MFA is in the &ldquo;Security Credentials&rdquo; tab for the
@@ -281,7 +334,8 @@ tokens for any other service you might be using.</p>
 <p>Don&rsquo;t use Google Authenticator! I have had success using
 <a href="https://getaegis.app/">Aegis</a>, and Open
 Source application that also provides the capability to backup the vault with
-a password.</p></blockquote>
+a password.</p>
+</blockquote>
 <p><img src="/blog/img/2024-04-03_iam2.png" alt="MFA options"></p>
 <h4 id="virtual-mfa">Virtual MFA</h4>
 <p>This uses the OATH-TOTP method I talked about, and provides the usual method of
@@ -293,16 +347,19 @@ and provide two consecutive tokens generated afterwards, to finish the process.<
 <blockquote>
 <p>Before selecting this option, or better, before buying a Yubikey, make sure
 it <a href="https://www.yubico.com/nz/store/compare/">supports both FIDO-U2F and OATH-TOTP</a>. The intersection of these two
-features cover only a limited set of devices.</p></blockquote>
+features cover only a limited set of devices.</p>
+</blockquote>
 <blockquote>
 <p>Also, Security Keys that use FIDO-U2F and WebAuthn standards has a limit of
 &ldquo;slots&rdquo; that can be used to store external service public keys. So this is
 essentially a limit on the number of relying parties you can use with (ex:) a
-single Yubikey. This is a direct disadvantage of security keys.</p></blockquote>
+single Yubikey. This is a direct disadvantage of security keys.</p>
+</blockquote>
 <blockquote>
 <p>Always try to buy security keys in pairs, and register both of them in the
 services you use. This way, if you lose the main physical device, you have a
-backup device to avoid getting locked out of your accounts.</p></blockquote>
+backup device to avoid getting locked out of your accounts.</p>
+</blockquote>
 <p>Select the &ldquo;Security Key&rdquo; <img src="/blog/img/2024-04-03_sso2.png" alt="Options in IIC"></p>
 <p><img src="/blog/img/2024-04-03_yk1.png" alt="Security Key option"></p>
 <p>In the next screen, connect your Yubikey and activate it.</p>
@@ -337,9 +394,9 @@ critical parts of your cloud architecture unless the credentials are generated w
 You can say if the request context doesn&rsquo;t have MFA authenticated don&rsquo;t allow certain API actions.</p>
 <p>Let&rsquo;s take a look at a sample.
 I&rsquo;m going to restrict <code>GetObject</code> action in an S3 bucket if the session context doesn&rsquo;t have MFA authentication details.</p>
-<div class="highlight"><div style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;">
+<div class="highlight"><div style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;display:grid;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f849c" id="1"><a style="outline:none;text-decoration:none;color:inherit" href="#1"> 1</a>
+<pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;display:grid;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f849c" id="1"><a style="outline:none;text-decoration:none;color:inherit" href="#1"> 1</a>
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f849c" id="2"><a style="outline:none;text-decoration:none;color:inherit" href="#2"> 2</a>
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f849c" id="3"><a style="outline:none;text-decoration:none;color:inherit" href="#3"> 3</a>
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f849c" id="4"><a style="outline:none;text-decoration:none;color:inherit" href="#4"> 4</a>
@@ -357,7 +414,7 @@ I&rsquo;m going to restrict <code>GetObject</code> action in an S3 bucket if the
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f849c" id="16"><a style="outline:none;text-decoration:none;color:inherit" href="#16">16</a>
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;display:grid;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&#34;Version&#34;</span>: <span style="color:#a6e3a1">&#34;2012-10-17&#34;</span>,
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&#34;Statement&#34;</span>: [
 </span></span><span style="display:flex;"><span>        {
@@ -389,7 +446,8 @@ using a Security Key as your MFA device. My blog post that I linked above
 (and the video) on Yubikey usage goes into detail about it.</p>
 <p>If your MFA device is a Virtual Device, you don&rsquo;t have to worry about this.
 You&rsquo;re already using OATH-TOTP for both the Web Console MFA and the API call
-MFA.</p></blockquote>
+MFA.</p>
+</blockquote>
 <h4 id="testing-with-long-term-credentials-without-mfa">Testing with Long Term Credentials without MFA</h4>
 <p>My first attempt is to try and access this file through long term credentials. They
 don&rsquo;t have a <code>SessionContext</code> and in turn, no MFA auth details attached in the request context.
@@ -410,7 +468,8 @@ This is true even though my SSO user has an MFA device attached to it. This is b
 these screenshots. These accounts were sandbox accounts, and they are not
 active anymore. Don&rsquo;t look at my screenhots and be &ldquo;emboldened&rdquo; to blatantly
 post CloudTrail logs in public. They can contain highly sensitive details.</p>
-<p>Do as I say, not as I do. Please, and thank you!</p></blockquote>
+<p>Do as I say, not as I do. Please, and thank you!</p>
+</blockquote>
 <p>Even if I try to get temporary credentials from an <code>AssumeRole</code> operation in
 the CLI, I&rsquo;d still be getting the same response.</p>
 <p><img src="/blog/img/2024-04-03_api11.png" alt=""></p>
@@ -439,45 +498,51 @@ short-term, and generated with MFA details attached.</p>
 <p><img src="/blog/img/2024-04-03_api10.png" alt=""></p>
 <p><code>mfaAuthenticated</code> is set to <code>true</code> and our request is allowed.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2024-03-11_deriving-aws-account-id-from-access-key/">&lt; Deriving AWS Account ID from Access Key</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2024-05-31_aws-finops-basics/">Hit the ground Running with FinOps in AWS &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2024-01-18_setting-yubikey-mfa-for-aws-cli-temporary-credentials/">Setting Yubikey MFA for AWS CLI temporary credentials</a></li>
-    
-    <li><a href="/blog/2024-03-11_deriving-aws-account-id-from-access-key/">Deriving AWS Account ID from Access Key</a></li>
-    
-    <li><a href="/blog/2024-01-16_deploying-rust-on-lambda/">Deploying Rust on Lambda</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2024-01-18_setting-yubikey-mfa-for-aws-cli-temporary-credentials/">Setting Yubikey MFA for AWS CLI temporary credentials</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2024-03-11_deriving-aws-account-id-from-access-key/">Deriving AWS Account ID from Access Key</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2024-01-16_deploying-rust-on-lambda/">Deploying Rust on Lambda</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2024-03-11_deriving-aws-account-id-from-access-key/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Deriving AWS Account ID from Access Key</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2024-05-31_aws-finops-basics/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Hit the ground Running with FinOps in AWS</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -492,16 +557,11 @@ short-term, and generated with MFA details attached.</p>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -517,7 +577,6 @@ short-term, and generated with MFA details attached.</p>
 </script>
 
   
-
 </body>
 
 </html>

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2025-12-14_stop-using-jump-hosts-for-ec2-windows-instances/" />
   <link rel="canonical" href="https://chamila.dev/blog/2025-12-14_stop-using-jump-hosts-for-ec2-windows-instances/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Stop Using Jump Hosts for EC2 Windows Instances",
       "description" : "How to securely access private Windows EC2 instances",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2025",
       "datePublished": "2025-12-14 15:31:27 \u002b1300 NZDT",
       "dateModified" : "2025-12-14 15:31:27 \u002b1300 NZDT",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,76 +101,96 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags//"></a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Stop Using Jump Hosts for EC2 Windows Instances</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2025-12-14 15:31:27 NZDT">
-                14 Dec 2025
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~9 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Stop Using Jump Hosts for EC2 Windows Instances</h1>
+
+      
+      <p class="post-description">How to securely access private Windows EC2 instances</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2025-12-14">
+          14 December 2025
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>9 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#scenario">Scenario</a></li>
-    <li><a href="#design">Design</a>
+    <li>
       <ul>
-        <li><a href="#services-used">Services Used</a></li>
-        <li><a href="#design-in-detail">Design in Detail</a></li>
-        <li><a href="#implementation">Implementation</a></li>
+        <li><a href="#scenario">Scenario</a></li>
+        <li><a href="#design">Design</a>
+          <ul>
+            <li><a href="#services-used">Services Used</a></li>
+            <li><a href="#design-in-detail">Design in Detail</a></li>
+            <li><a href="#implementation">Implementation</a></li>
+          </ul>
+        </li>
+        <li><a href="#conclusion">Conclusion</a></li>
       </ul>
     </li>
-    <li><a href="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/zqq8o5veqAg?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#scenario">Scenario</a></li>
+        <li><a href="#design">Design</a>
+          <ul>
+            <li><a href="#services-used">Services Used</a></li>
+            <li><a href="#design-in-detail">Design in Detail</a></li>
+            <li><a href="#implementation">Implementation</a></li>
+          </ul>
+        </li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/zqq8o5veqAg?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 For the most part of virtualisation and public IaaS Cloud existence, the
 pattern to access VMs that are in private networks has been to use a jump host,
@@ -176,7 +218,8 @@ becomes an unmaintained whitelist.</p>
 <p>I&rsquo;m not going to focus on the cost factor, because if your use case can work
 with Burstable class instances, then with Spot pricing, the cost could almost
 negligible. However, from an optimisation point of view, this is compute that
-is always running, that doesn&rsquo;t need to be.</p></blockquote>
+is always running, that doesn&rsquo;t need to be.</p>
+</blockquote>
 <p>In this post I&rsquo;m going to talk about one pattern you can use to get rid of this
 operations heavy workflow, that would be a serious cybersecurity hole in your
 organisation. Note that this pattern may not be the only option when it comes
@@ -190,7 +233,8 @@ even easier.</p>
 <blockquote>
 <p>In my current work, I&rsquo;m increasingly coming across Windows now. I&rsquo;m used to working on
 Linux systems more, so I&rsquo;m considering this an opportunity to learn Windows
-basics (other than being able to play games).</p></blockquote>
+basics (other than being able to play games).</p>
+</blockquote>
 <p>The bastion instance usage would require the following pattern.</p>
 <p><img src="/blog/img/2025-12-14_02.png" alt=""></p>
 <p>In short, a public subnet, an Internet Gateway, and an additional EC2 instance
@@ -250,10 +294,12 @@ use usernames and passwords, only using the AWS IAM Identity Center identity
 <p><img src="/blog/img/2025-12-14_04.png" alt=""></p>
 <blockquote>
 <p>At the moment, only Chrome and Edge browsers support two-way clipboard
-capability.</p></blockquote>
+capability.</p>
+</blockquote>
 <blockquote>
 <p>Also, some users may have trouble using the Single Sign-on option if their
-usernames are longer than 16 characters.</p></blockquote>
+usernames are longer than 16 characters.</p>
+</blockquote>
 <h3 id="implementation">Implementation</h3>
 <h4 id="users-access-to-management-console">User&rsquo;s access to management console</h4>
 <p>The first step is to provide the account access to the user. This is a
@@ -268,12 +314,14 @@ like this (ex: <code>ec2:GetPasswordData</code>), and some permissions do not ap
 following policy is a result of trial and error after starting from the AWS
 documentation. Implementing this ensures minimal information is exposed to
 the user, and they are only allowed to access a specific instance out of a
-fleet of instances with potentially sensitive information.</p></blockquote>
+fleet of instances with potentially sensitive information.</p>
+</blockquote>
 <blockquote>
 <p>In some situations this could be safely opened
 up to be any resource (<code>*</code>). However, it is always a good measure to implement least
-privileged access, and to reduce use of <code>*</code> as much as possible.</p></blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+privileged access, and to reduce use of <code>*</code> as much as possible.</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&#34;Version&#34;</span>:<span style="color:#a6e3a1">&#34;2012-10-17&#34;</span>,              
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&#34;Statement&#34;</span>: [
 </span></span><span style="display:flex;"><span>        {
@@ -422,7 +470,8 @@ can be attached to the Instance Profile (ARN
 <p>For this setup, the minimum SSM agent version supported is 3.0.222.0. This
 may be a limitation in older setups that cannot upgrade their instances.
 The Windows version also has minimum version constraints in this setup, so
-the design is more or less usable with reasonably up to date setup.</p></blockquote>
+the design is more or less usable with reasonably up to date setup.</p>
+</blockquote>
 <h4 id="auditing-and-traceability">Auditing and Traceability</h4>
 <p>With this approach, there are a couple of ways to trace how users interact with
 the VM.</p>
@@ -444,43 +493,48 @@ the access to AWS services. With the above example policy as a start, it is
 pretty easy to define a well isolated, well scoped policy for external users to
 access specific targeted instances.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2025-10-21_what-aws-outtage-really-means/">&lt; What AWS outtage really means</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2025-10-21_what-aws-outtage-really-means/">What AWS outtage really means</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2025-08-05_is-it-that-easy-to-make-stupid-mistakes---trying-to-reproduce-the-tea-app-situation/">Is it that easy to make stupid mistakes? - Trying to Reproduce the Tea App Situation</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2025-03-10_aws-authentication-for-k8s-iam-roles-for-service-accounts-irsa/">AWS Authentication for K8s: IAM Roles for Service Accounts (IRSA)</a>
+            
+            <p>Deep dive and how-to on IRSA</p>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2025-10-21_what-aws-outtage-really-means/">What AWS outtage really means</a></li>
-    
-    <li><a href="/blog/2025-08-05_is-it-that-easy-to-make-stupid-mistakes---trying-to-reproduce-the-tea-app-situation/">Is it that easy to make stupid mistakes? - Trying to Reproduce the Tea App Situation</a></li>
-    
-    <li><a href="/blog/2025-03-10_aws-authentication-for-k8s-iam-roles-for-service-accounts-irsa/">AWS Authentication for K8s: IAM Roles for Service Accounts (IRSA)</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2025-10-21_what-aws-outtage-really-means/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">What AWS outtage really means</span>
+      </a>
+      
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -495,16 +549,11 @@ access specific targeted instances.</p>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -520,7 +569,6 @@ access specific targeted instances.</p>
 </script>
 
   
-
 </body>
 
 </html>

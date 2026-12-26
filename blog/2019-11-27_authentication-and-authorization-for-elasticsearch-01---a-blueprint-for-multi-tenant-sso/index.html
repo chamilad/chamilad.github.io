@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2019-11-27_authentication-and-authorization-for-elasticsearch-01---a-blueprint-for-multi-tenant-sso/" />
   <link rel="canonical" href="https://chamila.dev/blog/2019-11-27_authentication-and-authorization-for-elasticsearch-01---a-blueprint-for-multi-tenant-sso/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Authentication and Authorization for ElasticSearch: 01 - A Blueprint for Multi-tenant SSO",
       "description" : "A design to enable multi-tenancy with SSO for an ELK Stack",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2019",
       "datePublished": "2019-11-27 19:43:20 \u002b1300 NZDT",
       "dateModified" : "2019-11-27 19:43:20 \u002b1300 NZDT",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,77 +101,117 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/k8s/">K8s</a></li>
+        
+        <li><a href="/tags/logging/">Logging</a></li>
+        
+        <li><a href="/tags/elasticsearch/">ElasticSearch</a></li>
+        
+        <li><a href="/tags/logstash/">Logstash</a></li>
+        
+        <li><a href="/tags/log-aggregation/">Log aggregation</a></li>
+        
+        <li><a href="/tags/authentication/">Authentication</a></li>
+        
+        <li><a href="/tags/authorization/">Authorization</a></li>
+        
+        <li><a href="/tags/keycloak/">KeyCloak</a></li>
+        
+        <li><a href="/tags/single-sign-on/">Single Sign On</a></li>
+        
+        <li><a href="/tags/multitenancy/">Multitenancy</a></li>
+        
+        <li><a href="/tags/roles/">Roles</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Authentication and Authorization for ElasticSearch: 01 - A Blueprint for Multi-tenant SSO</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2019-11-27 19:43:20 NZDT">
-                27 Nov 2019
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~6 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Authentication and Authorization for ElasticSearch: 01 - A Blueprint for Multi-tenant SSO</h1>
+
+      
+      <p class="post-description">A design to enable multi-tenancy with SSO for an ELK Stack</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2019-11-27">
+          27 November 2019
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>6 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#need-for-sso">Need for SSO</a></li>
-    <li><a href="#multi-tenancy-in-elk">Multi-Tenancy in ELK</a></li>
-  </ul>
-
-  <ul>
-    <li><a href="#breakdown-of-the-flow">Breakdown of the flow</a></li>
+    <li><a href="#need-for-authnauthr-for-elk">Need for Authn/Authr for ELK</a>
+      <ul>
+        <li><a href="#need-for-sso">Need for SSO</a></li>
+        <li><a href="#multi-tenancy-in-elk">Multi-Tenancy in ELK</a></li>
+      </ul>
+    </li>
+    <li><a href="#designing-a-solution">Designing a Solution</a>
+      <ul>
+        <li><a href="#breakdown-of-the-flow">Breakdown of the flow</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2019-11-27_header.jpg"><figcaption>
-      <h4>Point Sur, Cali 01</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li><a href="#need-for-authnauthr-for-elk">Need for Authn/Authr for ELK</a>
+      <ul>
+        <li><a href="#need-for-sso">Need for SSO</a></li>
+        <li><a href="#multi-tenancy-in-elk">Multi-Tenancy in ELK</a></li>
+      </ul>
+    </li>
+    <li><a href="#designing-a-solution">Designing a Solution</a>
+      <ul>
+        <li><a href="#breakdown-of-the-flow">Breakdown of the flow</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2019-11-27_header.jpg"><figcaption>
+			<h4>Point Sur, Cali 01</h4>
+		</figcaption>
 </figure>
 
 <blockquote>
-<p>I just completed a mini article series on details of deploying an ELK stack on K8s. Following are the links to the series.</p></blockquote>
+<p>I just completed a mini article series on details of deploying an ELK stack on K8s. Following are the links to the series.</p>
+</blockquote>
 <ol>
 <li><a href="/elasticsearch-on-k8s-01-basic-design-ecfdaccbb63a">ElasticSearch on K8s: 01 — Basic Design</a></li>
 <li><a href="/post/2019-09-21_elasticsearch-on-k8s-02log-collection-with-filebeat/">ElasticSearch on K8s: 02 — Log Collection with Filebeat</a></li>
@@ -168,14 +230,16 @@
 <p>Authorization makes sure that only the pre-determined controlled access is given to the authenticated users. For an example, there could be departmental separation to access logs, such that logs produced by systems related to <code>deptA</code> should only be viewable by users from <code>deptA</code> and the Ops personal from the internal platform team. Furthermore, this could also be broken down to read-only access, an access level with a subset of write operations, and an access level with ability to perform all write operations.</p>
 <p>When it comes to the ELK stack, both authentication and authorization is handled by features available from ElasticSearch. There are <strong>authentication realms</strong> that can be defined to make users authenticate before accessing indices. After authentication, there are <strong>roles</strong> and <strong>role mappings</strong> that can be used to authorize users into a correct set of permissions. All these features are available from a plugin named <code>XPack</code> that Elastic merged into the core product a few releases ago.</p>
 <blockquote>
-<p>Note that some features that are discussed in this articles are only available in paid tiers of the ELK subscription model.</p></blockquote>
+<p>Note that some features that are discussed in this articles are only available in paid tiers of the ELK subscription model.</p>
+</blockquote>
 <h2 id="need-for-sso">Need for SSO</h2>
 <p>By default, XPack allows to enable basic authentication as a way of user management for the ELK stack. However this means that the underlying user store will be on ElasticSearch and users will have to maintain separate accounts just to login to the logging platform. It would be good to reuse accounts that users have on the corporate platform (ex: the corporate LDAP store) for the logging platform authentication and authorization as well.</p>
 <p>This is where SSO comes into play. Single-Sign On will allow to use the accounts provided by the corporate Identity Provider (or any other external Identity Provider) for the authn/authr purposes of other service providers. XPack plugin also has authentication realms that allow to configure SSO relationships between ELK and other IDPs through standards such as SAML and OIDC. These authentication realms also provide means to map users from external IDPs to internal ElasticSearch roles based on pre-defined criteria.</p>
 <h2 id="multi-tenancy-in-elk">Multi-Tenancy in ELK</h2>
 <p><a href="/post/2019-11-22_elasticsearch-on-k8s-03-log-enrichment-with-logstash/">In the article related to Logstash and enrichment, an example strategy to divide incoming logs to different indices was discussed</a>. In a more established setup, this would naturally extend to a point where different tenants of the system will produce logs that will end up in different indices. When that happens, data access should also be segregated so that users are not able to view logs from other tenants. This could also end up with a more complex user model where there are several layers of access that have to be granted to users depending on the scope of their control.</p>
 <blockquote>
-<p>For an example, in a wider scoped setup, there could be tenant specific read-only roles (ex: for users like managers and HR), tenant specific admin roles (ex: for tenant specific support engineers), system wide read-only roles (ex: service provider&rsquo;s sales personnel), system-wide semi-admin roles (ex: service provider support engineers, pre-sales engineers), and super-admin roles (ex: service provider cloud engineers). Each of these roles have to be granted based on the attributes provided by the authentication system, be it the internal ElasticSearch user store or an external IDP.</p></blockquote>
+<p>For an example, in a wider scoped setup, there could be tenant specific read-only roles (ex: for users like managers and HR), tenant specific admin roles (ex: for tenant specific support engineers), system wide read-only roles (ex: service provider&rsquo;s sales personnel), system-wide semi-admin roles (ex: service provider support engineers, pre-sales engineers), and super-admin roles (ex: service provider cloud engineers). Each of these roles have to be granted based on the attributes provided by the authentication system, be it the internal ElasticSearch user store or an external IDP.</p>
+</blockquote>
 <h1 id="designing-a-solution">Designing a Solution</h1>
 <p>Based on the above requirements, a high-level design such as the following can be approached.</p>
 <p><img src="/blog/img/2019-11-27_elk_auth_01.jpg" alt=""></p>
@@ -193,45 +257,57 @@
 <p>Kibana, as the service provider, has support for multi-tenancy materialized as Kibana Spaces. However, at the time this article is being written, Kibana Spaces and SSO do not go well together as a fully-fledged multi-tenant solution (there are zero tenant discovery mechanisms available for SSO from Kibana&rsquo;s point of view). We will also explore workarounds to implement a usable multi-tenant SSO system for ELK, using federated identity providers feature in KeyCloak.</p>
 <p>Furthermore, we will also explore ways to implement complex user models on top of the SSO solution so that different roles can be assigned to different users based on certain granular rules.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2019-11-26_elasticsearch-index-management/">&lt; ElasticSearch Index Management</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2020-02-10_authentication-and-authorization-for-elasticsearch-02---basic-sso-with-role-assignment/">Authentication and Authorization for ElasticSearch: 02 - Basic SSO with Role Assignment &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2019-11-26_elasticsearch-index-management/">ElasticSearch Index Management</a>
+            
+            <p>A few tricks to manage data in an ElasticSearch cluster</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2019-11-25_elasticsearch-on-k8s-05---visualization-and-production-readying/">ElasticSearch on K8s: 05 - Visualization and Production Readying</a>
+            
+            <p>Visualization and Production Tweaks</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2019-11-23_elasticsearch-on-k8s-04---log-storage-and-search-with-elasticsearch/">ElasticSearch on K8s: 04 - Log Storage and Search with ElasticSearch</a>
+            
+            <p>Log storage with ElasticSearch</p>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2019-11-26_elasticsearch-index-management/">ElasticSearch Index Management</a></li>
-    
-    <li><a href="/blog/2019-11-25_elasticsearch-on-k8s-05---visualization-and-production-readying/">ElasticSearch on K8s: 05 - Visualization and Production Readying</a></li>
-    
-    <li><a href="/blog/2019-11-23_elasticsearch-on-k8s-04---log-storage-and-search-with-elasticsearch/">ElasticSearch on K8s: 04 - Log Storage and Search with ElasticSearch</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2019-11-26_elasticsearch-index-management/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">ElasticSearch Index Management</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2020-02-10_authentication-and-authorization-for-elasticsearch-02---basic-sso-with-role-assignment/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Authentication and Authorization for ElasticSearch: 02 - Basic SSO with Role Assignment</span>
+      </a>
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -246,16 +322,11 @@
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -271,7 +342,6 @@
 </script>
 
   
-
 </body>
 
 </html>

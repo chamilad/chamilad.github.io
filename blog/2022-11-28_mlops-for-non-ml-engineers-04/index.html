@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2022-11-28_mlops-for-non-ml-engineers-04/" />
   <link rel="canonical" href="https://chamila.dev/blog/2022-11-28_mlops-for-non-ml-engineers-04/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "MLOps for Non-ML Engineers 04 - Unique aspects of an ML Project Execution",
       "description" : "An introduction to ML practices from a DevOps perspective",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2022",
       "datePublished": "2022-11-28 09:11:34 \u002b1300 NZDT",
       "dateModified" : "2022-11-28 09:11:34 \u002b1300 NZDT",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,73 +101,100 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/machine-learning/">Machine Learning</a></li>
+        
+        <li><a href="/tags/artificial-intelligence/">Artificial Intelligence</a></li>
+        
+        <li><a href="/tags/devops/">DevOps</a></li>
+        
+        <li><a href="/tags/software-engineering/">Software Engineering</a></li>
+        
+        <li><a href="/tags/mlops/">MLOps</a></li>
+        
+        <li><a href="/tags/cloud/">Cloud</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">MLOps for Non-ML Engineers 04 - Unique aspects of an ML Project Execution</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2022-11-28 09:11:34 NZDT">
-                28 Nov 2022
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~10 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">MLOps for Non-ML Engineers 04 - Unique aspects of an ML Project Execution</h1>
+
+      
+      <p class="post-description">An introduction to ML practices from a DevOps perspective</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2022-11-28">
+          28 November 2022
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>10 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#roles-in-a-machine-learning-project">Roles in a Machine Learning Project</a></li>
-    <li><a href="#machine-learning-platforms">Machine Learning Platforms</a></li>
-    <li><a href="#devops-vs-mlops">DevOps vs MLOps?</a></li>
-    <li><a href="#project-management">Project Management</a></li>
-    <li><a href="#licensing">Licensing</a></li>
-    <li><a href="#conclusion">Conclusion</a></li>
+    <li>
+      <ul>
+        <li><a href="#roles-in-a-machine-learning-project">Roles in a Machine Learning Project</a></li>
+        <li><a href="#machine-learning-platforms">Machine Learning Platforms</a></li>
+        <li><a href="#devops-vs-mlops">DevOps vs MLOps?</a></li>
+        <li><a href="#project-management">Project Management</a></li>
+        <li><a href="#licensing">Licensing</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2022-11-28_mlops_04_header.jpeg"><figcaption>
-      <h4>Whanganui War Memorial Centre</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#roles-in-a-machine-learning-project">Roles in a Machine Learning Project</a></li>
+        <li><a href="#machine-learning-platforms">Machine Learning Platforms</a></li>
+        <li><a href="#devops-vs-mlops">DevOps vs MLOps?</a></li>
+        <li><a href="#project-management">Project Management</a></li>
+        <li><a href="#licensing">Licensing</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2022-11-28_mlops_04_header.jpeg"><figcaption>
+			<h4>Whanganui War Memorial Centre</h4>
+		</figcaption>
 </figure>
 
 <blockquote>
@@ -157,7 +206,8 @@ the <a href="/blog/2022-11-25_mlops-for-non-ml-engineers-03/">previous article</
 <li><a href="/blog/2022-11-25_mlops-for-non-ml-engineers-03/">MLOps for Non-ML Engineers 03 - More Differences Between ML and SW
 Dev</a></li>
 <li>MLOps for Non-ML Engineers 04 - Unique aspects of an ML Project Execution</li>
-</ol></blockquote>
+</ol>
+</blockquote>
 <p>Differences between Software Development projects and Machine
 Learning projects were discussed in the previous articles. Let&rsquo;s look at ML Engineering
 responsibilities and other unique aspects involved in a Machine Learning
@@ -211,7 +261,8 @@ Cloud practice.</p>
 in Azure ML Platform, when writing a set of template Notebooks for the Data
 Scientists, were not available in the APIs for tools like Terraform to use.
 This could also be something to consider (albeit a somewhat smaller detail)
-when you&rsquo;re first evaluating platforms to base your solution on.</p></blockquote>
+when you&rsquo;re first evaluating platforms to base your solution on.</p>
+</blockquote>
 <blockquote>
 <p>Amazon SageMaker tries to separate the rest of the AWS services from Machine
 Learning services by separating out basic functionalities needed by a Data
@@ -219,13 +270,15 @@ Science role from the DevOps functionalities. SageMaker has been introducing
 new features recently to optimise deployment costs and streamline Notebook version
 controlling. SageMaker also offers SageMaker studio that integrates the
 previously discussed features to offer an easy experience to train and deploy
-Machine Learning Models.</p></blockquote>
+Machine Learning Models.</p>
+</blockquote>
 <blockquote>
 <p>Amazon SageMaker also offers good debugging, tracing, and visualisation
 capabilities during model training for better visibility into the process. This
 minimises the guess work to be done during training and provides better insight
 into (ex:) which parts of the Neural Network are effectively active during
-training.</p></blockquote>
+training.</p>
+</blockquote>
 <p>A different part of the industry is the multi-persona Platform as a Service
 providers. These include providers like Databricks, Dataiku, and Cloudera where
 different roles, fulfilled by different engineers, can work on the same
@@ -268,7 +321,8 @@ lines.</p>
 together to one team and call them DevOps or SRE, without a single top-down
 change management process to increase collaboration or to champion DevOps
 practices. Even worse, some would have separate teams named <em>SRE</em> and <em>DevOps</em> in
-the same company on the same product.</p></blockquote>
+the same company on the same product.</p>
+</blockquote>
 <p>On the other hand, MLOps is a specific pipeline implementation that aims to
 increase the Model development, training, and deployment cadence with project
 or team specific tools. These tools involve Model Registries, Feature and
@@ -342,45 +396,57 @@ you get to a certain level of detail. Furthermore, some areas like data
 engineering, big data storage optimisation, are not ones I can comfortably
 discuss without significant experience.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2022-11-25_mlops-for-non-ml-engineers-03/">&lt; MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2023-01-18_aws-backup-intro/">AWS Backup: Introduction &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2022-11-25_mlops-for-non-ml-engineers-03/">MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev</a>
+            
+            <p>An introduction to ML practices from a Software Engineering perspective</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2022-11-22_mlops-for-non-ml-engineers-02/">MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev</a>
+            
+            <p>An introduction to ML practices from a Software Engineering perspective</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2022-11-19_mlops-for-non-ml-engineers/">MLOps for Non-ML Engineers 01 - Introduction</a>
+            
+            <p>An introduction to ML practices from Software Engineering perspective</p>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2022-11-25_mlops-for-non-ml-engineers-03/">MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev</a></li>
-    
-    <li><a href="/blog/2022-11-22_mlops-for-non-ml-engineers-02/">MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev</a></li>
-    
-    <li><a href="/blog/2022-11-19_mlops-for-non-ml-engineers/">MLOps for Non-ML Engineers 01 - Introduction</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2022-11-25_mlops-for-non-ml-engineers-03/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2023-01-18_aws-backup-intro/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">AWS Backup: Introduction</span>
+      </a>
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -395,16 +461,11 @@ discuss without significant experience.</p>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -420,7 +481,6 @@ discuss without significant experience.</p>
 </script>
 
   
-
 </body>
 
 </html>

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2015-10-11_secure-message-broker-communication-in-apache-stratos-with-apache-activemq/" />
   <link rel="canonical" href="https://chamila.dev/blog/2015-10-11_secure-message-broker-communication-in-apache-stratos-with-apache-activemq/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Secure Message Broker Communication in Apache Stratos With Apache ActiveMQ",
       "description" : "\u003cp\u003eApache Stratos relies heavily on message broker communication. In fact, message broker communication with message broker topics is the main method of communication between components such as the Cartridge Agent, Cloud Controller and the Autoscaler, as this allows a decoupled architecture for the components.\u003c\/p\u003e\n\u003cp\u003e\u003cimg src=\u0022\/blog\/img\/2015-10-11_secure-message-broker-communication-in-apache-stratos-with-apache-activemq_0.png#layoutTextWidth\u0022 alt=\u0022\u0022\u003e\u003c\/p\u003e\n\u003cp\u003eWhen it comes to message brokers, authentication is a crucial part of securing the communication channel since if left unsecured, anyone with access to the message broker can subscribe to the topics and listen to the communication between the components. This can expose sensitive data easily and the system would be compromised in no time. The purpose of this article is to explain how to engage Username and Password based authentication with Apache ActiveMQ in Stratos.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2015",
       "datePublished": "2015-10-11 00:00:00 \u002b0000 UTC",
       "dateModified" : "2015-10-11 00:00:00 \u002b0000 UTC",
@@ -44,6 +44,7 @@ When it comes to message brokers, authentication is a crucial part of securing t
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -67,10 +68,31 @@ When it comes to message brokers, authentication is a crucial part of securing t
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -81,77 +103,100 @@ When it comes to message brokers, authentication is a crucial part of securing t
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/activemq/">Activemq</a></li>
+        
+        <li><a href="/tags/apache-stratos/">Apache Stratos</a></li>
+        
+        <li><a href="/tags/devops/">DevOps</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Secure Message Broker Communication in Apache Stratos With Apache ActiveMQ</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2015-10-11 00:00:00 UTC">
-                11 Oct 2015
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~3 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Secure Message Broker Communication in Apache Stratos With Apache ActiveMQ</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2015-10-11">
+          11 October 2015
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>3 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li><a href="#stratos-componentscloud-controller-autoscaler-stratosmanager">Stratos Components — Cloud Controller, Autoscaler, Stratos Manager</a></li>
-        <li><a href="#complex-event-processor">Complex Event Processor</a></li>
-        <li><a href="#cartridge-agent">Cartridge Agent</a></li>
+        <li>
+          <ul>
+            <li><a href="#stratos-componentscloud-controller-autoscaler-stratosmanager">Stratos Components — Cloud Controller, Autoscaler, Stratos Manager</a></li>
+            <li><a href="#complex-event-processor">Complex Event Processor</a></li>
+            <li><a href="#cartridge-agent">Cartridge Agent</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p>Apache Stratos relies heavily on message broker communication. In fact, message broker communication with message broker topics is the main method of communication between components such as the Cartridge Agent, Cloud Controller and the Autoscaler, as this allows a decoupled architecture for the components.</p>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li><a href="#stratos-componentscloud-controller-autoscaler-stratosmanager">Stratos Components — Cloud Controller, Autoscaler, Stratos Manager</a></li>
+            <li><a href="#complex-event-processor">Complex Event Processor</a></li>
+            <li><a href="#cartridge-agent">Cartridge Agent</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p>Apache Stratos relies heavily on message broker communication. In fact, message broker communication with message broker topics is the main method of communication between components such as the Cartridge Agent, Cloud Controller and the Autoscaler, as this allows a decoupled architecture for the components.</p>
 <p><img src="/blog/img/2015-10-11_secure-message-broker-communication-in-apache-stratos-with-apache-activemq_0.png#layoutTextWidth" alt=""></p>
 <p>When it comes to message brokers, authentication is a crucial part of securing the communication channel since if left unsecured, anyone with access to the message broker can subscribe to the topics and listen to the communication between the components. This can expose sensitive data easily and the system would be compromised in no time. The purpose of this article is to explain how to engage Username and Password based authentication with Apache ActiveMQ in Stratos.</p>
 <p>ActiveMQ allows to add authentication and authorization through an extensible plugin system. For our purpose, the out of the box SimpleAuthenticationPlugin is more than enough as it allows us to define a username and a password with the list of user groups the particular user belongs to.</p>
 <p>To engage SimpleAuthenticationPlugin we have to add the following section before the broker tag closes, in &lt;ACTIVEMQ_HOME&gt;/conf/activemq.xml.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;plugins&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;plugins&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&lt;simpleAuthenticationPlugin&gt;</span>
 </span></span><span style="display:flex;"><span>        <span style="color:#cba6f7">&lt;users&gt;</span>
 </span></span><span style="display:flex;"><span>            <span style="color:#cba6f7">&lt;authenticationUser</span> <span style="color:#89b4fa">username=</span><span style="color:#a6e3a1">&#34;system&#34;</span> <span style="color:#89b4fa">password=</span><span style="color:#a6e3a1">&#34;manager&#34;</span> <span style="color:#89b4fa">groups=</span><span style="color:#a6e3a1">&#34;users,admins&#34;</span><span style="color:#cba6f7">/&gt;</span>
@@ -173,7 +218,7 @@ java.naming.security.credentials=manager
 </code></pre><h3 id="cartridge-agent">Cartridge Agent</h3>
 <p>The Python Cartridge Agent can be configured with ActiveMQ credentials by specifying the mb.username and mb.password options in the agent.conf file.</p>
 <p>To do this in a Docker image managed by Kubernetes, specify the following options in the Kubernetes Cluster Configuration JSON file, under the property array.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;name&#34;</span>: <span style="color:#a6e3a1">&#34;payload_parameter.MB_USERNAME&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;value&#34;</span>: <span style="color:#a6e3a1">&#34;system&#34;</span>
 </span></span><span style="display:flex;"><span>}<span style="color:#f38ba8">,</span>
@@ -190,45 +235,51 @@ $mb_password = ‘manager’
 <p>Written on October 11, 2015 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/secure-message-broker-communication-in-apache-stratos-with-apache-activemq-609542eb8b81">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2015-03-22_apache-stratos-cartridge-agent-life-cycle-walkthough/">&lt; Apache Stratos Cartridge Agent: Life Cycle Walkthough</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2015-11-16_support-for-activemq-masterslave-failover-in-apache-stratos-cartridge-agent/">Support for ActiveMQ Master/Slave Failover in Apache Stratos Cartridge Agent &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2015-03-22_apache-stratos-cartridge-agent-life-cycle-walkthough/">Apache Stratos Cartridge Agent: Life Cycle Walkthough</a></li>
-    
-    <li><a href="/blog/2015-03-21_apache-stratos-cartridge-agent-instance-configuration-by-puppet-2/">Apache Stratos Cartridge Agent: Instance Configuration by Puppet 2</a></li>
-    
-    <li><a href="/blog/2015-03-17_apache-stratos-cartridge-agent-instance-configuration-by-puppet-1/">Apache Stratos Cartridge Agent: Instance Configuration by Puppet 1</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2015-03-22_apache-stratos-cartridge-agent-life-cycle-walkthough/">Apache Stratos Cartridge Agent: Life Cycle Walkthough</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2015-03-21_apache-stratos-cartridge-agent-instance-configuration-by-puppet-2/">Apache Stratos Cartridge Agent: Instance Configuration by Puppet 2</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2015-03-17_apache-stratos-cartridge-agent-instance-configuration-by-puppet-1/">Apache Stratos Cartridge Agent: Instance Configuration by Puppet 1</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2015-03-22_apache-stratos-cartridge-agent-life-cycle-walkthough/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Apache Stratos Cartridge Agent: Life Cycle Walkthough</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2015-11-16_support-for-activemq-masterslave-failover-in-apache-stratos-cartridge-agent/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Support for ActiveMQ Master/Slave Failover in Apache Stratos Cartridge Agent</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -243,16 +294,11 @@ $mb_password = ‘manager’
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -268,7 +314,6 @@ $mb_password = ‘manager’
 </script>
 
   
-
 </body>
 
 </html>

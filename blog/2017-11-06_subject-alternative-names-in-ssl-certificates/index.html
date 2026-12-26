@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2017-11-06_subject-alternative-names-in-ssl-certificates/" />
   <link rel="canonical" href="https://chamila.dev/blog/2017-11-06_subject-alternative-names-in-ssl-certificates/" /><script type="application/ld+json">
   {
@@ -19,13 +19,13 @@
       "articleSection" : "blog",
       "name" : "Subject Alternative Names in SSL Certificates",
       "headline" : "Subject Alternative Names in SSL Certificates",
-      "description" : "\u003cblockquote\u003e\n\u003cp\u003eOr the SSL Cert Extension that saves your back during development\u003c\/p\u003e\u003c\/blockquote\u003e\n\u003cp\u003eI recently wrote an article on \u003ca href=\u0022\/adding-a-self-signed-ssl-certificate-to-aws-acm-88a123a04301\u0022\u003ehow to generate and upload a self-signed SSL Certificate\u003c\/a\u003e to AWS Certificate Manager. One of the cases I had missed to address there was the inconsistency of the Load Balancer and development domain names during the early phases of any project. This is a practical issue, fortunately that an extension in the SSL Certificate standard addresses.\u003c\/p\u003e",
+      "description" : "\u003cblockquote\u003e\n\u003cp\u003eOr the SSL Cert Extension that saves your back during development\u003c\/p\u003e\n\u003c\/blockquote\u003e\n\u003cp\u003eI recently wrote an article on \u003ca href=\u0022\/adding-a-self-signed-ssl-certificate-to-aws-acm-88a123a04301\u0022\u003ehow to generate and upload a self-signed SSL Certificate\u003c\/a\u003e to AWS Certificate Manager. One of the cases I had missed to address there was the inconsistency of the Load Balancer and development domain names during the early phases of any project. This is a practical issue, fortunately that an extension in the SSL Certificate standard addresses.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2017",
       "datePublished": "2017-11-06 14:26:50.449 \u002b0000 UTC",
       "dateModified" : "2017-11-06 14:26:50.449 \u002b0000 UTC",
@@ -38,12 +38,14 @@
   <meta property="og:type" content="article" />
   <meta name="description" content="
 Or the SSL Cert Extension that saves your back during development
+
 I recently wrote an article on how to generate and upload a self-signed SSL Certificate to AWS Certificate Manager. One of the cases I had missed to address there was the inconsistency of the Load Balancer and development domain names during the early phases of any project. This is a practical issue, fortunately that an extension in the SSL Certificate standard addresses." />
 
   <link rel="stylesheet" href="https://unpkg.com/flexboxgrid@6.3.1/dist/flexboxgrid.min.css" />
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -67,10 +69,31 @@ I recently wrote an article on how to generate and upload a self-signed SSL Cert
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -81,63 +104,73 @@ I recently wrote an article on how to generate and upload a self-signed SSL Cert
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
+
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/ssl/">Ssl</a></li>
+        
+        <li><a href="/tags/x509/">X509</a></li>
+        
+        <li><a href="/tags/aws/">AWS</a></li>
+        
+        <li><a href="/tags/subject-alternative-name/">Subject Alternative Name</a></li>
+        
+        <li><a href="/tags/dns/">DNS</a></li>
+        
+      </ul>
+      
+
+      <h1 class="post-title">Subject Alternative Names in SSL Certificates</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2017-11-06">
+          6 November 2017
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>3 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents"></nav>
+      </nav>
+    </details>
+    
 
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Subject Alternative Names in SSL Certificates</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2017-11-06 14:26:50 UTC">
-                06 Nov 2017
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~3 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents"></nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <blockquote>
-<p>Or the SSL Cert Extension that saves your back during development</p></blockquote>
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents"></nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <blockquote>
+<p>Or the SSL Cert Extension that saves your back during development</p>
+</blockquote>
 <p>I recently wrote an article on <a href="/adding-a-self-signed-ssl-certificate-to-aws-acm-88a123a04301">how to generate and upload a self-signed SSL Certificate</a> to AWS Certificate Manager. One of the cases I had missed to address there was the inconsistency of the Load Balancer and development domain names during the early phases of any project. This is a practical issue, fortunately that an extension in the SSL Certificate standard addresses.</p>
 <p><strong>Subject Alternative Name</strong>, or <strong>SAN</strong>, allows to specify a list of hostnames, IP addresses, and other common names, addition to the Common Name (<strong>CN</strong>) field specified in the certificate. If the SAN field is populated and if the CN hostname verification during the SSL Certificate verification, the values in the SAN field are matched against the hostname. This is where the flexibility of the SAN field becomes evident.</p>
 <p>Suppose you’re using an AWS ELB to front your cluster of servers, and perform SSL termination at the ELB. In this case, the public DNS name of the ELB would be of the format <code>elb-name.region.elb.amazonaws.com</code> . Out of this format, the latter part <code>region.elb.amazonaws.com</code> is fairly constant (as long as you don’t start expanding to different regions).</p>
@@ -168,45 +201,51 @@ I recently wrote an article on how to generate and upload a self-signed SSL Cert
 <p>Written on November 6, 2017 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/subject-alternative-names-in-ssl-certificates-1bfc4f747b00">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2017-10-17_adding-a-selfsigned-ssl-certificate-to-aws-acm/">&lt; Adding a Self-Signed SSL Certificate to AWS ACM</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2017-11-12_sample-wso2-ei-cache-mediator-based-token-caching/">Sample: WSO2 EI Cache Mediator based Token Caching &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2017-10-17_adding-a-selfsigned-ssl-certificate-to-aws-acm/">Adding a Self-Signed SSL Certificate to AWS ACM</a></li>
-    
-    <li><a href="/blog/2017-07-03_infrastructure-as-code-aws-cloudformation/">Infrastructure as Code : AWS CloudFormation</a></li>
-    
-    <li><a href="/blog/2014-07-19_consuming-a-service-secured-by-wso2-esb/">Consuming a Service Secured by WSO2 ESB</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2017-10-17_adding-a-selfsigned-ssl-certificate-to-aws-acm/">Adding a Self-Signed SSL Certificate to AWS ACM</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2017-07-03_infrastructure-as-code-aws-cloudformation/">Infrastructure as Code : AWS CloudFormation</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2014-07-19_consuming-a-service-secured-by-wso2-esb/">Consuming a Service Secured by WSO2 ESB</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2017-10-17_adding-a-selfsigned-ssl-certificate-to-aws-acm/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Adding a Self-Signed SSL Certificate to AWS ACM</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2017-11-12_sample-wso2-ei-cache-mediator-based-token-caching/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Sample: WSO2 EI Cache Mediator based Token Caching</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -221,16 +260,11 @@ I recently wrote an article on how to generate and upload a self-signed SSL Cert
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -246,7 +280,6 @@ I recently wrote an article on how to generate and upload a self-signed SSL Cert
 </script>
 
   
-
 </body>
 
 </html>

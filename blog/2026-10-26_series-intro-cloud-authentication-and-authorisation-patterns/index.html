@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Hugo 0.165.0">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Chamila" />
+  <meta property="og:url" content="http://localhost:1313/blog/2026-10-26_series-intro-cloud-authentication-and-authorisation-patterns/" />
+  <link rel="canonical" href="http://localhost:1313/blog/2026-10-26_series-intro-cloud-authentication-and-authorisation-patterns/" /><script type="application/ld+json">
+  {
+      "@context" : "http://schema.org",
+      "@type" : "BlogPosting",
+      "mainEntityOfPage": {
+           "@type": "WebPage",
+           "@id": "http:\/\/localhost:1313\/"
+      },
+      "articleSection" : "blog",
+      "name" : "Series Intro: Cloud Authentication and Authorisation Patterns",
+      "headline" : "Series Intro: Cloud Authentication and Authorisation Patterns",
+      "description" : "A currently unscoped deep dive on Cloud authn\/authr patterns",
+      "inLanguage" : "en-US",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
+      "copyrightYear" : "2026",
+      "datePublished": "2026-10-26 14:05:07 \u002b1300 NZDT",
+      "dateModified" : "2026-10-26 14:05:07 \u002b1300 NZDT",
+      "url" : "http:\/\/localhost:1313\/blog\/2026-10-26_series-intro-cloud-authentication-and-authorisation-patterns\/",
+      "keywords" : [ "aws","azure","identity","security","authentication","authorisation", ]
+  }
+</script>
+<title>Series Intro: Cloud Authentication and Authorisation Patterns - chamila.dev</title>
+  <meta property="og:title" content="Series Intro: Cloud Authentication and Authorisation Patterns - chamila.dev" />
+  <meta property="og:type" content="article" />
+  <meta name="description" content="A currently unscoped deep dive on Cloud authn/authr patterns" />
+
+  <link rel="stylesheet" href="https://unpkg.com/flexboxgrid@6.3.1/dist/flexboxgrid.min.css" />
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
+  <link rel="stylesheet" href="/css/index.css">
+  <link rel="stylesheet" href="/css/light.css">
+  <link rel="stylesheet" href="/css/dark.css">
+  <link href="/blog/index.xml" rel="alternate" type="application/rss+xml" title="chamila.dev">
+
+  <link href="/fa/css/all.css" rel="stylesheet">
+
+  
+  
+  
+  
+  <script>
+    
+
+    (function (undefined) { }).call('object' === typeof window && window || 'object' === typeof self && self || 'object' === typeof global && global || {});
+  </script>
+
+  
+
+</head>
+
+
+<body class="theme-light">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
+  <div id="floating-menu">
+    <button id="switch-to-dark">
+      <i class="fas fa-moon"></i>
+    </button>
+    <button id="switch-to-light" class="current-theme">
+      <i class="fas fa-sun"></i>
+    </button>
+  </div>
+</div>
+
+    </div>
+  </div>
+</header>
+
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/aws/">aws</a></li>
+        
+        <li><a href="/tags/azure/">azure</a></li>
+        
+        <li><a href="/tags/identity/">identity</a></li>
+        
+        <li><a href="/tags/security/">security</a></li>
+        
+        <li><a href="/tags/authentication/">authentication</a></li>
+        
+        <li><a href="/tags/authorisation/">authorisation</a></li>
+        
+      </ul>
+      
+
+      <h1 class="post-title">Series Intro: Cloud Authentication and Authorisation Patterns</h1>
+
+      
+      <p class="post-description">A currently unscoped deep dive on Cloud authn/authr patterns</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2026-10-26">
+          26 October 2026
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>6 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introduction">Introduction</a>
+      <ul>
+        <li><a href="#this-post">This post</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-problem">The Problem</a>
+      <ul>
+        <li><a href="#authentication">Authentication</a></li>
+        <li><a href="#authorisation">Authorisation</a></li>
+      </ul>
+    </li>
+    <li><a href="#solving-in-the-cloud">Solving in the Cloud</a></li>
+    <li><a href="#scope">Scope</a></li>
+    <li><a href="#closing">Closing</a></li>
+  </ul>
+</nav>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introduction">Introduction</a>
+      <ul>
+        <li><a href="#this-post">This post</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-problem">The Problem</a>
+      <ul>
+        <li><a href="#authentication">Authentication</a></li>
+        <li><a href="#authorisation">Authorisation</a></li>
+      </ul>
+    </li>
+    <li><a href="#solving-in-the-cloud">Solving in the Cloud</a></li>
+    <li><a href="#scope">Scope</a></li>
+    <li><a href="#closing">Closing</a></li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <blockquote>
+<p>Back on this after another long hiatus from writing and the videos, a shorter list of excuses.</p>
+</blockquote>
+<h1 id="introduction">Introduction</h1>
+<p>One of the most frequent subjects that I have seen people get confused about
+that can be easily made clear when working on the Cloud is authentication and authorisation.</p>
+<p>It only takes a couple of hours to study the basics needed to understand the
+broader patterns involved, however realistically if you&rsquo;re not focusing on
+working on the Cloud primarily, these &ldquo;basics&rdquo; can easily be forgotten.
+Realistically, you might find yourself studying these basics again and again
+when needed, especially if the primary focus of your work is not managing the Cloud.</p>
+<p>For some time, I wanted to build a comprehensive guide on this subject, so that
+anyone reading it can keep it bookmarked as a single source to start
+researching. The aim here is to provide a jump-off point so that you can
+start the researching with a good understanding. I will try and structure the
+learning into a framework to think around any kind of access issue you might be
+coming across, so that even if the content doesn&rsquo;t cover all the scenarios
+going into the future, the framework would help you tackle the specific problem
+in a structured manner. The problems keep evolving, but the basics usually are
+the same.</p>
+<h2 id="this-post">This post</h2>
+<p>Because this content would practically span across a mini book of sorts, I&rsquo;m
+going to have to divide and conquer. The first post, which you&rsquo;re reading at
+the moment, is going to give an introduction to the context and the framework
+at a highlevel and roughly state the scope. I mean roughly because even now I
+don&rsquo;t have a detailed picture of all the areas that I might cover.</p>
+<p>In the subsequent posts, I&rsquo;ll introduce the framework, and go into details in
+depth on each approach that can be considered in different scenarios.</p>
+<h1 id="the-problem">The Problem</h1>
+<p>At the core, authentication and authorisation is the basis of all interactions
+you or your workload would perform in and with the Cloud. Without an authn/authr
+strategy, you would not progress in your system architecture. In fact, one of
+the first technology architectures you should be building is the authentication
+and authorisation approach. Putting it off to be done later leads to unclear
+constraints in the design and forces assuming incorrect access models that may
+not be possible in your situation.</p>
+<p>In most cases, for an organisation, Cloud platforms contain the most
+critical workloads, and the most sensitive and confidential data. Figuring out
+who is allowed to do what for these resources is a key part of the Enterprise
+Architecture so that the overall security and compliance guidelines can be
+implemented in those platforms according to the business goals. Not paying
+attention to this can some times even limit the company&rsquo;s ability to operate.
+Various businesses that have ceised to exist because of a single key breach in
+security are a good (or a &ldquo;bad&rdquo;) motivation to not sleep during this lesson.</p>
+<p>To solve this, we need to first solve two different but related mini problems.</p>
+<h2 id="authentication">Authentication</h2>
+<p>Authentication is about verifying the princpal in an interaction. &ldquo;Are you
+who you say you are?&rdquo;</p>
+<p>This can be done in so many different ways, but the end result is the target
+system establishing without a doubt the identity of the principal so that it
+can be used to define how to operate within the system.</p>
+<p>This is the first part of the problem. Without a verified identity, no
+permissions can reliabily be granted, because you don&rsquo;t know who you&rsquo;re
+granting these permissions to. Anonymous access for the Cloud based resources
+should be the exception, not the norm.</p>
+<h2 id="authorisation">Authorisation</h2>
+<p>Authorisation is the process of determining which actions an identity can
+perform inside the target system. Essentially, this is a list of actions that
+are allowed and denied for a list of resources, resource types, or services.</p>
+<p>It sounds simple, but things can quickly become complex here because <em>how</em>
+these permissions would be granted to an identity. There could be multiple
+layers where permissions are granted and taken away from an identity based on
+multiple layers of conditions. A policy evaluation logic will come up with the
+ultimate list of actions that the identity can (and cannot) perform.</p>
+<h1 id="solving-in-the-cloud">Solving in the Cloud</h1>
+<p>In the Cloud, these two problems can be confusing to solve because of the various
+mechanisms different Cloud platforms employ to address various requirements.
+Hyperscalers can be especially confusing, because by their definition, they have
+to cater to a wide variety of customers and problems. Each problem brings its
+own set of requirements, which mean various features and settings that can
+look highly complex to someone looking at the landscape from outside for the
+first time.</p>
+<h1 id="scope">Scope</h1>
+<p>I&rsquo;m going to focus on AWS and Azure for this series as a start. These two
+platforms tackle the same set of problems using somewhat different approaches,
+so it&rsquo;s interesting to go into their own rabbit holes to understand the details
+in depth. Understanding these basics for each Cloud in depth is key to
+understanding most complex part of these platforms.</p>
+<p>I will use the different approaches to address the same areas in the
+framework that I&rsquo;ll put down in an upcoming step in this series.</p>
+<p>Later, I&rsquo;ll use the framework to solve a few problems but with GCP as the Cloud
+Platform. It&rsquo;s sufficiently less used enough to be an interesting challenge.</p>
+<blockquote>
+<p>Also keep tuned in, I have a secret platform I&rsquo;ll use as another example up
+my sleeve.</p>
+</blockquote>
+<h1 id="closing">Closing</h1>
+<p>Security, Identity, and Access Management in the Cloud has been key
+non-functional requirements that
+I focus on for most designs that I have to build as part of my day job. Most
+other non-functional requirements that you think of such as scalability and
+fault tolerance tend to be case specific and even constrained by other factors
+such as cost and data soverignity. However, security of the platform and the
+systems deployed on the platform is always a priority, mapped directly with key
+business requirements.</p>
+<blockquote>
+<p>If you can only focus on one part of the Cloud, focus on IAM. That&rsquo;s where the secret sauce is.</p>
+</blockquote>
+<p>I&rsquo;ve focused on different areas of security and IAM for different scenarios in
+the past too.
+(such as K8s Authentication Series that I did last year). This will be an
+umbrella series that covers almost every situation you can think of in most
+organisations. There would be edge cases that I miss of course, but that&rsquo;s
+where the framework would step in.</p>
+
+      </article>
+
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2025-02-01_aws-authentication-for-k8s-eks-pod-identities-deep-dive/">AWS Authentication for K8s: EKS Pod Identities Deep Dive</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2025-01-27_aws-authentication-for-k8s-introduction/">AWS Authentication for K8s: Introduction</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2024-12-15_deep-dive-in-to-aws-resource-control-policies/">Deep Dive in to AWS Resource Control Policies</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
+
+
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2025-12-14_stop-using-jump-hosts-for-ec2-windows-instances/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Stop Using Jump Hosts for EC2 Windows Instances</span>
+      </a>
+      
+      
+    </nav>
+
+    <div class="site-footer">
+  <div class="sm-icons">
+  <a href="http://localhost:1313//blog/index.xml" target="_blank" title="rss">
+    <i class="fas fa-rss sm-icon"></i>
+  </a>
+  <a href="https://github.com/chamilad" target="_blank" title="github">
+    <i class="fab fa-github sm-icon"></i>
+  </a>
+  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
+    <i class="fab fa-mastodon sm-icon"></i>
+  </a>
+</div>
+
+  <span> All photos published on this site are copyrighted. </span>
+  <div class="site-footer-item">
+
+  </div>
+</div>
+
+  </main>
+  <script src="/js/highlight.pack.js"></script>
+<script src="/js/theme.js"></script>
+
+
+<script>
+  hljs.initHighlightingOnLoad();
+
+  var posts = document.getElementById('posts-list');
+  posts && quicklink({
+    el: posts,
+    priority: true,
+  });
+</script>
+
+  
+</body>
+
+</html>

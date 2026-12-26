@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2015-11-26_timing-out-of-long-running-methods-in-python/" />
   <link rel="canonical" href="https://chamila.dev/blog/2015-11-26_timing-out-of-long-running-methods-in-python/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Timing Out of Long Running Methods in Python",
       "description" : "\u003cp\u003eSometimes there are conditions under which a function call could not return in a needed time period and would cause unexpected behavior. For example, a file read could take more time than anticipated and leave the code execution without proper control over what to do when such a situation occurs. This can be worse if the said function call directs to an external library which we can’t control.\u003c\/p\u003e\n\u003cp\u003ePython has a nifty module called signal which exposes \u003ca href=\u0022https:\/\/en.wikipedia.org\/wiki\/Unix_signal#POSIX_signals\u0022\u003eUNIX Signal\u003c\/a\u003e numbers and a way to register callbacks for each signal. Out of the UNIX Signals available, what interests us in this particular situation is the \u003ca href=\u0022http:\/\/linux.die.net\/man\/2\/alarm\u0022\u003eSIGALRM\u003c\/a\u003e signal which allows us to sort of wind out an OS level alarm clock that would send a signal to the calling process after the set number of seconds. We can make use of this functionality (only in UNIX of course) to set a timeout before a function call with the possibility to hang or take unexpected durations to finish.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2015",
       "datePublished": "2015-11-26 00:00:00 \u002b0000 UTC",
       "dateModified" : "2015-11-26 00:00:00 \u002b0000 UTC",
@@ -43,6 +43,7 @@ Python has a nifty module called signal which exposes UNIX Signal numbers and a 
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -66,10 +67,31 @@ Python has a nifty module called signal which exposes UNIX Signal numbers and a 
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -80,64 +102,69 @@ Python has a nifty module called signal which exposes UNIX Signal numbers and a 
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
+
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/programming/">Programming</a></li>
+        
+        <li><a href="/tags/python/">Python</a></li>
+        
+        <li><a href="/tags/multi-threading/">Multi Threading</a></li>
+        
+      </ul>
+      
+
+      <h1 class="post-title">Timing Out of Long Running Methods in Python</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2015-11-26">
+          26 November 2015
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>4 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents"></nav>
+      </nav>
+    </details>
+    
 
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Timing Out of Long Running Methods in Python</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2015-11-26 00:00:00 UTC">
-                26 Nov 2015
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~4 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents"></nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p>Sometimes there are conditions under which a function call could not return in a needed time period and would cause unexpected behavior. For example, a file read could take more time than anticipated and leave the code execution without proper control over what to do when such a situation occurs. This can be worse if the said function call directs to an external library which we can’t control.</p>
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents"></nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p>Sometimes there are conditions under which a function call could not return in a needed time period and would cause unexpected behavior. For example, a file read could take more time than anticipated and leave the code execution without proper control over what to do when such a situation occurs. This can be worse if the said function call directs to an external library which we can’t control.</p>
 <p>Python has a nifty module called signal which exposes <a href="https://en.wikipedia.org/wiki/Unix_signal#POSIX_signals">UNIX Signal</a> numbers and a way to register callbacks for each signal. Out of the UNIX Signals available, what interests us in this particular situation is the <a href="http://linux.die.net/man/2/alarm">SIGALRM</a> signal which allows us to sort of wind out an OS level alarm clock that would send a signal to the calling process after the set number of seconds. We can make use of this functionality (only in UNIX of course) to set a timeout before a function call with the possibility to hang or take unexpected durations to finish.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#94e2d5">import</span> <span style="color:#fab387">signal</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#94e2d5">import</span> <span style="color:#fab387">signal</span>
 </span></span><span style="display:flex;"><span><span style="color:#94e2d5">import</span> <span style="color:#fab387">time</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">def</span> <span style="color:#89b4fa">timeout_handler</span>(num, stack):
@@ -170,18 +197,18 @@ Gotcha!
 After: 22:20
 </code></pre><p>Let us take a walk through the code.</p>
 <p>First let’s look at the supposedly long running function. What this does is to simply wait for 60 seconds before continuing. This is to emulate a blocked file read, or a hung server connection.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#cba6f7">def</span> <span style="color:#89b4fa">long_function</span>():
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#cba6f7">def</span> <span style="color:#89b4fa">long_function</span>():
 </span></span><span style="display:flex;"><span>    <span style="color:#89dceb">print</span>(<span style="color:#a6e3a1">&#34;LEEEEROYYY JENKINSSSSS!!!&#34;</span>)
 </span></span><span style="display:flex;"><span>    time<span style="color:#89dceb;font-weight:bold">.</span>sleep(<span style="color:#fab387">60</span>)
 </span></span></code></pre></div><p>We need to tell the signal module to execute our own function when SIGALRM signal is received by the process. So let’s first write a handler function.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#cba6f7">def</span> <span style="color:#89b4fa">timeout_handler</span>(num, stack):
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#cba6f7">def</span> <span style="color:#89b4fa">timeout_handler</span>(num, stack):
 </span></span><span style="display:flex;"><span>    <span style="color:#89dceb">print</span>(<span style="color:#a6e3a1">&#34;Received SIGALRM&#34;</span>)
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">raise</span> <span style="color:#fab387">Exception</span>(<span style="color:#a6e3a1">&#34;FUBAR&#34;</span>)
 </span></span></code></pre></div><p>Notice that in the timeout_handler function we are raising an exception. This is to make our decision making process a bit easier. More on that later. Now let’s register this with the SIGALRM signal.</p>
 <pre tabindex="0"><code>signal.signal(signal.SIGALRM, timeout_handler)
 </code></pre><p>Now when this Python process receives a SIGALRM signal, it will execute the timeout_handler function.</p>
 <p>signal.alarm(10) tells the OS to send a SIGALRM after 10 seconds from this point onwards. After setting the alarm clock we invoke the long running function.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>signal<span style="color:#89dceb;font-weight:bold">.</span>alarm(<span style="color:#fab387">10</span>)
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>signal<span style="color:#89dceb;font-weight:bold">.</span>alarm(<span style="color:#fab387">10</span>)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">try</span>:
 </span></span><span style="display:flex;"><span>    <span style="color:#89dceb">print</span>(<span style="color:#a6e3a1">&#34;Before: </span><span style="color:#a6e3a1">%s</span><span style="color:#a6e3a1">&#34;</span> <span style="color:#89dceb;font-weight:bold">%</span> time<span style="color:#89dceb;font-weight:bold">.</span>strftime(<span style="color:#a6e3a1">&#34;%M:%S&#34;</span>))
@@ -204,7 +231,7 @@ Gotcha!
 After: 22:20
 </code></pre><p>Clear as a bell right?</p>
 <p>Let’s do some tweaking. Let’s not set the OS alarm clock. Let’s send the signal ourselves.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#94e2d5">import</span> <span style="color:#fab387">signal</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#94e2d5">import</span> <span style="color:#fab387">signal</span>
 </span></span><span style="display:flex;"><span><span style="color:#94e2d5">import</span> <span style="color:#fab387">time</span>
 </span></span><span style="display:flex;"><span><span style="color:#94e2d5">import</span> <span style="color:#fab387">os</span>
 </span></span><span style="display:flex;"><span>
@@ -242,41 +269,41 @@ After: 22:20
 <p>Written on November 26, 2015 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/timing-out-of-long-running-methods-in-python-818b3582eed6">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2015-11-17_creating-a-simple-activemq-masterslave-setup/">&lt; Creating a Simple ActiveMQ Master/Slave Setup</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2015-12-10_breadpool-a-thread-pool-for-python/">BreadPool — a Thread Pool for Python &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2015-03-17_apache-stratos-cartridge-agent-day-0/">Apache Stratos Cartridge Agent: Day 0</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2015-03-17_apache-stratos-cartridge-agent-day-0/">Apache Stratos Cartridge Agent: Day 0</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2015-11-17_creating-a-simple-activemq-masterslave-setup/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Creating a Simple ActiveMQ Master/Slave Setup</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2015-12-10_breadpool-a-thread-pool-for-python/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">BreadPool — a Thread Pool for Python</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -291,16 +318,11 @@ After: 22:20
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -316,7 +338,6 @@ After: 22:20
 </script>
 
   
-
 </body>
 
 </html>

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2017-07-13_haproxy-config-syntax-highlighting/" />
   <link rel="canonical" href="https://chamila.dev/blog/2017-07-13_haproxy-config-syntax-highlighting/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "HAProxy Config Syntax Highlighting",
       "description" : "\u003cp\u003eA brief post on getting this done on Atom and Vim.\u003c\/p\u003e\n\u003ch4 id=\u0022atom\u0022\u003eAtom\u003c\/h4\u003e\n\u003cp\u003eJust install \u003ccode\u003elanguage-haproxy\u003c\/code\u003e Atom plugin through either Atom UI or \u003ccode\u003eapm\u003c\/code\u003e .\u003c\/p\u003e\n\u003cpre tabindex=\u00220\u0022\u003e\u003ccode\u003eapm install language-haproxy\n\u003c\/code\u003e\u003c\/pre\u003e\u003cp\u003eWhen opening an \u003ccode\u003ehaproxy.cfg\u003c\/code\u003e file, Atom will detect and highlight accordingly.\u003c\/p\u003e\n\u003cp\u003e\u003cimg src=\u0022\/blog\/img\/2017-07-13_haproxy-config-syntax-highlighting_0.png#layoutTextWidth\u0022 alt=\u0022\u0022\u003e\u003c\/p\u003e\n\u003ch4 id=\u0022vim\u0022\u003eVim\u003c\/h4\u003e\n\u003cp\u003eSyntax highlighting in Vim for HAProxy configuration has been available for more than 10 years it seems from \u003ca href=\u0022http:\/\/vimawesome.com\/plugin\/haproxy\u0022\u003eVimAwesome\u003c\/a\u003e. To enable this, just clone the Github repository, copy the \u003ccode\u003e.vim\u003c\/code\u003e file inside \u003ccode\u003esyntax\/\u003c\/code\u003e folder to \u003ccode\u003e$HOME\/.vim\/syntax\u003c\/code\u003e .\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2017",
       "datePublished": "2017-07-13 05:26:55.729 \u002b0000 UTC",
       "dateModified" : "2017-07-13 05:26:55.729 \u002b0000 UTC",
@@ -49,6 +49,7 @@ Syntax highlighting in Vim for HAProxy configuration has been available for more
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -72,10 +73,31 @@ Syntax highlighting in Vim for HAProxy configuration has been available for more
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -86,70 +108,93 @@ Syntax highlighting in Vim for HAProxy configuration has been available for more
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/vim/">Vim</a></li>
+        
+        <li><a href="/tags/atom/">Atom</a></li>
+        
+        <li><a href="/tags/haproxy/">Haproxy</a></li>
+        
+        <li><a href="/tags/syntax/">Syntax</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">HAProxy Config Syntax Highlighting</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2017-07-13 05:26:55 UTC">
-                13 Jul 2017
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~1 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">HAProxy Config Syntax Highlighting</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2017-07-13">
+          13 July 2017
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>1 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li></li>
+        <li>
+          <ul>
+            <li></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p>A brief post on getting this done on Atom and Vim.</p>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p>A brief post on getting this done on Atom and Vim.</p>
 <h4 id="atom">Atom</h4>
 <p>Just install <code>language-haproxy</code> Atom plugin through either Atom UI or <code>apm</code> .</p>
 <pre tabindex="0"><code>apm install language-haproxy
@@ -168,32 +213,29 @@ cp haproxy/syntax/haproxy.vim $HOME/.vim/syntax/
 <p>Written on July 13, 2017 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/haproxy-config-syntax-highlighting-987fd9ca56be">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2017-07-03_infrastructure-as-code-aws-cloudformation/">&lt; Infrastructure as Code : AWS CloudFormation</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2017-08-22_docker-image-size-concerns-out-of-the-window-squash-with-confidence/">Docker Image Size Concerns Out of the Window — Squash with Confidence &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
+      
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2017-07-03_infrastructure-as-code-aws-cloudformation/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Infrastructure as Code : AWS CloudFormation</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2017-08-22_docker-image-size-concerns-out-of-the-window-squash-with-confidence/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Docker Image Size Concerns Out of the Window — Squash with Confidence</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -208,16 +250,11 @@ cp haproxy/syntax/haproxy.vim $HOME/.vim/syntax/
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -233,7 +270,6 @@ cp haproxy/syntax/haproxy.vim $HOME/.vim/syntax/
 </script>
 
   
-
 </body>
 
 </html>

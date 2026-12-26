@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2024-09-23_aws-backup-restoring-data-and-automated-restore-testing/" />
   <link rel="canonical" href="https://chamila.dev/blog/2024-09-23_aws-backup-restoring-data-and-automated-restore-testing/" /><script type="application/ld+json">
   {
@@ -19,13 +19,13 @@
       "articleSection" : "blog",
       "name" : "AWS Backup: Restoring Data and Automated Restore Testing",
       "headline" : "AWS Backup: Restoring Data and Automated Restore Testing",
-      "description" : "\u003ch2 id=\u0022intro\u0022\u003eIntro\u003c\/h2\u003e\n\u003cdiv style=\u0022position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;\u0022\u003e\n      \u003ciframe allow=\u0022accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\u0022 loading=\u0022eager\u0022 referrerpolicy=\u0022strict-origin-when-cross-origin\u0022 src=\u0022https:\/\/www.youtube.com\/embed\/IWHU6pQXJDg?autoplay=0\u0026amp;controls=1\u0026amp;end=0\u0026amp;loop=0\u0026amp;mute=0\u0026amp;start=0\u0022 style=\u0022position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;\u0022 title=\u0022YouTube video\u0022\u003e\u003c\/iframe\u003e\n    \u003c\/div\u003e\n\n\u003cp\u003eI covered establishing a comprehensive cross-account backup strategy in AWS\nOrganizations in the previous articles and videos.\u003c\/p\u003e\n\u003cp\u003eHowever, as an architect, one of the most frequent patterns I come across in\nthe real world in this space is organisations having an imbalance of backup and\nrecovery strategies. This is when there is a really detailed backup process\nthat includes all the production resources in the backup jobs, with encrypted\nand replicated copies, but having minimum or even zero effort in testing\nrecoverability of the backed up data and having playbooks for such scenarios.\u003c\/p\u003e",
+      "description" : "\u003ch2 id=\u0022intro\u0022\u003eIntro\u003c\/h2\u003e\n\u003cdiv style=\u0022position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;\u0022\u003e\n\t\t\t\u003ciframe allow=\u0022accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\u0022 loading=\u0022eager\u0022 referrerpolicy=\u0022strict-origin-when-cross-origin\u0022 src=\u0022https:\/\/www.youtube.com\/embed\/IWHU6pQXJDg?autoplay=0\u0026amp;controls=1\u0026amp;end=0\u0026amp;loop=0\u0026amp;mute=0\u0026amp;start=0\u0022 style=\u0022position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;\u0022 title=\u0022YouTube video\u0022\u003e\u003c\/iframe\u003e\n\t\t\u003c\/div\u003e\n\n\u003cp\u003eI covered establishing a comprehensive cross-account backup strategy in AWS\nOrganizations in the previous articles and videos.\u003c\/p\u003e\n\u003cp\u003eHowever, as an architect, one of the most frequent patterns I come across in\nthe real world in this space is organisations having an imbalance of backup and\nrecovery strategies. This is when there is a really detailed backup process\nthat includes all the production resources in the backup jobs, with encrypted\nand replicated copies, but having minimum or even zero effort in testing\nrecoverability of the backed up data and having playbooks for such scenarios.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2024",
       "datePublished": "2024-09-23 00:26:50 \u002b1300 \u002b1300",
       "dateModified" : "2024-09-23 00:26:50 \u002b1300 \u002b1300",
@@ -38,8 +38,8 @@
   <meta property="og:type" content="article" />
   <meta name="description" content="Intro
 
-      
-    
+			
+		
 
 I covered establishing a comprehensive cross-account backup strategy in AWS
 Organizations in the previous articles and videos.
@@ -54,6 +54,7 @@ recoverability of the backed up data and having playbooks for such scenarios." /
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -77,10 +78,31 @@ recoverability of the backed up data and having playbooks for such scenarios." /
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -91,76 +113,105 @@ recoverability of the backed up data and having playbooks for such scenarios." /
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/aws/">AWS</a></li>
+        
+        <li><a href="/tags/backup/">Backup</a></li>
+        
+        <li><a href="/tags/restore/">Restore</a></li>
+        
+        <li><a href="/tags/encryption/">Encryption</a></li>
+        
+        <li><a href="/tags/kms/">KMS</a></li>
+        
+        <li><a href="/tags/cmk/">CMK</a></li>
+        
+        <li><a href="/tags/disaster-recovery/">Disaster Recovery</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">AWS Backup: Restoring Data and Automated Restore Testing</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2024-09-23 00:26:50 &#43;1300">
-                23 Sep 2024
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~11 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">AWS Backup: Restoring Data and Automated Restore Testing</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2024-09-23">
+          23 September 2024
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>11 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#intro">Intro</a></li>
-    <li><a href="#setup">Setup</a></li>
-    <li><a href="#in-account-recovery-dynamodb">In-Account Recovery: DynamoDB</a></li>
-    <li><a href="#in-account-recovery-rds">In-Account Recovery: RDS</a></li>
-    <li><a href="#cross-account-recovery">Cross-Account Recovery</a></li>
-    <li><a href="#continuous-restore-testing">Continuous Restore Testing</a></li>
-    <li><a href="#providing-assurance-for-continuous-restore-testing">Providing Assurance for Continuous Restore Testing</a></li>
-    <li><a href="#tldr">tl:dr;</a></li>
+    <li>
+      <ul>
+        <li><a href="#intro">Intro</a></li>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#in-account-recovery-dynamodb">In-Account Recovery: DynamoDB</a></li>
+        <li><a href="#in-account-recovery-rds">In-Account Recovery: RDS</a></li>
+        <li><a href="#cross-account-recovery">Cross-Account Recovery</a></li>
+        <li><a href="#continuous-restore-testing">Continuous Restore Testing</a></li>
+        <li><a href="#providing-assurance-for-continuous-restore-testing">Providing Assurance for Continuous Restore Testing</a></li>
+        <li><a href="#tldr">tl:dr;</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <h2 id="intro">Intro</h2>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#intro">Intro</a></li>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#in-account-recovery-dynamodb">In-Account Recovery: DynamoDB</a></li>
+        <li><a href="#in-account-recovery-rds">In-Account Recovery: RDS</a></li>
+        <li><a href="#cross-account-recovery">Cross-Account Recovery</a></li>
+        <li><a href="#continuous-restore-testing">Continuous Restore Testing</a></li>
+        <li><a href="#providing-assurance-for-continuous-restore-testing">Providing Assurance for Continuous Restore Testing</a></li>
+        <li><a href="#tldr">tl:dr;</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <h2 id="intro">Intro</h2>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/IWHU6pQXJDg?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/IWHU6pQXJDg?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>I covered establishing a comprehensive cross-account backup strategy in AWS
 Organizations in the previous articles and videos.</p>
@@ -208,8 +259,8 @@ be the cross-account backup vault. If you&rsquo;re unfamiliar with cross-account
 backup concepts, refer to <a href="/blog/2023-02-13_aws-backup-cross-account-backups/">my earlier blog
 post</a> and the video on the subject.</p>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/u1ohjqhzTvw?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/u1ohjqhzTvw?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>There is a DynamoDB table called <code>tracking</code> in the <code>workload_a</code> account. There is also an RDS instance called <code>mydb</code> in the same account.
 Both of these resources are encrypted at rest with the same KMS key.</p>
@@ -233,7 +284,8 @@ RDS instance because they represent the two kinds of resources that AWS Backup
 handles with different ways especially when it comes to encryption.</p>
 <blockquote>
 <p>Restoring a snapshot creates a new resource. Snapshots cannnot be restored
-into the same resource (to avoid data loss).</p></blockquote>
+into the same resource (to avoid data loss).</p>
+</blockquote>
 <h2 id="in-account-recovery-dynamodb">In-Account Recovery: DynamoDB</h2>
 <p>Data can be restored from either the resource backup lists or from the AWS
 Backup Console. For DynamoDB for example, the backups made either by AWS Backup
@@ -241,7 +293,8 @@ or DynamoDB itself are visible in the &ldquo;Backups&rdquo; tab in the DynamoDB 
 <img src="/blog/img/2024-09-23_2.png" alt=""></p>
 <blockquote>
 <p>Only the snapshots in the in-account vaults are visible here. No external
-vault based snapshots can be directly accessed by this account.</p></blockquote>
+vault based snapshots can be directly accessed by this account.</p>
+</blockquote>
 <p>The snapshots created by AWS Backup have the <code>arn:aws:backup:&lt;region&gt;</code> prefix
 whereas snapshots created by DynamoDB independantly will have the prefix of
 <code>arn:aws:dynamodb:&lt;region&gt;</code>.</p>
@@ -302,7 +355,7 @@ Jobs.</p>
 job to successfully happen, the target vault (what I called the <em>source vault</em> in
 the last article, yeah, it&rsquo;s a bit confusing) needs to have the proper vault
 policy.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;Version&#34;</span>: <span style="color:#a6e3a1">&#34;2012-10-17&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;Statement&#34;</span>: [
 </span></span><span style="display:flex;"><span>    {
@@ -364,7 +417,8 @@ run.</p>
 <p>AWS recommends that restore testing is done on a non-prod separate account so
 that you wouldn&rsquo;t overwhelm limits and quotas and affect production workloads
 unintentionally. For this demo, I&rsquo;m going to use the same account, as this is
-a productionising detail.</p></blockquote>
+a productionising detail.</p>
+</blockquote>
 <p>Also select the vault and how the snapshots should be selected for restore
 testing. It can be either a random selection from a time frame, or the latest
 snapshot within that time.</p>
@@ -431,45 +485,55 @@ of risk mitigation status for DR scenarios and to be able to provide
 accurate up to date evidence of your work on achieving compliance</li>
 </ol>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2024-08-11_aws-backup-cross-account-backups-in-aws-web-console/">&lt; AWS Backup Cross-Account Backups in AWS Web Console</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2024-10-13_receiving-my-aws-golden-jacket/">Receiving my AWS Golden Jacket &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2024-08-11_aws-backup-cross-account-backups-in-aws-web-console/">AWS Backup Cross-Account Backups in AWS Web Console</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2023-02-13_aws-backup-cross-account-backups/">AWS Backup: Cross-Account Backups</a>
+            
+            <p>How to implement Offsite Backups with AWS</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2023-01-18_aws-backup-intro/">AWS Backup: Introduction</a>
+            
+            <p>How AWS Backup is designed</p>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2024-08-11_aws-backup-cross-account-backups-in-aws-web-console/">AWS Backup Cross-Account Backups in AWS Web Console</a></li>
-    
-    <li><a href="/blog/2023-02-13_aws-backup-cross-account-backups/">AWS Backup: Cross-Account Backups</a></li>
-    
-    <li><a href="/blog/2023-01-18_aws-backup-intro/">AWS Backup: Introduction</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2024-08-11_aws-backup-cross-account-backups-in-aws-web-console/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">AWS Backup Cross-Account Backups in AWS Web Console</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2024-10-13_receiving-my-aws-golden-jacket/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Receiving my AWS Golden Jacket</span>
+      </a>
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -484,16 +548,11 @@ accurate up to date evidence of your work on achieving compliance</li>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -509,7 +568,6 @@ accurate up to date evidence of your work on achieving compliance</li>
 </script>
 
   
-
 </body>
 
 </html>

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2022-11-19_mlops-for-non-ml-engineers/" />
   <link rel="canonical" href="https://chamila.dev/blog/2022-11-19_mlops-for-non-ml-engineers/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "MLOps for Non-ML Engineers 01 - Introduction",
       "description" : "An introduction to ML practices from Software Engineering perspective",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2022",
       "datePublished": "2022-11-19 05:49:28 \u002b1300 NZDT",
       "dateModified" : "2022-11-19 05:49:28 \u002b1300 NZDT",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,74 +101,106 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/machine-learning/">Machine Learning</a></li>
+        
+        <li><a href="/tags/artificial-intelligence/">Artificial Intelligence</a></li>
+        
+        <li><a href="/tags/devops/">DevOps</a></li>
+        
+        <li><a href="/tags/software-engineering/">Software Engineering</a></li>
+        
+        <li><a href="/tags/mlops/">MLOps</a></li>
+        
+        <li><a href="/tags/cloud/">Cloud</a></li>
+        
+        <li><a href="/tags/aws/">AWS</a></li>
+        
+        <li><a href="/tags/sagemaker/">SageMaker</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">MLOps for Non-ML Engineers 01 - Introduction</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2022-11-19 05:49:28 NZDT">
-                19 Nov 2022
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~10 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">MLOps for Non-ML Engineers 01 - Introduction</h1>
+
+      
+      <p class="post-description">An introduction to ML practices from Software Engineering perspective</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2022-11-19">
+          19 November 2022
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>10 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#ml-and-learning-the-basics">ML and Learning the Basics</a></li>
-    <li><a href="#how-is-machine-learning-different">How is Machine Learning Different?</a>
+    <li>
       <ul>
-        <li><a href="#end-product">End Product</a></li>
-        <li><a href="#understanding-data">Understanding Data</a></li>
+        <li><a href="#ml-and-learning-the-basics">ML and Learning the Basics</a></li>
+        <li><a href="#how-is-machine-learning-different">How is Machine Learning Different?</a>
+          <ul>
+            <li><a href="#end-product">End Product</a></li>
+            <li><a href="#understanding-data">Understanding Data</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2022-11-19_mlops_01_header.jpeg"><figcaption>
-      <h4>Bixby Creek Bridge on CA-01 highway, Monterey, California</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#ml-and-learning-the-basics">ML and Learning the Basics</a></li>
+        <li><a href="#how-is-machine-learning-different">How is Machine Learning Different?</a>
+          <ul>
+            <li><a href="#end-product">End Product</a></li>
+            <li><a href="#understanding-data">Understanding Data</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2022-11-19_mlops_01_header.jpeg"><figcaption>
+			<h4>Bixby Creek Bridge on CA-01 highway, Monterey, California</h4>
+		</figcaption>
 </figure>
 
 <blockquote>
@@ -158,7 +212,8 @@
 Dev</a></li>
 <li><a href="/blog/2022-11-28_mlops-for-non-ml-engineers-04/">MLOps for Non-ML Engineers 04 - Unique aspects of an ML Project
 Execution</a></li>
-</ol></blockquote>
+</ol>
+</blockquote>
 <p>Last year I had an opportunity to work with a team of Data Scientists on
 developing an Enterprise AI/ML practice. As someone who had not interacted at
 development level with Machine Learning and AI before, I jumped on the chance
@@ -194,7 +249,8 @@ through it, I could see that at least some concrete real-world examples of
 features have to be explained. In the above mentioned project I worked with
 GCP Vertex and Azure ML Studio, however I&rsquo;ve used Amazon SageMaker as the
 reference provider since AWS is what I work with the most these days. My work
-also involves AWS a lot, so remember to filter the bias.</p></blockquote>
+also involves AWS a lot, so remember to filter the bias.</p>
+</blockquote>
 <h2 id="ml-and-learning-the-basics">ML and Learning the Basics</h2>
 <p>When you&rsquo;re working in a multi-disciplinary team, the key quality to build first
 is a common language for communication. This would take priority over even the
@@ -255,8 +311,8 @@ data sets, or as called later <strong>real world data</strong>. While the source
 data set can be the same for a given two training runs, the pattern the
 algorithm ends up with could be different.</p>
 <figure><img src="/blog/img/2022-11-19_mlops_01_topographic.png"><figcaption>
-      <h4>Image from Analysis of a wind turbine project in the city of Bouar (Central African Republic) - Scientific Figure on ResearchGate. Available from: https://www.researchgate.net/figure/3D-Elevation-map-of-Bangui-outskirts_fig7_340074762 [accessed 22 Nov, 2022]</h4>
-    </figcaption>
+			<h4>Image from Analysis of a wind turbine project in the city of Bouar (Central African Republic) - Scientific Figure on ResearchGate. Available from: https://www.researchgate.net/figure/3D-Elevation-map-of-Bangui-outskirts_fig7_340074762 [accessed 22 Nov, 2022]</h4>
+		</figcaption>
 </figure>
 
 <p>Imagine you have at your table a physical model of one of those topographic maps
@@ -285,7 +341,8 @@ It&rsquo;s better to keep concepts simple for the learning experience. Most
 engineers who are not Data Scientists will be able to contribute without
 having an understanding of the other definitions and use cases (most of the
 time). You might also go &ldquo;that&rsquo;s wrong!&rdquo;. That&rsquo;s because I don&rsquo;t know better.
-For an introduction I think this is good enough.</p></blockquote>
+For an introduction I think this is good enough.</p>
+</blockquote>
 <h3 id="understanding-data">Understanding Data</h3>
 <p>Observations made on a given problem and its possible solutions has a high
 importance in all software development. In fact, in software
@@ -333,7 +390,8 @@ integration</a>
 also allows packaging data
 transformation and loading logic as separate reusable functions so that
 different data sets and even different teams can reuse what has already been
-proven to work.</p></blockquote>
+proven to work.</p>
+</blockquote>
 <p>The scale of data that has to be processed is also something to point out. With
 the massive volume of data involved in Machine Learning, efficient data storage
 and retrieval are problems of their own. Different data management platforms
@@ -345,53 +403,63 @@ focus on data storage optimisation.</p>
 <p>Amazon SageMaker takes a step further with it&rsquo;s
 <a href="https://aws.amazon.com/blogs/machine-learning/using-streaming-ingestion-with-amazon-sagemaker-feature-store-to-make-ml-backed-decisions-in-near-real-time/">Streaming</a>
 functionality to make the data available as quickly as possible without having
-to copy an entire data set across to the compute instance.</p></blockquote>
+to copy an entire data set across to the compute instance.</p>
+</blockquote>
 <p>This part of the process is commonly known as <strong>Exploratory Data Analysis
 (EDA)</strong>.</p>
 <hr>
 <blockquote>
 <p>More comparison between Machine Learning and Software Development continued
-in the next article.</p></blockquote>
+in the next article.</p>
+</blockquote>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2022-11-01_rotating-aws-secrets-manager-secrets-with-lambda/">&lt; Rotating AWS Secrets Manager Secrets with Lambda</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2022-11-22_mlops-for-non-ml-engineers-02/">MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2018-05-17_server-immutability/">Server Immutability</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2017-10-17_adding-a-selfsigned-ssl-certificate-to-aws-acm/">Adding a Self-Signed SSL Certificate to AWS ACM</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2022-11-01_rotating-aws-secrets-manager-secrets-with-lambda/">Rotating AWS Secrets Manager Secrets with Lambda</a>
+            
+            <p>Understanding Secret Stages and Rotation Steps</p>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2018-05-17_server-immutability/">Server Immutability</a></li>
-    
-    <li><a href="/blog/2017-10-17_adding-a-selfsigned-ssl-certificate-to-aws-acm/">Adding a Self-Signed SSL Certificate to AWS ACM</a></li>
-    
-    <li><a href="/blog/2022-11-01_rotating-aws-secrets-manager-secrets-with-lambda/">Rotating AWS Secrets Manager Secrets with Lambda</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2022-11-01_rotating-aws-secrets-manager-secrets-with-lambda/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Rotating AWS Secrets Manager Secrets with Lambda</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2022-11-22_mlops-for-non-ml-engineers-02/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev</span>
+      </a>
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -406,16 +474,11 @@ in the next article.</p></blockquote>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -431,7 +494,6 @@ in the next article.</p></blockquote>
 </script>
 
   
-
 </body>
 
 </html>

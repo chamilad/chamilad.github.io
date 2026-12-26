@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2024-05-31_aws-finops-basics/" />
   <link rel="canonical" href="https://chamila.dev/blog/2024-05-31_aws-finops-basics/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Hit the ground Running with FinOps in AWS",
       "description" : "How to set up an AWS Organization for an optimal FinOps Maturity Journey",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2024",
       "datePublished": "2024-05-31 09:48:59 \u002b1200 NZST",
       "dateModified" : "2024-05-31 09:48:59 \u002b1200 NZST",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,64 +101,88 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
+
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/aws/">aws</a></li>
+        
+        <li><a href="/tags/finops/">finops</a></li>
+        
+        <li><a href="/tags/cloud-financial-management/">Cloud Financial Management</a></li>
+        
+        <li><a href="/tags/cost-optmisation/">Cost Optmisation</a></li>
+        
+        <li><a href="/tags/well-architected/">Well-Architected</a></li>
+        
+      </ul>
+      
+
+      <h1 class="post-title">Hit the ground Running with FinOps in AWS</h1>
+
+      
+      <p class="post-description">How to set up an AWS Organization for an optimal FinOps Maturity Journey</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2024-05-31">
+          31 May 2024
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>8 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
+  <ul>
+    <li><a href="#cost-allocation-tagging">Cost Allocation Tagging</a></li>
+    <li><a href="#aws-budgets">AWS Budgets</a></li>
+    <li><a href="#aws-cost-anomaly-detection">AWS Cost Anomaly Detection</a></li>
+    <li><a href="#bonus-aws-cost-categories">Bonus: AWS Cost Categories</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+      </nav>
+    </details>
+    
 
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Hit the ground Running with FinOps in AWS</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2024-05-31 09:48:59 NZST">
-                31 May 2024
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~8 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents"></nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p><figure><img src="/blog/img/2024_05_31_aws_finops_banner.jpeg"><figcaption>
-      <h4>Sydney Harbour Bridge, about 9 years of build time</h4>
-    </figcaption>
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li><a href="#cost-allocation-tagging">Cost Allocation Tagging</a></li>
+    <li><a href="#aws-budgets">AWS Budgets</a></li>
+    <li><a href="#aws-cost-anomaly-detection">AWS Cost Anomaly Detection</a></li>
+    <li><a href="#bonus-aws-cost-categories">Bonus: AWS Cost Categories</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p><figure><img src="/blog/img/2024_05_31_aws_finops_banner.jpeg"><figcaption>
+			<h4>Sydney Harbour Bridge, about 9 years of build time</h4>
+		</figcaption>
 </figure>
 
 Understanding and managing Cloud Expenditure is an increasingly sought after topic with companies as the focus on Cloud Financial Management is increasing. Existing AWS customers with migrated workloads in the Cloud that are mature are looking to optimise their Cloud Costs and realise the dream of low-cost elasticity.</p>
@@ -208,45 +254,51 @@ Understanding and managing Cloud Expenditure is an increasingly sought after top
 <h1 id="conclusion">Conclusion</h1>
 <p>FinOps maturity takes many iterations of the FinOps phases being implemented to build the Capabilities in the Cloud. The above basic AWS Services can be utilised with minimum effort to start the process, wherever the user is in the maturity journey. They are built with these Capabilities in mind, and helps the users to establish best practices in Cost Management in AWS.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2024-04-03_aws-multi-factor-authentication-in-detail/">&lt; AWS Multi-factor Authentication in Detail</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2024-06-01_rust-profiles-in-aws-sdk/">Using Multiple AWS CLI Profiles in the Rust AWS SDK &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2024-04-03_aws-multi-factor-authentication-in-detail/">AWS Multi-factor Authentication in Detail</a></li>
-    
-    <li><a href="/blog/2024-03-11_deriving-aws-account-id-from-access-key/">Deriving AWS Account ID from Access Key</a></li>
-    
-    <li><a href="/blog/2024-01-18_setting-yubikey-mfa-for-aws-cli-temporary-credentials/">Setting Yubikey MFA for AWS CLI temporary credentials</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2024-04-03_aws-multi-factor-authentication-in-detail/">AWS Multi-factor Authentication in Detail</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2024-03-11_deriving-aws-account-id-from-access-key/">Deriving AWS Account ID from Access Key</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2024-01-18_setting-yubikey-mfa-for-aws-cli-temporary-credentials/">Setting Yubikey MFA for AWS CLI temporary credentials</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2024-04-03_aws-multi-factor-authentication-in-detail/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">AWS Multi-factor Authentication in Detail</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2024-06-01_rust-profiles-in-aws-sdk/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Using Multiple AWS CLI Profiles in the Rust AWS SDK</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -261,16 +313,11 @@ Understanding and managing Cloud Expenditure is an increasingly sought after top
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -286,7 +333,6 @@ Understanding and managing Cloud Expenditure is an increasingly sought after top
 </script>
 
   
-
 </body>
 
 </html>

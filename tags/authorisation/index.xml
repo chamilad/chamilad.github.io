@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Authorisation on chamila.dev</title>
+		<link>http://localhost:1313/tags/authorisation/</link>
+		<description>Recent content in Authorisation on chamila.dev</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 26 Oct 2026 14:05:07 +1300</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/authorisation/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Series Intro: Cloud Authentication and Authorisation Patterns</title>
+				<link>http://localhost:1313/blog/2026-10-26_series-intro-cloud-authentication-and-authorisation-patterns/</link>
+				<pubDate>Mon, 26 Oct 2026 14:05:07 +1300</pubDate>
+				<guid>http://localhost:1313/blog/2026-10-26_series-intro-cloud-authentication-and-authorisation-patterns/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;Back on this after another long hiatus from writing and the videos, a shorter list of excuses.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h1 id=&#34;introduction&#34;&gt;Introduction&lt;/h1&gt;&#xA;&lt;p&gt;One of the most frequent subjects that I have seen people get confused about&#xA;that can be easily made clear when working on the Cloud is authentication and authorisation.&lt;/p&gt;&#xA;&lt;p&gt;It only takes a couple of hours to study the basics needed to understand the&#xA;broader patterns involved, however realistically if you&amp;rsquo;re not focusing on&#xA;working on the Cloud primarily, these &amp;ldquo;basics&amp;rdquo; can easily be forgotten.&#xA;Realistically, you might find yourself studying these basics again and again&#xA;when needed, especially if the primary focus of your work is not managing the Cloud.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

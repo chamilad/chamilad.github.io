@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2018-05-01_little-bit-of-bashfu-for-a-specific-case-of-log-analysis/" />
   <link rel="canonical" href="https://chamila.dev/blog/2018-05-01_little-bit-of-bashfu-for-a-specific-case-of-log-analysis/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "A little bit of Bashfu for a specific case of log analysis",
       "description" : "\u003cp\u003eThis post is not about a solution to a generic issue. This post is about how I found some way to cut and assemble a large log file using a few Bash tools (and subliminally why Unix principle of implementing stuff may be the superior way).\u003c\/p\u003e\n\u003cp\u003eSo today, there came a need to sort through a large access log file for a list of request counts for each key. It’s not just a key — request count relationship. To elaborate briefly,\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2018",
       "datePublished": "2018-05-01 07:46:05.235 \u002b0000 UTC",
       "dateModified" : "2018-05-01 07:46:05.235 \u002b0000 UTC",
@@ -43,6 +43,7 @@ So today, there came a need to sort through a large access log file for a list o
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -66,10 +67,31 @@ So today, there came a need to sort through a large access log file for a list o
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -80,62 +102,71 @@ So today, there came a need to sort through a large access log file for a list o
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
+
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/bash/">Bash</a></li>
+        
+        <li><a href="/tags/log-analysis/">Log Analysis</a></li>
+        
+        <li><a href="/tags/scripting/">Scripting</a></li>
+        
+        <li><a href="/tags/unix/">Unix</a></li>
+        
+        <li><a href="/tags/grep/">Grep</a></li>
+        
+      </ul>
+      
+
+      <h1 class="post-title">A little bit of Bashfu for a specific case of log analysis</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2018-05-01">
+          1 May 2018
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>6 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents"></nav>
+      </nav>
+    </details>
+    
 
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">A little bit of Bashfu for a specific case of log analysis</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2018-05-01 07:46:05 UTC">
-                01 May 2018
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~6 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents"></nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p>This post is not about a solution to a generic issue. This post is about how I found some way to cut and assemble a large log file using a few Bash tools (and subliminally why Unix principle of implementing stuff may be the superior way).</p>
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents"></nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p>This post is not about a solution to a generic issue. This post is about how I found some way to cut and assemble a large log file using a few Bash tools (and subliminally why Unix principle of implementing stuff may be the superior way).</p>
 <p>So today, there came a need to sort through a large access log file for a list of request counts for each key. It’s not just a key — request count relationship. To elaborate briefly,</p>
 <p>In WSO2 API Manager, authentication happens through OAuth2. This involves a Consumer Key for a particular application and user, and a pair of access, refresh tokens to be used in actual API invocation. A particular <strong>Consumer Key</strong> can be used to generate multiple <strong>Access Tokens</strong>and <strong>Refresh Tokens</strong>. The requirement was to find how many requests were done using <strong>Access Tokens</strong> mapped to each <strong>Consumer Key</strong>. It’s only the <strong>Access Token</strong> that gets logged into the access log, so getting to this list of numbers required some kind of scripting.</p>
 <p>I start with one-liners.</p>
@@ -211,8 +242,8 @@ done &lt; tokens.txt;
 <p>First I need to sort the retrieved list of consumer keys in <code>db_output.txt</code> file, by the contents of the first column.</p>
 <pre tabindex="0"><code>cat db_output.txt | sort -k1 &gt; db_output_sorted.txt
 </code></pre><p>Following is the ad-hoc script I come up with to perform the advanced bashfu.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#!/bin/bash
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#!/bin/bash
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#f5e0dc">prev_consumer_key</span><span style="color:#89dceb;font-weight:bold">=</span><span style="color:#a6e3a1">&#34;&#34;</span>
 </span></span><span style="display:flex;"><span><span style="color:#f5e0dc">prev_access_token</span><span style="color:#89dceb;font-weight:bold">=</span><span style="color:#a6e3a1">&#34;&#34;</span>
 </span></span><span style="display:flex;"><span><span style="color:#f5e0dc">prev_username</span><span style="color:#89dceb;font-weight:bold">=</span><span style="color:#a6e3a1">&#34;&#34;</span>
@@ -277,9 +308,10 @@ consumer_key100   username100   appname100   1
 </code></pre><p>Flawless Victory!!!</p>
 <p><img src="/blog/img/2018-05-01_little-bit-of-bashfu-for-a-specific-case-of-log-analysis_3.gif#layoutTextWidth" alt=""></p>
 <blockquote>
-<p>The path taken here isn’t the only way to achieve the same result. The following much simpler script takes a different approach using <code>awk</code> to sum up the request counts, and it turns out to be a few seconds faster than the first script (even with the additional IO and nested looping)!!</p></blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#!/bin/bash
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>
+<p>The path taken here isn’t the only way to achieve the same result. The following much simpler script takes a different approach using <code>awk</code> to sum up the request counts, and it turns out to be a few seconds faster than the first script (even with the additional IO and nested looping)!!</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#!/bin/bash
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># loop, read last line for the input values</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">while</span> <span style="color:#89dceb">read</span> line; <span style="color:#cba6f7">do</span>
 </span></span><span style="display:flex;"><span>  <span style="color:#6c7086;font-style:italic"># read values from the line delimitted by `|`</span>
@@ -309,32 +341,29 @@ consumer_key100   username100   appname100   1
 <p>Written on May 1, 2018 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/a-little-bit-of-bashfu-for-a-specific-case-of-log-analysis-9a7c95d9f6ac">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2017-11-12_sample-wso2-ei-cache-mediator-based-token-caching/">&lt; Sample: WSO2 EI Cache Mediator based Token Caching</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2018-05-15_basic-process-metrics-collection-and-visualization-in-linux/">Basic Process Metrics Collection and Visualization in Linux &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
+      
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2017-11-12_sample-wso2-ei-cache-mediator-based-token-caching/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Sample: WSO2 EI Cache Mediator based Token Caching</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2018-05-15_basic-process-metrics-collection-and-visualization-in-linux/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Basic Process Metrics Collection and Visualization in Linux</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -349,16 +378,11 @@ consumer_key100   username100   appname100   1
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -374,7 +398,6 @@ consumer_key100   username100   appname100   1
 </script>
 
   
-
 </body>
 
 </html>

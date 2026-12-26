@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="Hugo 0.165.0">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Chamila" />
+  <meta property="og:url" content="https://chamila.dev/talks/lambda-rust/" />
+  <link rel="canonical" href="https://chamila.dev/talks/lambda-rust/" /><script type="application/ld+json">
+  {
+      "@context" : "http://schema.org",
+      "@type" : "BlogPosting",
+      "mainEntityOfPage": {
+           "@type": "WebPage",
+           "@id": "https:\/\/chamila.dev\/"
+      },
+      "articleSection" : "talks",
+      "name" : "Using Rust with AWS Lambda",
+      "headline" : "Using Rust with AWS Lambda",
+      "description" : "Getting started with Rust in AWS Lambda Functions",
+      "inLanguage" : "en-US",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
+      "copyrightYear" : "2024",
+      "datePublished": "2024-02-20 00:00:00 \u002b0000 UTC",
+      "dateModified" : "2024-02-20 00:00:00 \u002b0000 UTC",
+      "url" : "https:\/\/chamila.dev\/talks\/lambda-rust\/",
+      "keywords" : [  ]
+  }
+</script>
+<title>Using Rust with AWS Lambda - chamila.dev</title>
+  <meta property="og:title" content="Using Rust with AWS Lambda - chamila.dev" />
+  <meta property="og:type" content="article" />
+  <meta name="description" content="Getting started with Rust in AWS Lambda Functions" />
+
+  <link rel="stylesheet" href="https://unpkg.com/flexboxgrid@6.3.1/dist/flexboxgrid.min.css" />
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
+  <link rel="stylesheet" href="/css/index.css">
+  <link rel="stylesheet" href="/css/light.css">
+  <link rel="stylesheet" href="/css/dark.css">
+  <link href="/blog/index.xml" rel="alternate" type="application/rss+xml" title="chamila.dev">
+
+  <link href="/fa/css/all.css" rel="stylesheet">
+
+  
+  
+  
+  
+  <script>
+    
+
+    (function (undefined) { }).call('object' === typeof window && window || 'object' === typeof self && self || 'object' === typeof global && global || {});
+  </script>
+
+  
+
+</head>
+
+
+<body class="theme-light">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
+  <div id="floating-menu">
+    <button id="switch-to-dark">
+      <i class="fas fa-moon"></i>
+    </button>
+    <button id="switch-to-light" class="current-theme">
+      <i class="fas fa-sun"></i>
+    </button>
+  </div>
+</div>
+
+    </div>
+  </div>
+</header>
+
+  <header class="post-header">
+    <div class="post-header-content">
+      
+
+      <h1 class="post-title">Using Rust with AWS Lambda</h1>
+
+      
+      <p class="post-description">Getting started with Rust in AWS Lambda Functions</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2024-02-20">
+          20 February 2024
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>0 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents"></nav>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents"></nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        
+      </article>
+
+      
+      
+    </div>
+
+
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/talks/aws-compliance-twitch/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Security and Governance Compliance in AWS Solutions</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/talks/aws-backup-strategies/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">3-2-1 on AWS with AWS Backup</span>
+      </a>
+      
+    </nav>
+
+    <div class="site-footer">
+  <div class="sm-icons">
+  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
+    <i class="fas fa-rss sm-icon"></i>
+  </a>
+  <a href="https://github.com/chamilad" target="_blank" title="github">
+    <i class="fab fa-github sm-icon"></i>
+  </a>
+  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
+    <i class="fab fa-mastodon sm-icon"></i>
+  </a>
+</div>
+
+  <span> All photos published on this site are copyrighted. </span>
+  <div class="site-footer-item">
+
+  </div>
+</div>
+
+  </main>
+  <script src="/js/highlight.pack.js"></script>
+<script src="/js/theme.js"></script>
+
+
+<script>
+  hljs.initHighlightingOnLoad();
+
+  var posts = document.getElementById('posts-list');
+  posts && quicklink({
+    el: posts,
+    priority: true,
+  });
+</script>
+
+  
+</body>
+
+</html>

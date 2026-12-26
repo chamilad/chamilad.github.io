@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2025-08-13_how-to-build-secure-cloud-applications/" />
   <link rel="canonical" href="https://chamila.dev/blog/2025-08-13_how-to-build-secure-cloud-applications/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "How to Securely Design and Build Cloud Applications",
       "description" : "After the Tea App for Women investigation I thought contributing to the solution",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2025",
       "datePublished": "2025-08-13 14:11:38 \u002b1200 NZST",
       "dateModified" : "2025-08-13 14:11:38 \u002b1200 NZST",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,80 +101,108 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/aws/">aws</a></li>
+        
+        <li><a href="/tags/cloud/">cloud</a></li>
+        
+        <li><a href="/tags/security/">security</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">How to Securely Design and Build Cloud Applications</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2025-08-13 14:11:38 NZST">
-                13 Aug 2025
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~13 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">How to Securely Design and Build Cloud Applications</h1>
+
+      
+      <p class="post-description">After the Tea App for Women investigation I thought contributing to the solution</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2025-08-13">
+          13 August 2025
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>13 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#principles-and-guidelines">Principles and Guidelines</a></li>
-    <li><a href="#rbac-and-least-privilege-principle">RBAC and Least Privilege Principle</a></li>
-    <li><a href="#defense-in-depth">Defense in Depth</a></li>
-    <li><a href="#segmented-path-to-production">Segmented Path to Production</a></li>
-    <li><a href="#data-classification-and-separation">Data Classification and Separation</a></li>
-    <li><a href="#practices">Practices</a>
+    <li>
       <ul>
-        <li><a href="#config-as-code">Config as Code</a></li>
-        <li><a href="#secure-secrets-management">Secure Secrets Management</a></li>
-        <li><a href="#managed-observability">(Managed) Observability</a></li>
+        <li><a href="#principles-and-guidelines">Principles and Guidelines</a></li>
+        <li><a href="#rbac-and-least-privilege-principle">RBAC and Least Privilege Principle</a></li>
+        <li><a href="#defense-in-depth">Defense in Depth</a></li>
+        <li><a href="#segmented-path-to-production">Segmented Path to Production</a></li>
+        <li><a href="#data-classification-and-separation">Data Classification and Separation</a></li>
+        <li><a href="#practices">Practices</a>
+          <ul>
+            <li><a href="#config-as-code">Config as Code</a></li>
+            <li><a href="#secure-secrets-management">Secure Secrets Management</a></li>
+            <li><a href="#managed-observability">(Managed) Observability</a></li>
+          </ul>
+        </li>
+        <li><a href="#conclusion">Conclusion</a></li>
       </ul>
     </li>
-    <li><a href="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/eDwrs9_Yf2o?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
-    </div>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#principles-and-guidelines">Principles and Guidelines</a></li>
+        <li><a href="#rbac-and-least-privilege-principle">RBAC and Least Privilege Principle</a></li>
+        <li><a href="#defense-in-depth">Defense in Depth</a></li>
+        <li><a href="#segmented-path-to-production">Segmented Path to Production</a></li>
+        <li><a href="#data-classification-and-separation">Data Classification and Separation</a></li>
+        <li><a href="#practices">Practices</a>
+          <ul>
+            <li><a href="#config-as-code">Config as Code</a></li>
+            <li><a href="#secure-secrets-management">Secure Secrets Management</a></li>
+            <li><a href="#managed-observability">(Managed) Observability</a></li>
+          </ul>
+        </li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/eDwrs9_Yf2o?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+		</div>
 
 <p>In the last post/video, I tried to replicate the stupidity of (almost)
 intentionally exposing your private user data as a public bucket/database.
@@ -162,7 +212,8 @@ feel a little incomplete. I broke down what could&rsquo;ve possibly gone wrong, 
 didn&rsquo;t show how to fix it, or prevent that from happening.</p>
 <blockquote>
 <p>and apparently a new similar app, TeaOnHer has leaked user data in a similar
-manner. there&rsquo;s a joke about copying homework somewhere around here</p></blockquote>
+manner. there&rsquo;s a joke about copying homework somewhere around here</p>
+</blockquote>
 <p>So I thought of contributing to the solution, show how to not make insecure web
 applications, show how to put safeguards in, so that even if some guy fresh out
 of a sales stint in big-tech wanted to make a bucket public, wouldn&rsquo;t be able
@@ -283,7 +334,8 @@ during standup for the people with <code>AdministratorAccess</code>, that&rsquo;
 effective as asking a cat not to hunt birds. You can only rely on policies to
 actually rely on people doing the right thing.</p>
 <blockquote>
-<p>Don&rsquo;t depend on good intentions, depend on controls! - someone, I can&rsquo;t remember who</p></blockquote>
+<p>Don&rsquo;t depend on good intentions, depend on controls! - someone, I can&rsquo;t remember who</p>
+</blockquote>
 <h2 id="data-classification-and-separation">Data Classification and Separation</h2>
 <p>There will different types of data that will be produced by your application
 during its lifetime of production operation. You need to be able to define how
@@ -412,45 +464,51 @@ you think about cloud software development security. If it did, then it&rsquo;s 
 matter of finding more information on how to implement concrete practices and
 architecture components for your specific design.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2025-08-05_is-it-that-easy-to-make-stupid-mistakes---trying-to-reproduce-the-tea-app-situation/">&lt; Is it that easy to make stupid mistakes? - Trying to Reproduce the Tea App Situation</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2025-10-21_what-aws-outtage-really-means/">What AWS outtage really means &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2024-03-11_deriving-aws-account-id-from-access-key/">Deriving AWS Account ID from Access Key</a></li>
-    
-    <li><a href="/blog/2025-02-01_aws-authentication-for-k8s-eks-pod-identities-deep-dive/">AWS Authentication for K8s: EKS Pod Identities Deep Dive</a></li>
-    
-    <li><a href="/blog/2025-01-27_aws-authentication-for-k8s-introduction/">AWS Authentication for K8s: Introduction</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2024-03-11_deriving-aws-account-id-from-access-key/">Deriving AWS Account ID from Access Key</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2025-02-01_aws-authentication-for-k8s-eks-pod-identities-deep-dive/">AWS Authentication for K8s: EKS Pod Identities Deep Dive</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2025-01-27_aws-authentication-for-k8s-introduction/">AWS Authentication for K8s: Introduction</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2025-08-05_is-it-that-easy-to-make-stupid-mistakes---trying-to-reproduce-the-tea-app-situation/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Is it that easy to make stupid mistakes? - Trying to Reproduce the Tea App Situation</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2025-10-21_what-aws-outtage-really-means/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">What AWS outtage really means</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -465,16 +523,11 @@ architecture components for your specific design.</p>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -490,7 +543,6 @@ architecture components for your specific design.</p>
 </script>
 
   
-
 </body>
 
 </html>

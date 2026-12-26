@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2023-06-19_pi-hole-restore-cli-tool/" />
   <link rel="canonical" href="https://chamila.dev/blog/2023-06-19_pi-hole-restore-cli-tool/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Pi-hole Restore CLI Tool",
       "description" : "A CLI tool to restore a Pi-hole teleporter archive",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2023",
       "datePublished": "2023-06-19 00:09:59 \u002b1200 NZST",
       "dateModified" : "2023-06-19 00:09:59 \u002b1200 NZST",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,70 +101,88 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/pi-hole/">Pi-hole</a></li>
+        
+        <li><a href="/tags/rust/">Rust</a></li>
+        
+        <li><a href="/tags/php/">PHP</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Pi-hole Restore CLI Tool</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2023-06-19 00:09:59 NZST">
-                19 Jun 2023
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~5 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Pi-hole Restore CLI Tool</h1>
+
+      
+      <p class="post-description">A CLI tool to restore a Pi-hole teleporter archive</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2023-06-19">
+          19 June 2023
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>5 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#introducing-pihole_restore">Introducing <code>pihole_restore</code></a></li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#learnings">Learnings</a></li>
+    <li>
+      <ul>
+        <li><a href="#introducing-pihole_restore">Introducing <code>pihole_restore</code></a></li>
+        <li><a href="#usage">Usage</a></li>
+        <li><a href="#learnings">Learnings</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2023-06-19_pihole_restore.png"><figcaption>
-      <h4>A loading tunnel in Wrights Hill Fortress</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#introducing-pihole_restore">Introducing <code>pihole_restore</code></a></li>
+        <li><a href="#usage">Usage</a></li>
+        <li><a href="#learnings">Learnings</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2023-06-19_pihole_restore.png"><figcaption>
+			<h4>A loading tunnel in Wrights Hill Fortress</h4>
+		</figcaption>
 </figure>
 
 <p>I made a thing (this time more niche than the last project).</p>
@@ -165,7 +205,7 @@ to write a tool myself.</p>
 <p><a href="https://github.com/chamilad/pihole-restore/"><code>pihole_restore</code></a> is a CLI tool
 to import a pi-hole backup archive file to a running pi-hole instance. It is a
 pretty straight forward task, so nothing more to elaborate here.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pihole_restore -f pihole-backup.tar.gz
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pihole_restore -f pihole-backup.tar.gz
 </span></span></code></pre></div><p><img src="/blog/img/2023-06-19_pihole_restore_output.png" alt="pihole_restore"></p>
 <p>It also allows you to selectively restore only a few configurations, such as
 DNS entries, adlists etc. I&rsquo;ve essentially duplicated the functionality in the
@@ -175,7 +215,7 @@ Web UI into a CLI.</p>
 scripts for the Web UI for the most part. This is especially true for the admin
 sub-command (<code>pihole -a</code>), where it just calls the PHP script directly as
 needed.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># the cli command</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># the cli command</span>
 </span></span><span style="display:flex;"><span>pihole -a teleporter
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># translates into</span>
@@ -186,15 +226,16 @@ restoring it. There&rsquo;s only one PHP script for both of these functions,
 the <code>php</code> interpreter. The restore functionality is behind a decision based on
 a request variable (which is established by the server when the Web UI form is
 submitted).</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#cba6f7">if</span> (isset(<span style="color:#f5e0dc">$_POST</span>[<span style="color:#a6e3a1">&#39;action&#39;</span>])) {
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#cba6f7">if</span> (isset(<span style="color:#f5e0dc">$_POST</span>[<span style="color:#a6e3a1">&#39;action&#39;</span>])) {
 </span></span><span style="display:flex;"><span>  <span style="color:#6c7086;font-style:italic">// import configuration
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>} <span style="color:#cba6f7">else</span> {
+</span></span></span><span style="display:flex;"><span>} <span style="color:#cba6f7">else</span> {
 </span></span><span style="display:flex;"><span>  <span style="color:#6c7086;font-style:italic">// backup configuration
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>}
+</span></span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><blockquote>
 <p>I first tried to see if I can wrangle <code>php</code> to somehow inject variables into
 the <code>$_REQUEST</code> object. It&rsquo;s been 12 years since I last touched PHP, but the PTSD
-kicked in pretty soon.</p></blockquote>
+kicked in pretty soon.</p>
+</blockquote>
 <p>After reading this part of the code base and finding the related scripts, it
 was a straightforward task to write a CLI tool. So I decided to complicate
 things and try to learn Rust while doing so.</p>
@@ -226,7 +267,7 @@ events, since <code>syncthing</code> first starts copying contents to a <code>.t
 then renames it). Once a file is detected, it runs <code>pihole_restore</code> with the
 new file as the input. <code>systemd-journal</code> logs help me debug if things don&rsquo;t go
 according to plan.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>inotifywait -q -m -e moved_to --format <span style="color:#a6e3a1">&#39;%f&#39;</span> <span style="color:#a6e3a1">&#34;</span><span style="color:#a6e3a1">${</span><span style="color:#f5e0dc">WATCH_DIR</span><span style="color:#a6e3a1">}</span><span style="color:#a6e3a1">&#34;</span> | <span style="color:#cba6f7">while</span> <span style="color:#89dceb">read</span> f; <span style="color:#cba6f7">do</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>inotifywait -q -m -e moved_to --format <span style="color:#a6e3a1">&#39;%f&#39;</span> <span style="color:#a6e3a1">&#34;</span><span style="color:#a6e3a1">${</span><span style="color:#f5e0dc">WATCH_DIR</span><span style="color:#a6e3a1">}</span><span style="color:#a6e3a1">&#34;</span> | <span style="color:#cba6f7">while</span> <span style="color:#89dceb">read</span> f; <span style="color:#cba6f7">do</span>
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">if</span> <span style="color:#89dceb;font-weight:bold">[[</span> <span style="color:#f5e0dc">$f</span> <span style="color:#89dceb;font-weight:bold">==</span> *.tar.gz <span style="color:#89dceb;font-weight:bold">]]</span>; <span style="color:#cba6f7">then</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f5e0dc">RUST_LOG</span><span style="color:#89dceb;font-weight:bold">=</span>debug /usr/bin/pihole-restore -f <span style="color:#a6e3a1">${</span><span style="color:#f5e0dc">WATCH_DIR</span><span style="color:#a6e3a1">}</span>/<span style="color:#a6e3a1">${</span><span style="color:#f5e0dc">f</span><span style="color:#a6e3a1">}</span> -c
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">else</span>
@@ -250,32 +291,29 @@ write a small article on it in the future.</p>
 rolled out with pi-hole future releases. I&rsquo;m just going to have to keep an eye
 on the release notes for now.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2023-06-04_information-security-compliance-in-aws-solutions/">&lt; Information Security Compliance in AWS Solutions</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2024-01-15_getting-started-with-aws-rust-sdk/">Getting Started with AWS Rust SDK &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
+      
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2023-06-04_information-security-compliance-in-aws-solutions/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Information Security Compliance in AWS Solutions</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2024-01-15_getting-started-with-aws-rust-sdk/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Getting Started with AWS Rust SDK</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -290,16 +328,11 @@ on the release notes for now.</p>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -315,7 +348,6 @@ on the release notes for now.</p>
 </script>
 
   
-
 </body>
 
 </html>

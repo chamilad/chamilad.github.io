@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2022-11-25_mlops-for-non-ml-engineers-03/" />
   <link rel="canonical" href="https://chamila.dev/blog/2022-11-25_mlops-for-non-ml-engineers-03/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev",
       "description" : "An introduction to ML practices from a Software Engineering perspective",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2022",
       "datePublished": "2022-11-25 06:37:25 \u002b1300 NZDT",
       "dateModified" : "2022-11-25 06:37:25 \u002b1300 NZDT",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,75 +101,108 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/machine-learning/">Machine Learning</a></li>
+        
+        <li><a href="/tags/artificial-intelligence/">Artificial Intelligence</a></li>
+        
+        <li><a href="/tags/devops/">DevOps</a></li>
+        
+        <li><a href="/tags/software-engineering/">Software Engineering</a></li>
+        
+        <li><a href="/tags/mlops/">MLOps</a></li>
+        
+        <li><a href="/tags/cloud/">Cloud</a></li>
+        
+        <li><a href="/tags/aws/">AWS</a></li>
+        
+        <li><a href="/tags/sagemaker/">SageMaker</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2022-11-25 06:37:25 NZDT">
-                25 Nov 2022
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~10 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev</h1>
+
+      
+      <p class="post-description">An introduction to ML practices from a Software Engineering perspective</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2022-11-25">
+          25 November 2022
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>10 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#how-is-machine-learning-different">How is Machine Learning Different?</a>
+    <li>
       <ul>
-        <li><a href="#source-version-control">Source Version Control</a></li>
-        <li><a href="#pipelines">Pipelines</a></li>
-        <li><a href="#change-management">Change Management</a></li>
-        <li><a href="#continuous-training">Continuous Training</a></li>
+        <li><a href="#how-is-machine-learning-different">How is Machine Learning Different?</a>
+          <ul>
+            <li><a href="#source-version-control">Source Version Control</a></li>
+            <li><a href="#pipelines">Pipelines</a></li>
+            <li><a href="#change-management">Change Management</a></li>
+            <li><a href="#continuous-training">Continuous Training</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2022-11-25_mlops_03_header.jpeg"><figcaption>
-      <h4>Evans Bay, Wellington</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#how-is-machine-learning-different">How is Machine Learning Different?</a>
+          <ul>
+            <li><a href="#source-version-control">Source Version Control</a></li>
+            <li><a href="#pipelines">Pipelines</a></li>
+            <li><a href="#change-management">Change Management</a></li>
+            <li><a href="#continuous-training">Continuous Training</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2022-11-25_mlops_03_header.jpeg"><figcaption>
+			<h4>Evans Bay, Wellington</h4>
+		</figcaption>
 </figure>
 
 <h2 id="how-is-machine-learning-different">How is Machine Learning Different?</h2>
@@ -160,7 +215,8 @@ the <a href="/blog/2022-11-22_mlops-for-non-ml-engineers-02/">previous article</
 <li>MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev</li>
 <li><a href="/blog/2022-11-28_mlops-for-non-ml-engineers-04/">MLOps for Non-ML Engineers 04 - Unique aspects of an ML Project
 Execution</a></li>
-</ol></blockquote>
+</ol>
+</blockquote>
 <h3 id="source-version-control">Source Version Control</h3>
 <p>Software development and version controlling is virtually impossible to
 separate. Yes, there are still people who treat attaching source code to emails
@@ -199,7 +255,8 @@ in the code.</p>
 the apeal for the Data Scientists. Visualisations and long running sessions
 that are not usually part of software development have good support in the
 Notebooks. I like working on the IDE I&rsquo;m used to with the support features
-and the shortcuts that I have already trained with.</p></blockquote>
+and the shortcuts that I have already trained with.</p>
+</blockquote>
 <p>Version controlling Notebooks takes some effort. Each execution of the Notebook
 can produce a diff, and none of the other factors will not have changed. This
 is because the Cell outputs are saved in Notebook Markdown itself. Whether to
@@ -234,7 +291,8 @@ an earlier state, you may not have initiated a git repository at all.</p>
 <p>Various Cloud ML Platforms and PaaS products have streamlined their workflows
 to include these best practices to cover processes with features. They are
 general enough for team specific approaches to build on top of. User training
-and custom integrations would also help cover the gaps for each team.</p></blockquote>
+and custom integrations would also help cover the gaps for each team.</p>
+</blockquote>
 <p>Reviewing code changes to Notebooks is another concern. Notebooks are worked on
 as a rendered version of the Markdown it is serialised in, and a diff produced
 from the two Markdown versions isn&rsquo;t really helpful to a reviewer. There are
@@ -282,7 +340,8 @@ two (or more) Models are deployed to the same Endpoint with a traffic split.</p>
 <p>Different platforms support different methods of managing endpoint
 deployment. For an example, at the time of writing this, GCP Vertex offers
 easier management of traffic splits, where as Azure ML Platform provides more
-control with less ease of use.</p></blockquote>
+control with less ease of use.</p>
+</blockquote>
 <p>The Model Deployment Pipeline can focus on deployment aspect of the given Model
 version. However some teams implement Model deployment as a separate Notebook itself. This
 can be the approach for some use cases since Model testing can be ad-hoc to
@@ -296,7 +355,8 @@ the final model can do predictions. For an example, an inference request could
 contain raw data from a frontend which are not normalised, scaled, or one hot
 encoded. These could be incrementally done by different steps in the inference
 pipeline so that final model deployment code can be separate from data
-transformation.</p></blockquote>
+transformation.</p>
+</blockquote>
 <h3 id="change-management">Change Management</h3>
 <p>As discussed above, source code version control can be tricky itself. However
 it becomes more complex when it comes to release version management. In typical
@@ -331,7 +391,8 @@ to be different for various problem types and the scope of real world data the
 Model would work with.</p>
 <blockquote>
 <p>I can&rsquo;t quote anyone on this three month number, as I don&rsquo;t remember who I
-heard it from. Your results may vary.</p></blockquote>
+heard it from. Your results may vary.</p>
+</blockquote>
 <p>The process of <strong>Continuous Training</strong> is used to tackle this problem, where
 either source training data drift detection or Model inference accuracy
 reduction below a threshold, automatically triggers a training job. The new
@@ -344,7 +405,8 @@ Training</a>.
 You can point to a previously run training job and the dataset along with the
 trained Model and can result in a Model trained on the latest data with less
 time and resources spent on than a full retraining. This can be done for both
-built-in and custom algorithms.</p></blockquote>
+built-in and custom algorithms.</p>
+</blockquote>
 <hr>
 <p>With these differences in place, Machine Learning engineering distinguishes
 itself from what would be typical DevOps responsibilities. More time and
@@ -353,45 +415,55 @@ communicating the limitations of a platform back needs to be
 clear and understandable. Let&rsquo;s look at other aspects involved in being an ML
 Engineer in a Data Science team in the next article.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2022-11-22_mlops-for-non-ml-engineers-02/">&lt; MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2022-11-28_mlops-for-non-ml-engineers-04/">MLOps for Non-ML Engineers 04 - Unique aspects of an ML Project Execution &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2022-11-22_mlops-for-non-ml-engineers-02/">MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev</a>
+            
+            <p>An introduction to ML practices from a Software Engineering perspective</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2022-11-19_mlops-for-non-ml-engineers/">MLOps for Non-ML Engineers 01 - Introduction</a>
+            
+            <p>An introduction to ML practices from Software Engineering perspective</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2018-05-17_server-immutability/">Server Immutability</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2022-11-22_mlops-for-non-ml-engineers-02/">MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev</a></li>
-    
-    <li><a href="/blog/2022-11-19_mlops-for-non-ml-engineers/">MLOps for Non-ML Engineers 01 - Introduction</a></li>
-    
-    <li><a href="/blog/2018-05-17_server-immutability/">Server Immutability</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2022-11-22_mlops-for-non-ml-engineers-02/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2022-11-28_mlops-for-non-ml-engineers-04/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">MLOps for Non-ML Engineers 04 - Unique aspects of an ML Project Execution</span>
+      </a>
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -406,16 +478,11 @@ Engineer in a Data Science team in the next article.</p>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -431,7 +498,6 @@ Engineer in a Data Science team in the next article.</p>
 </script>
 
   
-
 </body>
 
 </html>

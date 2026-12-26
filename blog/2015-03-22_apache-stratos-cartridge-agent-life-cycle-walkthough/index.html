@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2015-03-22_apache-stratos-cartridge-agent-life-cycle-walkthough/" />
   <link rel="canonical" href="https://chamila.dev/blog/2015-03-22_apache-stratos-cartridge-agent-life-cycle-walkthough/" /><script type="application/ld+json">
   {
@@ -19,13 +19,13 @@
       "articleSection" : "blog",
       "name" : "Apache Stratos Cartridge Agent: Life Cycle Walkthough",
       "headline" : "Apache Stratos Cartridge Agent: Life Cycle Walkthough",
-      "description" : "\u003cblockquote\u003e\n\u003cp\u003eThis is a part of a series of articles on Apache Stratos Cartridge Agent. If you feel like you’ve missed the memo, why not start from the \u003ca href=\u0022\/apache-stratos-cartridge-agent-day-0-55536f74f021#.9avlnvbnz\u0022\u003efirst article\u003c\/a\u003e?\u003c\/p\u003e\u003c\/blockquote\u003e\n\u003cp\u003eThe Cartridge Agent is (usually) the first service that starts in a spawned Cartridge instance. From that point onward, it is responsible for keeping the relevant services running, communicating with Stratos to subscribe and publish to message broker topics, processing received events, artifact distribution and health statistics reporting. In this article we will discuss in detail, in which order these tasks are performed.\u003c\/p\u003e",
+      "description" : "\u003cblockquote\u003e\n\u003cp\u003eThis is a part of a series of articles on Apache Stratos Cartridge Agent. If you feel like you’ve missed the memo, why not start from the \u003ca href=\u0022\/apache-stratos-cartridge-agent-day-0-55536f74f021#.9avlnvbnz\u0022\u003efirst article\u003c\/a\u003e?\u003c\/p\u003e\n\u003c\/blockquote\u003e\n\u003cp\u003eThe Cartridge Agent is (usually) the first service that starts in a spawned Cartridge instance. From that point onward, it is responsible for keeping the relevant services running, communicating with Stratos to subscribe and publish to message broker topics, processing received events, artifact distribution and health statistics reporting. In this article we will discuss in detail, in which order these tasks are performed.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2015",
       "datePublished": "2015-03-22 00:00:00 \u002b0000 UTC",
       "dateModified" : "2015-03-22 00:00:00 \u002b0000 UTC",
@@ -38,12 +38,14 @@
   <meta property="og:type" content="article" />
   <meta name="description" content="
 This is a part of a series of articles on Apache Stratos Cartridge Agent. If you feel like you’ve missed the memo, why not start from the first article?
+
 The Cartridge Agent is (usually) the first service that starts in a spawned Cartridge instance. From that point onward, it is responsible for keeping the relevant services running, communicating with Stratos to subscribe and publish to message broker topics, processing received events, artifact distribution and health statistics reporting. In this article we will discuss in detail, in which order these tasks are performed." />
 
   <link rel="stylesheet" href="https://unpkg.com/flexboxgrid@6.3.1/dist/flexboxgrid.min.css" />
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -67,10 +69,31 @@ The Cartridge Agent is (usually) the first service that starts in a spawned Cart
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -81,90 +104,124 @@ The Cartridge Agent is (usually) the first service that starts in a spawned Cart
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/devops/">DevOps</a></li>
+        
+        <li><a href="/tags/apache-stratos/">Apache Stratos</a></li>
+        
+        <li><a href="/tags/scale/">Scale</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Apache Stratos Cartridge Agent: Life Cycle Walkthough</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2015-03-22 00:00:00 UTC">
-                22 Mar 2015
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~9 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Apache Stratos Cartridge Agent: Life Cycle Walkthough</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2015-03-22">
+          22 March 2015
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>9 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li><a href="#setup">Setup</a></li>
-        <li><a href="#deploying-the-application">Deploying the Application</a></li>
-        <li><a href="#what-to-lookfor">What to Look For</a></li>
-        <li><a href="#reference-image">Reference Image</a></li>
-        <li><a href="#instance-states">Instance States</a></li>
-        <li><a href="#created">Created</a></li>
-        <li><a href="#initialized">Initialized</a></li>
-        <li><a href="#started">Started</a></li>
-        <li><a href="#non-repository-based-instances">Non-repository based instances</a></li>
-        <li><a href="#repository-basedinstance">Repository based instance</a></li>
-        <li><a href="#activated">Activated</a></li>
-        <li><a href="#termination">Termination</a></li>
-        <li><a href="#recap">Recap</a></li>
+        <li>
+          <ul>
+            <li><a href="#setup">Setup</a></li>
+            <li><a href="#deploying-the-application">Deploying the Application</a></li>
+            <li><a href="#what-to-lookfor">What to Look For</a></li>
+            <li><a href="#reference-image">Reference Image</a></li>
+            <li><a href="#instance-states">Instance States</a></li>
+            <li><a href="#created">Created</a></li>
+            <li><a href="#initialized">Initialized</a></li>
+            <li><a href="#started">Started</a></li>
+            <li><a href="#non-repository-based-instances">Non-repository based instances</a></li>
+            <li><a href="#repository-basedinstance">Repository based instance</a></li>
+            <li><a href="#activated">Activated</a></li>
+            <li><a href="#termination">Termination</a></li>
+            <li><a href="#recap">Recap</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <blockquote>
-<p>This is a part of a series of articles on Apache Stratos Cartridge Agent. If you feel like you’ve missed the memo, why not start from the <a href="/apache-stratos-cartridge-agent-day-0-55536f74f021#.9avlnvbnz">first article</a>?</p></blockquote>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li><a href="#setup">Setup</a></li>
+            <li><a href="#deploying-the-application">Deploying the Application</a></li>
+            <li><a href="#what-to-lookfor">What to Look For</a></li>
+            <li><a href="#reference-image">Reference Image</a></li>
+            <li><a href="#instance-states">Instance States</a></li>
+            <li><a href="#created">Created</a></li>
+            <li><a href="#initialized">Initialized</a></li>
+            <li><a href="#started">Started</a></li>
+            <li><a href="#non-repository-based-instances">Non-repository based instances</a></li>
+            <li><a href="#repository-basedinstance">Repository based instance</a></li>
+            <li><a href="#activated">Activated</a></li>
+            <li><a href="#termination">Termination</a></li>
+            <li><a href="#recap">Recap</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <blockquote>
+<p>This is a part of a series of articles on Apache Stratos Cartridge Agent. If you feel like you’ve missed the memo, why not start from the <a href="/apache-stratos-cartridge-agent-day-0-55536f74f021#.9avlnvbnz">first article</a>?</p>
+</blockquote>
 <p>The Cartridge Agent is (usually) the first service that starts in a spawned Cartridge instance. From that point onward, it is responsible for keeping the relevant services running, communicating with Stratos to subscribe and publish to message broker topics, processing received events, artifact distribution and health statistics reporting. In this article we will discuss in detail, in which order these tasks are performed.</p>
 <h3 id="setup">Setup</h3>
 <p>For our walkthrough let’s take an application with a single PHP cartridge. The Puppet manifest for this PHP cartridge is distributed with Stratos source. The application will only consist of this cartridge. Following is the deployed application view of the Single PHP Cartridge Application.</p>
 <p><img src="/blog/img/2015-03-22_apache-stratos-cartridge-agent-life-cycle-walkthough_0.png#layoutTextWidth" alt=""></p>
 <h3 id="deploying-the-application">Deploying the Application</h3>
 <p>The sample scripts and artifacts for our scenario is available in the samples folder of the Stratos source. You can deploy this sample in any one of the available IaaS options including the Mock IaaS that is available in Stratos for developer testing purposes. Following is how it can be deployed in the Mock IaaS.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># navigate to the sample application folder </span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># navigate to the sample application folder </span>
 </span></span><span style="display:flex;"><span><span style="color:#89dceb">cd</span> &lt;STRATOS_SOURCE&gt;/samples/applications/single-cartridge/scripts/mock
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># run deploy script </span>
@@ -226,45 +283,51 @@ The Cartridge Agent is (usually) the first service that starts in a spawned Cart
 <p>Written on March 22, 2015 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/apache-stratos-cartridge-agent-life-cycle-walkthough-3302bd54b3c6">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2015-03-21_apache-stratos-cartridge-agent-instance-configuration-by-puppet-2/">&lt; Apache Stratos Cartridge Agent: Instance Configuration by Puppet 2</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2015-10-11_secure-message-broker-communication-in-apache-stratos-with-apache-activemq/">Secure Message Broker Communication in Apache Stratos With Apache ActiveMQ &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2015-03-21_apache-stratos-cartridge-agent-instance-configuration-by-puppet-2/">Apache Stratos Cartridge Agent: Instance Configuration by Puppet 2</a></li>
-    
-    <li><a href="/blog/2015-03-17_apache-stratos-cartridge-agent-instance-configuration-by-puppet-1/">Apache Stratos Cartridge Agent: Instance Configuration by Puppet 1</a></li>
-    
-    <li><a href="/blog/2015-03-17_apache-stratos-cartridge-agent-day-0/">Apache Stratos Cartridge Agent: Day 0</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2015-03-21_apache-stratos-cartridge-agent-instance-configuration-by-puppet-2/">Apache Stratos Cartridge Agent: Instance Configuration by Puppet 2</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2015-03-17_apache-stratos-cartridge-agent-instance-configuration-by-puppet-1/">Apache Stratos Cartridge Agent: Instance Configuration by Puppet 1</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2015-03-17_apache-stratos-cartridge-agent-day-0/">Apache Stratos Cartridge Agent: Day 0</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2015-03-21_apache-stratos-cartridge-agent-instance-configuration-by-puppet-2/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Apache Stratos Cartridge Agent: Instance Configuration by Puppet 2</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2015-10-11_secure-message-broker-communication-in-apache-stratos-with-apache-activemq/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Secure Message Broker Communication in Apache Stratos With Apache ActiveMQ</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -279,16 +342,11 @@ The Cartridge Agent is (usually) the first service that starts in a spawned Cart
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -304,7 +362,6 @@ The Cartridge Agent is (usually) the first service that starts in a spawned Cart
 </script>
 
   
-
 </body>
 
 </html>

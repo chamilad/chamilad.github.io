@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2023-06-04_information-security-compliance-in-aws-solutions/" />
   <link rel="canonical" href="https://chamila.dev/blog/2023-06-04_information-security-compliance-in-aws-solutions/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Information Security Compliance in AWS Solutions",
       "description" : "A look at aiming for better information security compliance in an AWS solution",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2023",
       "datePublished": "2023-06-04 19:30:02 \u002b1200 NZST",
       "dateModified" : "2023-06-04 19:30:02 \u002b1200 NZST",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,69 +101,92 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/aws/">AWS</a></li>
+        
+        <li><a href="/tags/iso/">ISO</a></li>
+        
+        <li><a href="/tags/nzism/">NZISM</a></li>
+        
+        <li><a href="/tags/aws-config/">AWS Config</a></li>
+        
+        <li><a href="/tags/audit/">Audit</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Information Security Compliance in AWS Solutions</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2023-06-04 19:30:02 NZST">
-                04 Jun 2023
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~9 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Information Security Compliance in AWS Solutions</h1>
+
+      
+      <p class="post-description">A look at aiming for better information security compliance in an AWS solution</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2023-06-04">
+          4 June 2023
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>9 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#infosec-compliance-for-the-cloud">InfoSec Compliance for the Cloud</a></li>
-    <li><a href="#cloud-security">Cloud Security</a></li>
-    <li><a href="#three-lines-model-of-risk-management">Three-Lines Model of Risk Management</a></li>
-    <li><a href="#recap">Recap</a></li>
+    <li>
+      <ul>
+        <li><a href="#infosec-compliance-for-the-cloud">InfoSec Compliance for the Cloud</a></li>
+        <li><a href="#cloud-security">Cloud Security</a></li>
+        <li><a href="#three-lines-model-of-risk-management">Three-Lines Model of Risk Management</a></li>
+        <li><a href="#recap">Recap</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2023-06-04_compliance_header.png">
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#infosec-compliance-for-the-cloud">InfoSec Compliance for the Cloud</a></li>
+        <li><a href="#cloud-security">Cloud Security</a></li>
+        <li><a href="#three-lines-model-of-risk-management">Three-Lines Model of Risk Management</a></li>
+        <li><a href="#recap">Recap</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2023-06-04_compliance_header.png">
 </figure>
 
 <p>Information Security Compliance can be a tiring and complicated exercise for all parties
@@ -157,7 +202,8 @@ would ask &ldquo;why wouldn&rsquo;t you mention the checklist that you used to r
 change request when you sign off?&rdquo; when the engineers ask &ldquo;why would I ever
 mention anything other than <em>LGTM</em> when approving a PR?&rdquo;. The motivations and
 the contextual understanding these two parties have about the same solution
-can be vastly different.</p></blockquote>
+can be vastly different.</p>
+</blockquote>
 <p>This
 can be painful if the compliance effort is being carried out at the same time as
 development phase of a project, where it will become a confusing exercise of
@@ -166,7 +212,8 @@ processes.</p>
 <blockquote>
 <p>This blog post is a high level serialisation of <a href="https://www.youtube.com/watch?v=YE9Iz4iUs84">a talk I did on the AWS Twitch Stream</a>.
 The scope of it is to understand better ways of performing compliance workloads
-on the AWS solutions.</p></blockquote>
+on the AWS solutions.</p>
+</blockquote>
 <h2 id="infosec-compliance-for-the-cloud">InfoSec Compliance for the Cloud</h2>
 <p>There are various information security control frameworks, objectives, and
 activities defined in the industry already. These can be generic such as
@@ -205,7 +252,8 @@ to define control validation activities in a Cloud context, and what to look
 for in the modern Cloud environment.</p>
 <blockquote>
 <p>In the following sections, I mainly refer to technical controls, as process
-controls can vary greately outside of the AWS component.</p></blockquote>
+controls can vary greately outside of the AWS component.</p>
+</blockquote>
 <h2 id="cloud-security">Cloud Security</h2>
 <p>Although technically the Cloud is &ldquo;someone else&rsquo;s computer&rdquo;, the client that
 utilises the said computer has a certain responsibility for security as well.
@@ -339,45 +387,57 @@ of solution wide compliance</li>
 <p>In general, keep the Three Lines model in mind, as it helps you orient the
 thinking around a risk based approach. These should set you up for success.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2023-02-25_malware-protection-on-aws/">&lt; Malware Protection on AWS</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2023-06-19_pi-hole-restore-cli-tool/">Pi-hole Restore CLI Tool &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2023-02-25_malware-protection-on-aws/">Malware Protection on AWS</a>
+            
+            <p>An overall introduction to malware protection strategies in AWS</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2023-02-13_aws-backup-cross-account-backups/">AWS Backup: Cross-Account Backups</a>
+            
+            <p>How to implement Offsite Backups with AWS</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2023-01-18_aws-backup-intro/">AWS Backup: Introduction</a>
+            
+            <p>How AWS Backup is designed</p>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2023-02-25_malware-protection-on-aws/">Malware Protection on AWS</a></li>
-    
-    <li><a href="/blog/2023-02-13_aws-backup-cross-account-backups/">AWS Backup: Cross-Account Backups</a></li>
-    
-    <li><a href="/blog/2023-01-18_aws-backup-intro/">AWS Backup: Introduction</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2023-02-25_malware-protection-on-aws/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Malware Protection on AWS</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2023-06-19_pi-hole-restore-cli-tool/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Pi-hole Restore CLI Tool</span>
+      </a>
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -392,16 +452,11 @@ thinking around a risk based approach. These should set you up for success.</p>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -417,7 +472,6 @@ thinking around a risk based approach. These should set you up for success.</p>
 </script>
 
   
-
 </body>
 
 </html>

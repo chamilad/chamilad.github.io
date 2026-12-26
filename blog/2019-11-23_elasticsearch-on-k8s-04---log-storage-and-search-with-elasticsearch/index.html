@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2019-11-23_elasticsearch-on-k8s-04---log-storage-and-search-with-elasticsearch/" />
   <link rel="canonical" href="https://chamila.dev/blog/2019-11-23_elasticsearch-on-k8s-04---log-storage-and-search-with-elasticsearch/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "ElasticSearch on K8s: 04 - Log Storage and Search with ElasticSearch",
       "description" : "Log storage with ElasticSearch",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2019",
       "datePublished": "2019-11-23 16:01:40 \u002b1300 NZDT",
       "dateModified" : "2019-11-23 16:01:40 \u002b1300 NZDT",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,74 +101,101 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/k8s/">K8s</a></li>
+        
+        <li><a href="/tags/logging/">Logging</a></li>
+        
+        <li><a href="/tags/elasticsearch/">ElasticSearch</a></li>
+        
+        <li><a href="/tags/logstash/">Logstash</a></li>
+        
+        <li><a href="/tags/filebeat/">Filebeat</a></li>
+        
+        <li><a href="/tags/log-aggregation/">Log aggregation</a></li>
+        
+        <li><a href="/tags/elkonk8s/">ELKOnK8s</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">ElasticSearch on K8s: 04 - Log Storage and Search with ElasticSearch</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2019-11-23 16:01:40 NZDT">
-                23 Nov 2019
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~8 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">ElasticSearch on K8s: 04 - Log Storage and Search with ElasticSearch</h1>
+
+      
+      <p class="post-description">Log storage with ElasticSearch</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2019-11-23">
+          23 November 2019
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>8 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#shards-and-indices">Shards and Indices</a></li>
-    <li><a href="#scheduling-and-networking">Scheduling and Networking</a></li>
-    <li><a href="#bootstrap-and-master-election-process">Bootstrap and Master Election Process</a></li>
+    <li><a href="#storage-and-indexing">Storage and Indexing</a>
+      <ul>
+        <li><a href="#shards-and-indices">Shards and Indices</a></li>
+        <li><a href="#scheduling-and-networking">Scheduling and Networking</a></li>
+        <li><a href="#bootstrap-and-master-election-process">Bootstrap and Master Election Process</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2019-11-23_elasticsearch-on-k8s-04_01.jpeg"><figcaption>
-      <h4>The morning shadow on the lower mountaineous plain beside Adam&#39;s Peak, Sri Lanka</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li><a href="#storage-and-indexing">Storage and Indexing</a>
+      <ul>
+        <li><a href="#shards-and-indices">Shards and Indices</a></li>
+        <li><a href="#scheduling-and-networking">Scheduling and Networking</a></li>
+        <li><a href="#bootstrap-and-master-election-process">Bootstrap and Master Election Process</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2019-11-23_elasticsearch-on-k8s-04_01.jpeg"><figcaption>
+			<h4>The morning shadow on the lower mountaineous plain beside Adam&#39;s Peak, Sri Lanka</h4>
+		</figcaption>
 </figure>
 
 <blockquote>
-<p>This is part of a series of short articles on setting up an ELK deployment on K8s.</p></blockquote>
+<p>This is part of a series of short articles on setting up an ELK deployment on K8s.</p>
+</blockquote>
 <ol>
 <li><a href="/elasticsearch-on-k8s-01-basic-design-ecfdaccbb63a">ElasticSearch on K8s: 01 — Basic Design</a></li>
 <li><a href="/post/2019-09-21_elasticsearch-on-k8s-02log-collection-with-filebeat/">ElasticSearch on K8s: 02 — Log Collection with Filebeat</a></li>
@@ -163,10 +212,12 @@
 <h2 id="shards-and-indices">Shards and Indices</h2>
 <p>In its core, ElasticSearch is only a collection of carefully managed Apache Lucene instances. They store and index the given unstructured data. Each of these Lucene instances is called a <strong>Shard</strong> in ElasticSearch terms. Typically two of these Shards (one called a <strong>primary shard</strong>, the other the backup shard) is called an <strong>Index.</strong> ElasticSearch makes sure to never schedule both of the Shards of the Index in the same ElasticSearch node, to avoid data loss.</p>
 <blockquote>
-<p>I said “typically” because the number of shards per index could vary depending on user preferences. There was a time when 5 shards, 1 primary and 4 backups was suggested as a sensible default. Number of shards per index is best decided early in the design and deployment, as changing this later, when there are a large number of indices to change, would be a hassle.</p></blockquote>
+<p>I said “typically” because the number of shards per index could vary depending on user preferences. There was a time when 5 shards, 1 primary and 4 backups was suggested as a sensible default. Number of shards per index is best decided early in the design and deployment, as changing this later, when there are a large number of indices to change, would be a hassle.</p>
+</blockquote>
 <p>Other than the number of Shards per index, ElasticSearch requires very little in terms of configuration to startup. However, just one ElasticSearch instance is not considered a healthy cluster, and given that the resource usage of the Shards go up proportionately to the number of requests and the data stored, it’s a good idea to scale out from the get go. <a href="/post/2019-11-23_elasticsearch-on-k8s-03-log-enrichment-with-logstash/">In the previous article</a>, it was discussed how Logstash could send logs from different sources on different dates to separate indices in ElasticSearch. For a small K8s cluster with two Namespaces, this pattern would create at least four new Shards in the ElasticSearch cluster. This can easily get out of control and result in resources being wasted on idle maintenance cycles for the running Shards. Furthermore, scaling out an existing ElasticSearch cluster could result in a considerable downtime (especially if the ElasticSearch cluster already has a high number of running Shards), since Shards may have to be rebalanced among the new instances of the cluster. So it is important to figure out the cluster requirements before the deployment.</p>
 <blockquote>
-<p>It&rsquo;s important to manage the active number of indices in an ElasticSearch cluster for optimal resource usage. With a high level of granularization between indices, this maintenance will have to be automated. Let&rsquo;s discuss the use of Index Lifecycle Management Policies to keep an ElasticSearch cluster clean.</p></blockquote>
+<p>It&rsquo;s important to manage the active number of indices in an ElasticSearch cluster for optimal resource usage. With a high level of granularization between indices, this maintenance will have to be automated. Let&rsquo;s discuss the use of Index Lifecycle Management Policies to keep an ElasticSearch cluster clean.</p>
+</blockquote>
 <h2 id="scheduling-and-networking">Scheduling and Networking</h2>
 <p>For our sample problem, a 2-node ElasticSearch cluster is enough, although better fault tolerance is achieved with odd numbered clusters, as odd numbers reduce the possibility of split-brain situations during most faulty scenarios. However, for the scope of this article, the configuration that would work for a 2-node cluster will also work for a 3-node cluster.</p>
 <p><img src="/blog/img/draft__clipboard_4.png#layoutTextWidth" alt=""></p>
@@ -194,7 +245,7 @@
 </ol>
 <p>Since these names are known before the Pods are actually spawned, including them in a ConfigMap and making ElasticSearch Pods use that configuration is possible. This would not have been the case if a Deployment and a typical Service were used in place of the StatefulSet and the Headless Service.</p>
 <p>The configuration for <code>elasticsearch.yml</code> could look like the following.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yml" data-lang="yml"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># bind to all IP addressses</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yml" data-lang="yml"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># bind to all IP addressses</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">network.host</span>: <span style="color:#fab387">0.0.0.0</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># production check</span>
@@ -216,45 +267,53 @@
 </span></span><span style="display:flex;"><span>- elasticsearch-1
 </span></span></code></pre></div><p>With the successful and healthy <code>GREEN</code> ElasticSearch cluster, the data pushed from Logstash will correctly be stored and indexed. Now these can be queried for all kinds of purposes, through either the ElasticSearch REST API or the visualization tool, Kibana which will be discussed in the next article.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2019-11-22_elasticsearch-on-k8s-03-log-enrichment-with-logstash/">&lt; ElasticSearch on K8s: 03 - Log Enrichment with Logstash</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2019-11-25_elasticsearch-on-k8s-05---visualization-and-production-readying/">ElasticSearch on K8s: 05 - Visualization and Production Readying &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2019-11-22_elasticsearch-on-k8s-03-log-enrichment-with-logstash/">ElasticSearch on K8s: 03 - Log Enrichment with Logstash</a>
+            
+            <p>Log enrichment</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2019-09-21_elasticsearch-on-k8s-02log-collection-with-filebeat/">ElasticSearch on K8s: 02 — Log Collection with Filebeat</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2019-09-19_elasticsearch-on-k8s-01basic-design/">ElasticSearch on K8s: 01 — Basic Design</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2019-11-22_elasticsearch-on-k8s-03-log-enrichment-with-logstash/">ElasticSearch on K8s: 03 - Log Enrichment with Logstash</a></li>
-    
-    <li><a href="/blog/2019-09-21_elasticsearch-on-k8s-02log-collection-with-filebeat/">ElasticSearch on K8s: 02 — Log Collection with Filebeat</a></li>
-    
-    <li><a href="/blog/2019-09-19_elasticsearch-on-k8s-01basic-design/">ElasticSearch on K8s: 01 — Basic Design</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2019-11-22_elasticsearch-on-k8s-03-log-enrichment-with-logstash/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">ElasticSearch on K8s: 03 - Log Enrichment with Logstash</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2019-11-25_elasticsearch-on-k8s-05---visualization-and-production-readying/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">ElasticSearch on K8s: 05 - Visualization and Production Readying</span>
+      </a>
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -269,16 +328,11 @@
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -294,7 +348,6 @@
 </script>
 
   
-
 </body>
 
 </html>

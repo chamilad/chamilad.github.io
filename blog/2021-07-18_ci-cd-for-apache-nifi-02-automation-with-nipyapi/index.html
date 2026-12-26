@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2021-07-18_ci-cd-for-apache-nifi-02-automation-with-nipyapi/" />
   <link rel="canonical" href="https://chamila.dev/blog/2021-07-18_ci-cd-for-apache-nifi-02-automation-with-nipyapi/" /><script type="application/ld+json">
   {
@@ -19,13 +19,13 @@
       "articleSection" : "blog",
       "name" : "CI\/CD for Apache Nifi 02: Automation with NipyAPI",
       "headline" : "CI\/CD for Apache Nifi 02: Automation with NipyAPI",
-      "description" : "\u003cfigure\u003e\u003cimg src=\u0022\/blog\/img\/2021-07-18_nifi_cicd_02_header.jpeg\u0022\u003e\u003cfigcaption\u003e\n      \u003ch4\u003eWharf on a good day\u003c\/h4\u003e\n    \u003c\/figcaption\u003e\n\u003c\/figure\u003e\n\n\u003cp\u003eIn the \u003ca href=\u0022\/post\/2021-07-17_ci-cd-for-apache-nifi-01-intro-and-setup\/\u0022\u003eearlier post on setting up Apache Nifi and Nifi Registry\u003c\/a\u003e, two Nifi and Registry deployments set up and integrated with each other. This post will focus on automating the migrations between the two environments. Just to refresh, the following diagram shows what we are trying to achieve.\u003c\/p\u003e\n\u003cp\u003e\u003cimg src=\u0022\/blog\/img\/2021-07-17_nifi_cicd_design.png\u0022 alt=\u0022CI\/CD design for Nifi\u0022\u003e\u003c\/p\u003e\n\u003cblockquote\u003e\n\u003cp\u003eThough this shows three environments, we have only taken the \u003ccode\u003edev\u003c\/code\u003e -\u0026gt; \u003ccode\u003etest\u003c\/code\u003e step into consideration in the current and the previous posts. This is because once you automate the series of steps, it\u0026rsquo;s just a matter of pointing the script to the next step.\u003c\/p\u003e",
+      "description" : "\u003cfigure\u003e\u003cimg src=\u0022\/blog\/img\/2021-07-18_nifi_cicd_02_header.jpeg\u0022\u003e\u003cfigcaption\u003e\n\t\t\t\u003ch4\u003eWharf on a good day\u003c\/h4\u003e\n\t\t\u003c\/figcaption\u003e\n\u003c\/figure\u003e\n\n\u003cp\u003eIn the \u003ca href=\u0022\/post\/2021-07-17_ci-cd-for-apache-nifi-01-intro-and-setup\/\u0022\u003eearlier post on setting up Apache Nifi and Nifi Registry\u003c\/a\u003e, two Nifi and Registry deployments set up and integrated with each other. This post will focus on automating the migrations between the two environments. Just to refresh, the following diagram shows what we are trying to achieve.\u003c\/p\u003e\n\u003cp\u003e\u003cimg src=\u0022\/blog\/img\/2021-07-17_nifi_cicd_design.png\u0022 alt=\u0022CI\/CD design for Nifi\u0022\u003e\u003c\/p\u003e\n\u003cblockquote\u003e\n\u003cp\u003eThough this shows three environments, we have only taken the \u003ccode\u003edev\u003c\/code\u003e -\u0026gt; \u003ccode\u003etest\u003c\/code\u003e step into consideration in the current and the previous posts. This is because once you automate the series of steps, it\u0026rsquo;s just a matter of pointing the script to the next step.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2021",
       "datePublished": "2021-07-18 22:20:47 \u002b1200 NZST",
       "dateModified" : "2021-07-18 22:20:47 \u002b1200 NZST",
@@ -37,8 +37,8 @@
   <meta property="og:title" content="CI/CD for Apache Nifi 02: Automation with NipyAPI - chamila.dev" />
   <meta property="og:type" content="article" />
   <meta name="description" content="
-      Wharf on a good day
-    
+			Wharf on a good day
+		
 
 
 In the earlier post on setting up Apache Nifi and Nifi Registry, two Nifi and Registry deployments set up and integrated with each other. This post will focus on automating the migrations between the two environments. Just to refresh, the following diagram shows what we are trying to achieve.
@@ -50,6 +50,7 @@ Though this shows three environments, we have only taken the dev -&gt; test step
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -73,10 +74,31 @@ Though this shows three environments, we have only taken the dev -&gt; test step
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -87,99 +109,143 @@ Though this shows three environments, we have only taken the dev -&gt; test step
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/apache-nifi/">Apache Nifi</a></li>
+        
+        <li><a href="/tags/data-transformation/">Data Transformation</a></li>
+        
+        <li><a href="/tags/bigdata/">BigData</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">CI/CD for Apache Nifi 02: Automation with NipyAPI</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2021-07-18 22:20:47 NZST">
-                18 Jul 2021
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~14 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">CI/CD for Apache Nifi 02: Automation with NipyAPI</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2021-07-18">
+          18 July 2021
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>14 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#exporting-process-groups">Exporting Process Groups</a>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#implementation">Implementation</a>
       <ul>
-        <li><a href="#connecting-to-the-dev-environment">Connecting to the <code>dev</code> environment</a></li>
-        <li><a href="#which-ones">Which ones?</a></li>
-        <li><a href="#staging-for-migration">Staging for migration</a></li>
+        <li><a href="#exporting-process-groups">Exporting Process Groups</a>
+          <ul>
+            <li><a href="#connecting-to-the-dev-environment">Connecting to the <code>dev</code> environment</a></li>
+            <li><a href="#which-ones">Which ones?</a></li>
+            <li><a href="#staging-for-migration">Staging for migration</a></li>
+          </ul>
+        </li>
+        <li><a href="#importing-back-to-test-environment">Importing back to <code>test</code> environment</a>
+          <ul>
+            <li><a href="#connecting-to-the-test-environment">Connecting to the <code>test</code> environment</a></li>
+            <li><a href="#registry-bucket">Registry Bucket</a></li>
+            <li><a href="#extra-checks">Extra checks</a></li>
+            <li><a href="#parameter-contexts">Parameter Contexts</a></li>
+            <li><a href="#create-or-update">Create or Update?</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
-    <li><a href="#importing-back-to-test-environment">Importing back to <code>test</code> environment</a>
+    <li><a href="#conclusion">Conclusion</a>
       <ul>
-        <li><a href="#connecting-to-the-test-environment">Connecting to the <code>test</code> environment</a></li>
-        <li><a href="#registry-bucket">Registry Bucket</a></li>
-        <li><a href="#extra-checks">Extra checks</a></li>
-        <li><a href="#parameter-contexts">Parameter Contexts</a></li>
-        <li><a href="#create-or-update">Create or Update?</a></li>
-      </ul>
-    </li>
-  </ul>
-
-  <ul>
-    <li><a href="#end-results">End results</a></li>
-    <li><a href="#quirks">Quirks?</a>
-      <ul>
-        <li><a href="#with-the-design">With the design</a></li>
-        <li><a href="#with-the-script">With the script</a></li>
+        <li><a href="#end-results">End results</a></li>
+        <li><a href="#quirks">Quirks?</a>
+          <ul>
+            <li><a href="#with-the-design">With the design</a></li>
+            <li><a href="#with-the-script">With the script</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2021-07-18_nifi_cicd_02_header.jpeg"><figcaption>
-      <h4>Wharf on a good day</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#implementation">Implementation</a>
+      <ul>
+        <li><a href="#exporting-process-groups">Exporting Process Groups</a>
+          <ul>
+            <li><a href="#connecting-to-the-dev-environment">Connecting to the <code>dev</code> environment</a></li>
+            <li><a href="#which-ones">Which ones?</a></li>
+            <li><a href="#staging-for-migration">Staging for migration</a></li>
+          </ul>
+        </li>
+        <li><a href="#importing-back-to-test-environment">Importing back to <code>test</code> environment</a>
+          <ul>
+            <li><a href="#connecting-to-the-test-environment">Connecting to the <code>test</code> environment</a></li>
+            <li><a href="#registry-bucket">Registry Bucket</a></li>
+            <li><a href="#extra-checks">Extra checks</a></li>
+            <li><a href="#parameter-contexts">Parameter Contexts</a></li>
+            <li><a href="#create-or-update">Create or Update?</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#conclusion">Conclusion</a>
+      <ul>
+        <li><a href="#end-results">End results</a></li>
+        <li><a href="#quirks">Quirks?</a>
+          <ul>
+            <li><a href="#with-the-design">With the design</a></li>
+            <li><a href="#with-the-script">With the script</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2021-07-18_nifi_cicd_02_header.jpeg"><figcaption>
+			<h4>Wharf on a good day</h4>
+		</figcaption>
 </figure>
 
 <p>In the <a href="/post/2021-07-17_ci-cd-for-apache-nifi-01-intro-and-setup/">earlier post on setting up Apache Nifi and Nifi Registry</a>, two Nifi and Registry deployments set up and integrated with each other. This post will focus on automating the migrations between the two environments. Just to refresh, the following diagram shows what we are trying to achieve.</p>
 <p><img src="/blog/img/2021-07-17_nifi_cicd_design.png" alt="CI/CD design for Nifi"></p>
 <blockquote>
-<p>Though this shows three environments, we have only taken the <code>dev</code> -&gt; <code>test</code> step into consideration in the current and the previous posts. This is because once you automate the series of steps, it&rsquo;s just a matter of pointing the script to the next step.</p></blockquote>
+<p>Though this shows three environments, we have only taken the <code>dev</code> -&gt; <code>test</code> step into consideration in the current and the previous posts. This is because once you automate the series of steps, it&rsquo;s just a matter of pointing the script to the next step.</p>
+</blockquote>
 <h1 id="introduction">Introduction</h1>
 <p>Both Nifi and the Nifi Registry expose RESTful APIs that can be communicated with through HTTP. However, it&rsquo;s far easier to work with an API when a good SDK is available. In Nifi&rsquo;s case, this is <a href="https://nipyapi.readthedocs.io/en/latest/readme.html">NipyAPI</a>. NipyAPI SDK has built-in methods to work with both of the products and is has good documentation that makes the whole exercise a pleasant experience.</p>
 <p>In terms of what we want automated, the series of actions we want to focus on are the following.</p>
@@ -192,7 +258,7 @@ Though this shows three environments, we have only taken the dev -&gt; test step
 <h2 id="exporting-process-groups">Exporting Process Groups</h2>
 <h3 id="connecting-to-the-dev-environment">Connecting to the <code>dev</code> environment</h3>
 <p>Before we do anything, we need to point the SDK to the <code>dev</code> environment. We do this by using the <code>util.set_endpoint()</code> function.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#94e2d5">import</span> <span style="color:#fab387">nipyapi</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#94e2d5">import</span> <span style="color:#fab387">nipyapi</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#...</span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#...</span>
@@ -224,7 +290,8 @@ Though this shows three environments, we have only taken the dev -&gt; test step
 </span></span><span style="display:flex;"><span>)
 </span></span></code></pre></div><p>The method <code>util.wait_to_complete()</code> is an interesting one. As you can see, it allows a blocking operation that waits for a given endpoint to be up and available, so technically, the script can start execution before the Nifi and Registry instances are up and ready to receive requests.</p>
 <blockquote>
-<p>Note that the APIs for each of the components are available at the <code>-api</code> suffix application, not at the Web application.</p></blockquote>
+<p>Note that the APIs for each of the components are available at the <code>-api</code> suffix application, not at the Web application.</p>
+</blockquote>
 <h3 id="which-ones">Which ones?</h3>
 <p>We ended the previous post by committing the sample Process Group <code>RandomEvents</code> to version control. However, in a real world scenario there would be multiple, tens of Process Groups in Nifi to be managed. While you can list all the top level Process Groups on the Canvas (the Canvas is the Nifi visual editor UI presented to the user when visiting the Web Console), you may not necessarily want to do that, especially on a <code>dev</code> environment, where different Data Engineers would be working on Process Groups at different states.</p>
 <p><img src="/blog/img/2021-07-17_nifi_cicd_example.png" alt="RandomEvents Process Group"></p>
@@ -235,7 +302,7 @@ Though this shows three environments, we have only taken the dev -&gt; test step
 <p>However, if the specific Process Group is not committed to version control, the Registry will not know about it. So it makes sense, from automation perspective, to do a check that the Process Group is committed to version control on the Canvas.</p>
 <p>Furthermore, there could be uncommitted changes on the Nifi Canvas, that may have been missed from being added to version control. We can check this using the Nifi API, just to make sure that we are not unintentionally leaving wanted changes behind.</p>
 <p>With these in mind, let&rsquo;s start writing the export logic.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#94e2d5">from</span> <span style="color:#fab387">nypiapi</span> <span style="color:#94e2d5">import</span> versioning
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#94e2d5">from</span> <span style="color:#fab387">nypiapi</span> <span style="color:#94e2d5">import</span> versioning
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#...</span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#...</span>
@@ -288,7 +355,7 @@ Though this shows three environments, we have only taken the dev -&gt; test step
 <h2 id="importing-back-to-test-environment">Importing back to <code>test</code> environment</h2>
 <h3 id="connecting-to-the-test-environment">Connecting to the <code>test</code> environment</h3>
 <p>Before we perform any API calls, we need to switch the connection to the <code>test</code> environment.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># connect to Nifi</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># connect to Nifi</span>
 </span></span><span style="display:flex;"><span>nipyapi<span style="color:#89dceb;font-weight:bold">.</span>utils<span style="color:#89dceb;font-weight:bold">.</span>set_endpoint(<span style="color:#a6e3a1">&#34;https://localhost:8444/nifi-api&#34;</span>)
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># wait for connection to be set up</span>
 </span></span><span style="display:flex;"><span>connected <span style="color:#89dceb;font-weight:bold">=</span> nipyapi<span style="color:#89dceb;font-weight:bold">.</span>utils<span style="color:#89dceb;font-weight:bold">.</span>wait_to_complete(
@@ -308,7 +375,7 @@ Though this shows three environments, we have only taken the dev -&gt; test step
 </span></span><span style="display:flex;"><span>)
 </span></span></code></pre></div><h3 id="registry-bucket">Registry Bucket</h3>
 <p>As mentioned before, the Registry Bucket we are going to use across environments is the same. Therefore, in the <code>test</code> environment, we can perform a check to see if the Registry Bucket exists, and create if not.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># check if the Bucket already exists</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"># check if the Bucket already exists</span>
 </span></span><span style="display:flex;"><span>bucket <span style="color:#89dceb;font-weight:bold">=</span> versioning<span style="color:#89dceb;font-weight:bold">.</span>get_registry_bucket(bucket_name)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">if</span> bucket <span style="color:#89dceb;font-weight:bold">is</span> <span style="color:#fab387">None</span>:
@@ -320,7 +387,7 @@ Though this shows three environments, we have only taken the dev -&gt; test step
 <li>The Process Group could be in the Registry Bucket, and in the Nifi Canvas, but there could be changes in the Canvas, that are not committed to version control. Ideally, a <code>test</code> or <code>production</code> environment should not have local changes, as any change should properly propagate along the path to production. However, a tester could do some tweaking to see which changes would solve a specific bug, or there could be a business requirement that forces local changes to be done on the environments other than <code>dev</code>. In any case, the APIs can&rsquo;t be used to import Process Groups with conflicting names, where there are uncommitted changes. These can be automatically <em>cleaned</em>, however, it&rsquo;s always advisable to keep this cleaning as a manual task, since vital information could also be lost during such a cleaning.</li>
 </ol>
 <p>If all these checks pass, we can proceed with importing the Process Groups on to Canvas.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#cba6f7">for</span> flow_name, exported_flow <span style="color:#89dceb;font-weight:bold">in</span> exported_flows<span style="color:#89dceb;font-weight:bold">.</span>items():
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#cba6f7">for</span> flow_name, exported_flow <span style="color:#89dceb;font-weight:bold">in</span> exported_flows<span style="color:#89dceb;font-weight:bold">.</span>items():
 </span></span><span style="display:flex;"><span>    bucket <span style="color:#89dceb;font-weight:bold">=</span> versioning<span style="color:#89dceb;font-weight:bold">.</span>get_registry_bucket(exported_flow<span style="color:#89dceb;font-weight:bold">.</span>bucket_name)
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">if</span> bucket <span style="color:#89dceb;font-weight:bold">is</span> <span style="color:#fab387">None</span>:
 </span></span><span style="display:flex;"><span>        bucket <span style="color:#89dceb;font-weight:bold">=</span> versioning<span style="color:#89dceb;font-weight:bold">.</span>create_registry_bucket(bucket_name)
@@ -352,7 +419,7 @@ Though this shows three environments, we have only taken the dev -&gt; test step
 <h3 id="create-or-update">Create or Update?</h3>
 <p>After sanitization, we are finally ready to perform an import. After an import, we have to update Nifi Canvas so that the latest version imported into the Registry is reflected on the Canvas. However the way to do this differs if we are updating an existing flow. Therefore, we have to  first check if we need to perform an update API call instead of a create one, by checking if the Registry Bucket already has a Flow with the same name (a minor detail to note, if the Flow existed on the Canvas and not on the Registry, we&rsquo;d have errored out during the checks above).</p>
 <p>With these considerations in mind, we can start writing the rest of the logic.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">def</span> <span style="color:#89b4fa">sanitize_pg</span>(pg_def):
 </span></span><span style="display:flex;"><span>    <span style="color:#a6e3a1">&#34;&#34;&#34;
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e3a1">    sanitize the processGroup section from parameterContext references, does a
@@ -478,41 +545,43 @@ Though this shows three environments, we have only taken the dev -&gt; test step
 <p>This is just one way of performing this task. The decoupling between Nifi and the Registry allows different designs to be implemented based on organizational requirements.</p>
 <p>The code and the config files referred to in these two posts are available at <a href="https://github.com/chamilad/nifi_cicd_poc"><code>chamilad/nifi_cicd_poc</code></a> repository. Please open an issue if you want to clarify anything.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2021-07-17_ci-cd-for-apache-nifi-01-intro-and-setup/">&lt; CI/CD for Apache Nifi 01 - Introduction and Set up</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2021-11-12_automating-snowflake/">Automating Snowflake &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2021-07-17_ci-cd-for-apache-nifi-01-intro-and-setup/">CI/CD for Apache Nifi 01 - Introduction and Set up</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2021-07-17_ci-cd-for-apache-nifi-01-intro-and-setup/">CI/CD for Apache Nifi 01 - Introduction and Set up</a>
+            
+            <p>Let&#39;s set up a CI/CD design for Apache Nifi Flows across multiple environments.</p>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2021-07-17_ci-cd-for-apache-nifi-01-intro-and-setup/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">CI/CD for Apache Nifi 01 - Introduction and Set up</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2021-11-12_automating-snowflake/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Automating Snowflake</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -527,16 +596,11 @@ Though this shows three environments, we have only taken the dev -&gt; test step
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -552,7 +616,6 @@ Though this shows three environments, we have only taken the dev -&gt; test step
 </script>
 
   
-
 </body>
 
 </html>

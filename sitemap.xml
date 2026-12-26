@@ -14,6 +14,12 @@
     <loc>https://chamila.dev/blog/2025-10-21_what-aws-outtage-really-means/</loc>
     <lastmod>2025-10-21T22:50:51+13:00</lastmod>
   </url><url>
+    <loc>https://chamila.dev/talks/llm-observability/</loc>
+    <lastmod>2025-09-18T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://chamila.dev/talks/</loc>
+    <lastmod>2025-09-18T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://chamila.dev/tags/aws/</loc>
     <lastmod>2025-08-13T14:11:38+12:00</lastmod>
   </url><url>
@@ -23,14 +29,17 @@
     <loc>https://chamila.dev/blog/2025-08-13_how-to-build-secure-cloud-applications/</loc>
     <lastmod>2025-08-13T14:11:38+12:00</lastmod>
   </url><url>
-    <loc>https://chamila.dev/tags/security/</loc>
+    <loc>https://chamila.dev/tags/</loc>
     <lastmod>2025-08-13T14:11:38+12:00</lastmod>
   </url><url>
-    <loc>https://chamila.dev/tags/</loc>
+    <loc>https://chamila.dev/tags/security/</loc>
     <lastmod>2025-08-13T14:11:38+12:00</lastmod>
   </url><url>
     <loc>https://chamila.dev/blog/2025-08-05_is-it-that-easy-to-make-stupid-mistakes---trying-to-reproduce-the-tea-app-situation/</loc>
     <lastmod>2025-08-05T16:28:16+12:00</lastmod>
+  </url><url>
+    <loc>https://chamila.dev/talks/aws-k8s-authentication-methods/</loc>
+    <lastmod>2025-06-05T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://chamila.dev/blog/2025-03-10_aws-authentication-for-k8s-iam-roles-for-service-accounts-irsa/</loc>
     <lastmod>2025-03-10T15:59:36+13:00</lastmod>
@@ -101,8 +110,17 @@
     <loc>https://chamila.dev/tags/restore/</loc>
     <lastmod>2024-09-23T00:26:50+13:00</lastmod>
   </url><url>
+    <loc>https://chamila.dev/talks/aws-compliance/</loc>
+    <lastmod>2024-09-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://chamila.dev/talks/aws-finops/</loc>
+    <lastmod>2024-08-15T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://chamila.dev/blog/2024-08-11_aws-backup-cross-account-backups-in-aws-web-console/</loc>
     <lastmod>2024-08-11T18:03:37+13:00</lastmod>
+  </url><url>
+    <loc>https://chamila.dev/talks/aws-backup-strategies/</loc>
+    <lastmod>2024-07-18T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://chamila.dev/tags/aws-cli/</loc>
     <lastmod>2024-06-01T05:34:43+12:00</lastmod>
@@ -146,6 +164,9 @@
     <loc>https://chamila.dev/blog/2024-03-11_deriving-aws-account-id-from-access-key/</loc>
     <lastmod>2024-03-11T17:04:21+13:00</lastmod>
   </url><url>
+    <loc>https://chamila.dev/talks/lambda-rust/</loc>
+    <lastmod>2024-02-20T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://chamila.dev/blog/2024-01-18_setting-yubikey-mfa-for-aws-cli-temporary-credentials/</loc>
     <lastmod>2024-01-18T16:30:03+13:00</lastmod>
   </url><url>
@@ -187,6 +208,9 @@
   </url><url>
     <loc>https://chamila.dev/tags/nzism/</loc>
     <lastmod>2023-06-04T19:30:02+12:00</lastmod>
+  </url><url>
+    <loc>https://chamila.dev/talks/aws-compliance-twitch/</loc>
+    <lastmod>2023-06-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://chamila.dev/tags/amazon-inspector/</loc>
     <lastmod>2023-02-25T07:00:19+13:00</lastmod>

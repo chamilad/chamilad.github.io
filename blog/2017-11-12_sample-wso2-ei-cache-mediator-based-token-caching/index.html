@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2017-11-12_sample-wso2-ei-cache-mediator-based-token-caching/" />
   <link rel="canonical" href="https://chamila.dev/blog/2017-11-12_sample-wso2-ei-cache-mediator-based-token-caching/" /><script type="application/ld+json">
   {
@@ -19,13 +19,13 @@
       "articleSection" : "blog",
       "name" : "Sample: WSO2 EI Cache Mediator based Token Caching",
       "headline" : "Sample: WSO2 EI Cache Mediator based Token Caching",
-      "description" : "\u003cblockquote\u003e\n\u003cp\u003eThis post and the sample code are the results of a particular issue I had to tackle recently. Though the sample code is my own, the idea and the approach have many authors, arising from the collective knowledge on the WSO2 Middleware Stack.\u003c\/p\u003e\u003c\/blockquote\u003e\n\u003ch4 id=\u0022the-typical-case-forcaching\u0022\u003eThe Typical Case for Caching\u003c\/h4\u003e\n\u003cp\u003eToken based authentication is not a new paradigm. The basic story is,\u003c\/p\u003e\n\u003col\u003e\n\u003cli\u003eTalk to a Identity Management Service and obtain a token based on a kind of authentication\u003c\/li\u003e\n\u003cli\u003eCall a service provider API, providing the token received in step #1\u003c\/li\u003e\n\u003cli\u003eService provider validates the token and acts on the privileges translated from the token\u003c\/li\u003e\n\u003c\/ol\u003e\n\u003cp\u003e\u003cimg src=\u0022\/blog\/img\/2017-11-12_sample-wso2-ei-cache-mediator-based-token-caching_0.jpeg#layoutOutsetLeft\u0022 alt=\u0022\u0022\u003e\u003c\/p\u003e",
+      "description" : "\u003cblockquote\u003e\n\u003cp\u003eThis post and the sample code are the results of a particular issue I had to tackle recently. Though the sample code is my own, the idea and the approach have many authors, arising from the collective knowledge on the WSO2 Middleware Stack.\u003c\/p\u003e\n\u003c\/blockquote\u003e\n\u003ch4 id=\u0022the-typical-case-forcaching\u0022\u003eThe Typical Case for Caching\u003c\/h4\u003e\n\u003cp\u003eToken based authentication is not a new paradigm. The basic story is,\u003c\/p\u003e\n\u003col\u003e\n\u003cli\u003eTalk to a Identity Management Service and obtain a token based on a kind of authentication\u003c\/li\u003e\n\u003cli\u003eCall a service provider API, providing the token received in step #1\u003c\/li\u003e\n\u003cli\u003eService provider validates the token and acts on the privileges translated from the token\u003c\/li\u003e\n\u003c\/ol\u003e\n\u003cp\u003e\u003cimg src=\u0022\/blog\/img\/2017-11-12_sample-wso2-ei-cache-mediator-based-token-caching_0.jpeg#layoutOutsetLeft\u0022 alt=\u0022\u0022\u003e\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2017",
       "datePublished": "2017-11-12 14:30:44.397 \u002b0000 UTC",
       "dateModified" : "2017-11-12 14:30:44.397 \u002b0000 UTC",
@@ -38,6 +38,7 @@
   <meta property="og:type" content="article" />
   <meta name="description" content="
 This post and the sample code are the results of a particular issue I had to tackle recently. Though the sample code is my own, the idea and the approach have many authors, arising from the collective knowledge on the WSO2 Middleware Stack.
+
 The Typical Case for Caching
 Token based authentication is not a new paradigm. The basic story is,
 
@@ -51,6 +52,7 @@ Service provider validates the token and acts on the privileges translated from 
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -74,10 +76,31 @@ Service provider validates the token and acts on the privileges translated from 
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -88,71 +111,97 @@ Service provider validates the token and acts on the privileges translated from 
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/wso2/">Wso2</a></li>
+        
+        <li><a href="/tags/esb/">Esb</a></li>
+        
+        <li><a href="/tags/caching/">Caching</a></li>
+        
+        <li><a href="/tags/iam/">Iam</a></li>
+        
+        <li><a href="/tags/token-authentication/">Token Authentication</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Sample: WSO2 EI Cache Mediator based Token Caching</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2017-11-12 14:30:44 UTC">
-                12 Nov 2017
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~8 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Sample: WSO2 EI Cache Mediator based Token Caching</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2017-11-12">
+          12 November 2017
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>8 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li></li>
+        <li>
+          <ul>
+            <li></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <blockquote>
-<p>This post and the sample code are the results of a particular issue I had to tackle recently. Though the sample code is my own, the idea and the approach have many authors, arising from the collective knowledge on the WSO2 Middleware Stack.</p></blockquote>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <blockquote>
+<p>This post and the sample code are the results of a particular issue I had to tackle recently. Though the sample code is my own, the idea and the approach have many authors, arising from the collective knowledge on the WSO2 Middleware Stack.</p>
+</blockquote>
 <h4 id="the-typical-case-forcaching">The Typical Case for Caching</h4>
 <p>Token based authentication is not a new paradigm. The basic story is,</p>
 <ol>
@@ -179,7 +228,7 @@ Service provider validates the token and acts on the privileges translated from 
 <p>For our sample setup, we are going to WSO2 EI/Integrator 6.1.1. For the sake of clarity, we are going to use mock services in place of the IAM Service and the Service Provider API. A Synapse API will be the mediation flow that handles the communication between the client, the IAM Service, and the Service Provider API.</p>
 <h4 id="simple-backend">Simple Backend</h4>
 <p>First let’s write a really simple Synapse API that would act as a dummy backend, AKA the <strong>Service Provider API</strong>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;api</span> <span style="color:#89b4fa">xmlns=</span><span style="color:#a6e3a1">&#34;http://ws.apache.org/ns/synapse&#34;</span> <span style="color:#89b4fa">name=</span><span style="color:#a6e3a1">&#34;SimpleBackend&#34;</span> <span style="color:#89b4fa">context=</span><span style="color:#a6e3a1">&#34;/log&#34;</span><span style="color:#cba6f7">&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;api</span> <span style="color:#89b4fa">xmlns=</span><span style="color:#a6e3a1">&#34;http://ws.apache.org/ns/synapse&#34;</span> <span style="color:#89b4fa">name=</span><span style="color:#a6e3a1">&#34;SimpleBackend&#34;</span> <span style="color:#89b4fa">context=</span><span style="color:#a6e3a1">&#34;/log&#34;</span><span style="color:#cba6f7">&gt;</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#cba6f7">&lt;resource</span> <span style="color:#89b4fa">methods=</span><span style="color:#a6e3a1">&#34;POST&#34;</span> <span style="color:#89b4fa">outSequence=</span><span style="color:#a6e3a1">&#34;main&#34;</span><span style="color:#cba6f7">&gt;</span>
 </span></span><span style="display:flex;"><span>      <span style="color:#cba6f7">&lt;inSequence&gt;</span>
 </span></span><span style="display:flex;"><span>        <span style="color:#6c7086;font-style:italic">&lt;!-- Let&#39;s see the conent of the request --&gt;</span>
@@ -214,7 +263,7 @@ Service provider validates the token and acts on the privileges translated from 
 <p>As the diagram explains, the <code>&lt;onCacheHit /&gt;</code> sequence will be <code>CallBESequence</code>. When the Cache lookup fails, the API’s <strong>IN</strong>sequence will make a call to retrieve a new token. The result of that call will be handled by the <code>TokenReceiverSequence</code>.</p>
 <p>To get in to the code, following is the API definition for the <code>/calllogging</code> API.</p>
 <p><img src="/blog/img/2017-11-12_sample-wso2-ei-cache-mediator-based-token-caching_5.png#layoutTextWidth" alt=""></p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;api</span> <span style="color:#89b4fa">xmlns=</span><span style="color:#a6e3a1">&#34;http://ws.apache.org/ns/synapse&#34;</span> <span style="color:#89b4fa">name=</span><span style="color:#a6e3a1">&#34;AuthAndCallLoggingAPI&#34;</span> <span style="color:#89b4fa">context=</span><span style="color:#a6e3a1">&#34;/calllogging&#34;</span><span style="color:#cba6f7">&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;api</span> <span style="color:#89b4fa">xmlns=</span><span style="color:#a6e3a1">&#34;http://ws.apache.org/ns/synapse&#34;</span> <span style="color:#89b4fa">name=</span><span style="color:#a6e3a1">&#34;AuthAndCallLoggingAPI&#34;</span> <span style="color:#89b4fa">context=</span><span style="color:#a6e3a1">&#34;/calllogging&#34;</span><span style="color:#cba6f7">&gt;</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#cba6f7">&lt;resource</span> <span style="color:#89b4fa">methods=</span><span style="color:#a6e3a1">&#34;GET&#34;</span><span style="color:#cba6f7">&gt;</span>
 </span></span><span style="display:flex;"><span>      <span style="color:#cba6f7">&lt;inSequence&gt;</span>
 </span></span><span style="display:flex;"><span>         <span style="color:#cba6f7">&lt;log</span> <span style="color:#89b4fa">level=</span><span style="color:#a6e3a1">&#34;custom&#34;</span><span style="color:#cba6f7">&gt;</span>
@@ -266,7 +315,7 @@ Service provider validates the token and acts on the privileges translated from 
 <li>Continue to the mediation logic where the backend call happens</li>
 </ol>
 <p><img src="/blog/img/2017-11-12_sample-wso2-ei-cache-mediator-based-token-caching_6.png#layoutTextWidth" alt=""></p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">&lt;sequence</span> <span style="color:#89b4fa">name=</span><span style="color:#a6e3a1">&#34;TokenReceiverSequence&#34;</span> <span style="color:#89b4fa">xmlns=</span><span style="color:#a6e3a1">&#34;http://ws.apache.org/ns/synapse&#34;</span><span style="color:#cba6f7">&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">&lt;!-- Persist the response from random.org to Cache --&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&lt;cache</span> <span style="color:#89b4fa">collector=</span><span style="color:#a6e3a1">&#34;true&#34;</span> <span style="color:#89b4fa">id=</span><span style="color:#a6e3a1">&#34;tokenCache1&#34;</span> <span style="color:#89b4fa">scope=</span><span style="color:#a6e3a1">&#34;per-host&#34;</span><span style="color:#cba6f7">/&gt;</span>
@@ -287,7 +336,7 @@ Service provider validates the token and acts on the privileges translated from 
 </ol>
 <p>Next the mediation logic continues to <code>CallBESequence</code>. We have not modified the message context during this sequence, which means the message context consists of the value we received from the random.org (our mock IAM Service). The backend calling sequence will extract values from the message context and use them to call the backend properly.</p>
 <p><img src="/blog/img/2017-11-12_sample-wso2-ei-cache-mediator-based-token-caching_7.png#layoutTextWidth" alt=""></p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">&lt;sequence</span> <span style="color:#89b4fa">name=</span><span style="color:#a6e3a1">&#34;CallBESequence&#34;</span> <span style="color:#89b4fa">xmlns=</span><span style="color:#a6e3a1">&#34;http://ws.apache.org/ns/synapse&#34;</span><span style="color:#cba6f7">&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">&lt;!-- Retrieve token from the message context --&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&lt;property</span> <span style="color:#89b4fa">expression=</span><span style="color:#a6e3a1">&#34;$body//p1:text&#34;</span> <span style="color:#89b4fa">name=</span><span style="color:#a6e3a1">&#34;authToken&#34;</span>
@@ -331,45 +380,51 @@ Service provider validates the token and acts on the privileges translated from 
 <p>Written on November 12, 2017 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/sample-wso2-ei-cache-mediator-based-token-caching-3036f2e7e6eb">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2017-11-06_subject-alternative-names-in-ssl-certificates/">&lt; Subject Alternative Names in SSL Certificates</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2018-05-01_little-bit-of-bashfu-for-a-specific-case-of-log-analysis/">A little bit of Bashfu for a specific case of log analysis &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2017-07-03_infrastructure-as-code-aws-cloudformation/">Infrastructure as Code : AWS CloudFormation</a></li>
-    
-    <li><a href="/blog/2017-02-21_ballerina-with-container-support/">Ballerina with Container Support</a></li>
-    
-    <li><a href="/blog/2017-01-22_thinking-of-moving-your-wso2-deployment-on-to-kubernetes/">Thinking of Moving Your WSO2 Deployment On to Kubernetes?</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2017-07-03_infrastructure-as-code-aws-cloudformation/">Infrastructure as Code : AWS CloudFormation</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2017-02-21_ballerina-with-container-support/">Ballerina with Container Support</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2017-01-22_thinking-of-moving-your-wso2-deployment-on-to-kubernetes/">Thinking of Moving Your WSO2 Deployment On to Kubernetes?</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2017-11-06_subject-alternative-names-in-ssl-certificates/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Subject Alternative Names in SSL Certificates</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2018-05-01_little-bit-of-bashfu-for-a-specific-case-of-log-analysis/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">A little bit of Bashfu for a specific case of log analysis</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -384,16 +439,11 @@ Service provider validates the token and acts on the privileges translated from 
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -409,7 +459,6 @@ Service provider validates the token and acts on the privileges translated from 
 </script>
 
   
-
 </body>
 
 </html>

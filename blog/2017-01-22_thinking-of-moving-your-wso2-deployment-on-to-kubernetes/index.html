@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2017-01-22_thinking-of-moving-your-wso2-deployment-on-to-kubernetes/" />
   <link rel="canonical" href="https://chamila.dev/blog/2017-01-22_thinking-of-moving-your-wso2-deployment-on-to-kubernetes/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Thinking of Moving Your WSO2 Deployment On to Kubernetes?",
       "description" : "\u003cp\u003eMoving from a Virtual Machine based deployment to a Container Clustering environment can be quite a few sleepless nights. Cloud deployment artifacts for WSO2 products would reduce this number by a few, because of their tried and tested nature. These include Dockerfiles, Puppet based configurations, Kubernetes and Mesos deployment artifacts. As easy as these artifacts make life easier during a redesign stage of an existing deployment, let us anyway walk through some points to keep in mind regarding a WSO2 deployment on top of Kubernetes.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2017",
       "datePublished": "2017-01-22 19:25:15.908 \u002b0000 UTC",
       "dateModified" : "2017-01-22 19:25:15.908 \u002b0000 UTC",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,72 +101,99 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/docker/">Docker</a></li>
+        
+        <li><a href="/tags/kubernetes/">Kubernetes</a></li>
+        
+        <li><a href="/tags/wso2/">Wso2</a></li>
+        
+        <li><a href="/tags/containers/">Containers</a></li>
+        
+        <li><a href="/tags/cloud-computing/">Cloud Computing</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Thinking of Moving Your WSO2 Deployment On to Kubernetes?</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2017-01-22 19:25:15 UTC">
-                22 Jan 2017
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~11 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Thinking of Moving Your WSO2 Deployment On to Kubernetes?</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2017-01-22">
+          22 January 2017
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>11 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li><a href="#configuration-automation">Configuration Automation</a></li>
-        <li><a href="#kubernetes-deployment">Kubernetes Deployment</a></li>
-        <li><a href="#solution-architecture">Solution Architecture</a></li>
+        <li>
+          <ul>
+            <li><a href="#configuration-automation">Configuration Automation</a></li>
+            <li><a href="#kubernetes-deployment">Kubernetes Deployment</a></li>
+            <li><a href="#solution-architecture">Solution Architecture</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p>Moving from a Virtual Machine based deployment to a Container Clustering environment can be quite a few sleepless nights. Cloud deployment artifacts for WSO2 products would reduce this number by a few, because of their tried and tested nature. These include Dockerfiles, Puppet based configurations, Kubernetes and Mesos deployment artifacts. As easy as these artifacts make life easier during a redesign stage of an existing deployment, let us anyway walk through some points to keep in mind regarding a WSO2 deployment on top of Kubernetes.</p>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li><a href="#configuration-automation">Configuration Automation</a></li>
+            <li><a href="#kubernetes-deployment">Kubernetes Deployment</a></li>
+            <li><a href="#solution-architecture">Solution Architecture</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p>Moving from a Virtual Machine based deployment to a Container Clustering environment can be quite a few sleepless nights. Cloud deployment artifacts for WSO2 products would reduce this number by a few, because of their tried and tested nature. These include Dockerfiles, Puppet based configurations, Kubernetes and Mesos deployment artifacts. As easy as these artifacts make life easier during a redesign stage of an existing deployment, let us anyway walk through some points to keep in mind regarding a WSO2 deployment on top of Kubernetes.</p>
 <h3 id="configuration-automation">Configuration Automation</h3>
 <p>If you don’t already have automated configuration management, you should get one today! While saving the day every time an important server goes down, it would also discourage bad practices of doing configuration changes on live servers and ending up with <a href="https://martinfowler.com/bliki/SnowflakeServer.html">Snowflake instances </a>that break everything the moment an OutOfMemory occurs. Not only would you have a grip over how change is propagated from Development stage to Live, you’d also have your configuration outside the production system.</p>
 <p>WSO2 provides <a href="https://github.com/wso2/puppet-modules">Puppet modules</a> for most of its product stack. These make use of Hiera to manage multiple deployment patterns with the same set of Puppet Manifests and Templates.</p>
@@ -202,7 +251,7 @@ wso2am-default-8280-service.yaml
 wso2am-default-9443-service.yaml
 wso2am-default-9763-service.yaml
 </code></pre><p>The Service definition for the default Carbon port <strong>9443</strong> looks like the following. Notice that Service name has been changed to resemble the port that it exposes.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#cba6f7">apiVersion</span>: v1
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#cba6f7">apiVersion</span>: v1
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">kind</span>: Service
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">metadata</span>:
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">annotations</span>:
@@ -251,45 +300,51 @@ wso2am-default-9763-service.yaml
 <p>Written on January 22, 2017 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/thinking-of-moving-your-wso2-deployment-on-to-kubernetes-4e9a77b3377d">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2016-09-17_how-to-upload-a-carbon-app-car-file-to-a-remote-wso2-server/">&lt; How to Upload a Carbon App (CAR File) to a Remote WSO2 Server</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2017-02-21_ballerina-with-container-support/">Ballerina with Container Support &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2016-02-09_running-wso2-products-on-kubernetes/">Running WSO2 Products on Kubernetes</a></li>
-    
-    <li><a href="/blog/2016-09-17_how-to-upload-a-carbon-app-car-file-to-a-remote-wso2-server/">How to Upload a Carbon App (CAR File) to a Remote WSO2 Server</a></li>
-    
-    <li><a href="/blog/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana/">Monitoring WSO2 Logs with Elasticsearch, Logstash, and Kibana (or Grafana)</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2016-02-09_running-wso2-products-on-kubernetes/">Running WSO2 Products on Kubernetes</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2016-09-17_how-to-upload-a-carbon-app-car-file-to-a-remote-wso2-server/">How to Upload a Carbon App (CAR File) to a Remote WSO2 Server</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana/">Monitoring WSO2 Logs with Elasticsearch, Logstash, and Kibana (or Grafana)</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2016-09-17_how-to-upload-a-carbon-app-car-file-to-a-remote-wso2-server/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">How to Upload a Carbon App (CAR File) to a Remote WSO2 Server</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2017-02-21_ballerina-with-container-support/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Ballerina with Container Support</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -304,16 +359,11 @@ wso2am-default-9763-service.yaml
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -329,7 +379,6 @@ wso2am-default-9763-service.yaml
 </script>
 
   
-
 </body>
 
 </html>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" role="img" aria-labelledby="title desc">
+<title id="title">Natural soft cloud</title>
+<desc id="desc">A loose, organic cumulus cloud silhouette with soft layered wisps.</desc>
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2=".15" y2="1">
+    <stop offset="0" stop-color="#c5cdd3" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#9aa6af" stop-opacity=".08"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#c2cbd2" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#8996a0" stop-opacity=".34"/>
+  </linearGradient>
+</defs>
+<!-- Uneven, overlapping cloud lobes; intentionally no icon-like baseline. -->
+<path fill="url(#body)" stroke="url(#edge)" stroke-width="2.1" stroke-linejoin="round" d="
+M 75 211
+C 49 205 34 187 38 163
+C 41 140 59 124 83 121
+C 78 94 94 68 119 59
+C 144 50 170 63 181 86
+C 186 57 208 35 237 31
+C 269 26 296 45 304 74
+C 311 94 305 108 302 119
+C 317 92 344 77 372 82
+C 405 87 424 115 418 145
+C 437 124 465 120 488 133
+C 513 147 522 174 509 195
+C 500 211 480 219 455 220
+C 427 222 397 215 371 222
+C 337 231 305 223 278 226
+C 245 231 218 223 190 226
+C 155 231 122 224 98 220
+C 87 218 80 216 75 211 Z"/>
+<!-- Soft, broken wisps, not a hard cartoon outline. -->
+<g fill="none" stroke="#aab5bd" stroke-linecap="round" opacity=".28">
+  <path stroke-width="2.2" d="M 105 177 C 132 157 157 159 180 174"/>
+  <path stroke-width="1.8" d="M 203 157 C 228 137 260 139 280 158"/>
+  <path stroke-width="2" d="M 321 169 C 344 150 372 153 392 169"/>
+  <path stroke-width="1.6" d="M 420 184 C 441 171 463 174 478 187"/>
+</g>
+</svg>

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2019-09-19_elasticsearch-on-k8s-01basic-design/" />
   <link rel="canonical" href="https://chamila.dev/blog/2019-09-19_elasticsearch-on-k8s-01basic-design/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "ElasticSearch on K8s: 01 — Basic Design",
       "description" : "\u003ch4 id=\u0022a-design-for-a-useful-elk-deployment-onk8s\u0022\u003eA design for a useful ELK deployment on K8s\u003c\/h4\u003e\n\u003cp\u003e\u003cimg src=\u0022\/blog\/img\/2019-09-19_elasticsearch-on-k8s-01basic-design_0.jpeg#layoutOutsetCenter\u0022 alt=\u0022\u0022\u003e\u003c\/p\u003e\n\u003cp\u003eLog aggregation in a K8s environment is something I have lightly touched upon previously in multiple occasions. However setting up a minimal but a reliable log aggregation stack on top of K8s could quickly become an evolutionary process with each step improving on the previous one (and of course, everyone thinks they can do log aggregation before they actually start to do so). The following is a pattern for ELK I came across while improving such a stack. While this pattern addresses most common requirements for a native K8s log aggregation stack, there could be better, more suitable patterns that you may have to consider when setting up solutions of your own.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2019",
       "datePublished": "2019-09-19 20:29:53.125 \u002b0000 UTC",
       "dateModified" : "2019-09-19 20:29:53.125 \u002b0000 UTC",
@@ -44,6 +44,7 @@ Log aggregation in a K8s environment is something I have lightly touched upon pr
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -67,10 +68,31 @@ Log aggregation in a K8s environment is something I have lightly touched upon pr
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -81,72 +103,101 @@ Log aggregation in a K8s environment is something I have lightly touched upon pr
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/docker/">Docker</a></li>
+        
+        <li><a href="/tags/elasticsearch/">Elasticsearch</a></li>
+        
+        <li><a href="/tags/k8s/">K8s</a></li>
+        
+        <li><a href="/tags/log-aggregation/">Log Aggregation</a></li>
+        
+        <li><a href="/tags/logging/">Logging</a></li>
+        
+        <li><a href="/tags/elkonk8s/">ELKOnK8s</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">ElasticSearch on K8s: 01 — Basic Design</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2019-09-19 20:29:53 UTC">
-                19 Sep 2019
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~4 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">ElasticSearch on K8s: 01 — Basic Design</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2019-09-19">
+          19 September 2019
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>4 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li></li>
-        <li><a href="#birds-eyeview">Bird’s eye view</a></li>
-        <li><a href="#elk-stack-components">ELK Stack Components</a></li>
+        <li>
+          <ul>
+            <li></li>
+            <li><a href="#birds-eyeview">Bird’s eye view</a></li>
+            <li><a href="#elk-stack-components">ELK Stack Components</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <h4 id="a-design-for-a-useful-elk-deployment-onk8s">A design for a useful ELK deployment on K8s</h4>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li></li>
+            <li><a href="#birds-eyeview">Bird’s eye view</a></li>
+            <li><a href="#elk-stack-components">ELK Stack Components</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <h4 id="a-design-for-a-useful-elk-deployment-onk8s">A design for a useful ELK deployment on K8s</h4>
 <p><img src="/blog/img/2019-09-19_elasticsearch-on-k8s-01basic-design_0.jpeg#layoutOutsetCenter" alt=""></p>
 <p>Log aggregation in a K8s environment is something I have lightly touched upon previously in multiple occasions. However setting up a minimal but a reliable log aggregation stack on top of K8s could quickly become an evolutionary process with each step improving on the previous one (and of course, everyone thinks they can do log aggregation before they actually start to do so). The following is a pattern for ELK I came across while improving such a stack. While this pattern addresses most common requirements for a native K8s log aggregation stack, there could be better, more suitable patterns that you may have to consider when setting up solutions of your own.</p>
 <ol>
@@ -205,45 +256,51 @@ Log aggregation in a K8s environment is something I have lightly touched upon pr
 <p>Written on September 19, 2019 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/elasticsearch-on-k8s-01-basic-design-ecfdaccbb63a">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2019-02-28_load-balancing-and-reverse-proxying-for-kubernetes-services/">&lt; Load Balancing and Reverse Proxying for Kubernetes Services</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2019-09-21_elasticsearch-on-k8s-02log-collection-with-filebeat/">ElasticSearch on K8s: 02 — Log Collection with Filebeat &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2018-12-24_how-to-design-a-wso2-docker-image/">How to Design a WSO2 Docker Image</a></li>
-    
-    <li><a href="/blog/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana/">Monitoring WSO2 Logs with Elasticsearch, Logstash, and Kibana (or Grafana)</a></li>
-    
-    <li><a href="/blog/2019-02-28_load-balancing-and-reverse-proxying-for-kubernetes-services/">Load Balancing and Reverse Proxying for Kubernetes Services</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2018-12-24_how-to-design-a-wso2-docker-image/">How to Design a WSO2 Docker Image</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana/">Monitoring WSO2 Logs with Elasticsearch, Logstash, and Kibana (or Grafana)</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2019-02-28_load-balancing-and-reverse-proxying-for-kubernetes-services/">Load Balancing and Reverse Proxying for Kubernetes Services</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2019-02-28_load-balancing-and-reverse-proxying-for-kubernetes-services/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Load Balancing and Reverse Proxying for Kubernetes Services</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2019-09-21_elasticsearch-on-k8s-02log-collection-with-filebeat/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">ElasticSearch on K8s: 02 — Log Collection with Filebeat</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -258,16 +315,11 @@ Log aggregation in a K8s environment is something I have lightly touched upon pr
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -283,7 +335,6 @@ Log aggregation in a K8s environment is something I have lightly touched upon pr
 </script>
 
   
-
 </body>
 
 </html>

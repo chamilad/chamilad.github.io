@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2014-08-05_pppoe-on-virtualbox/" />
   <link rel="canonical" href="https://chamila.dev/blog/2014-08-05_pppoe-on-virtualbox/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "PPPOE on VirtualBox",
       "description" : "\u003cp\u003eA quick note!\u003c\/p\u003e\n\u003cp\u003eIf your internet connection comes as a PPPOE connection and it can’t be selected on the drop down list when “Bridged network” is selected on Network tab of the VM settings in VirtualBox. You can create a host-only network and configure a static ip for eth0 on the guest OS to make it accessible to outside.\u003c\/p\u003e\n\u003cp\u003eA host-only network virtualizes the network interface of the host OS and uses it as a loopback device to enable guest OS to communicate on their network and with the host\u003ca href=\u0022https:\/\/www.virtualbox.org\/manual\/ch06.html\u0022\u003e[1]\u003c\/a\u003e.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2014",
       "datePublished": "2014-08-05 00:00:00 \u002b0000 UTC",
       "dateModified" : "2014-08-05 00:00:00 \u002b0000 UTC",
@@ -44,6 +44,7 @@ A host-only network virtualizes the network interface of the host OS and uses it
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -67,10 +68,31 @@ A host-only network virtualizes the network interface of the host OS and uses it
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -81,62 +103,67 @@ A host-only network virtualizes the network interface of the host OS and uses it
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
+
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/linux/">Linux</a></li>
+        
+        <li><a href="/tags/virtualbox/">Virtualbox</a></li>
+        
+        <li><a href="/tags/pppoe/">Pppoe</a></li>
+        
+      </ul>
+      
+
+      <h1 class="post-title">PPPOE on VirtualBox</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2014-08-05">
+          5 August 2014
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>2 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents"></nav>
+      </nav>
+    </details>
+    
 
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">PPPOE on VirtualBox</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2014-08-05 00:00:00 UTC">
-                05 Aug 2014
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~2 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents"></nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p>A quick note!</p>
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents"></nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p>A quick note!</p>
 <p>If your internet connection comes as a PPPOE connection and it can’t be selected on the drop down list when “Bridged network” is selected on Network tab of the VM settings in VirtualBox. You can create a host-only network and configure a static ip for eth0 on the guest OS to make it accessible to outside.</p>
 <p>A host-only network virtualizes the network interface of the host OS and uses it as a loopback device to enable guest OS to communicate on their network and with the host<a href="https://www.virtualbox.org/manual/ch06.html">[1]</a>.</p>
 <p>Go to VirtualBox preferences (Ctrl + G) and navigate to the Network tab. Click on the “Host-Only network” tab and add a new host-only network. On the dialog that comes, go to the “DHCP Server” tab and disable it. VirtualBox provides its own DHCP server so the guest OS are able to use it, but if you want a consistent IP disabling it is the best course. Note down the IP address of the host-only network and its netmask. You might want to restart the networking service on the host os. Issue an ifconfig -a and you will see the virtual loopback device being listed.</p>
@@ -153,32 +180,29 @@ A host-only network virtualizes the network interface of the host OS and uses it
 <p>Written on August 5, 2014 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/pppoe-on-virtualbox-f23ef7db54f5">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2014-07-19_consuming-a-service-secured-by-wso2-esb/">&lt; Consuming a Service Secured by WSO2 ESB</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2014-10-10_thrift-communication-in-apache-stratos/">Thrift Communication in Apache Stratos &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
+      
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2014-07-19_consuming-a-service-secured-by-wso2-esb/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Consuming a Service Secured by WSO2 ESB</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2014-10-10_thrift-communication-in-apache-stratos/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Thrift Communication in Apache Stratos</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -193,16 +217,11 @@ A host-only network virtualizes the network interface of the host OS and uses it
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -218,7 +237,6 @@ A host-only network virtualizes the network interface of the host OS and uses it
 </script>
 
   
-
 </body>
 
 </html>

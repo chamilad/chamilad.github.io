@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2016-09-17_how-to-upload-a-carbon-app-car-file-to-a-remote-wso2-server/" />
   <link rel="canonical" href="https://chamila.dev/blog/2016-09-17_how-to-upload-a-carbon-app-car-file-to-a-remote-wso2-server/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "How to Upload a Carbon App (CAR File) to a Remote WSO2 Server",
       "description" : "\u003cp\u003eCarbon Apps, or CAR Files are a deployable package consisting of WSO2 Product related artifacts. These artifacts can range from Synapse Sequences, Proxy Services, Registry items, to Dashboard Server Gadgets, Dashboards, Siddhi Execution Plans, to Tasks like Purging, NTask etc. For example, to group a set of artifacts to be deployed on WSO2 ESB, a CAR file can be used that has some Synapse Sequences, Proxy Services, APIs, and Endpoints. In essence, it’s a compressed Zip file with a different extension.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2016",
       "datePublished": "2016-09-17 00:49:13.356 \u002b0000 UTC",
       "dateModified" : "2016-09-17 00:49:13.356 \u002b0000 UTC",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,74 +101,103 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/wso2/">Wso2</a></li>
+        
+        <li><a href="/tags/carbonapp/">Carbonapp</a></li>
+        
+        <li><a href="/tags/adminservice/">Adminservice</a></li>
+        
+        <li><a href="/tags/wsdl/">Wsdl</a></li>
+        
+        <li><a href="/tags/continuous-integration/">Continuous Integration</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">How to Upload a Carbon App (CAR File) to a Remote WSO2 Server</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2016-09-17 00:49:13 UTC">
-                17 Sep 2016
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~7 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">How to Upload a Carbon App (CAR File) to a Remote WSO2 Server</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2016-09-17">
+          17 September 2016
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>7 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li><a href="#service-definition">Service Definition</a></li>
-        <li><a href="#soapui-requests">SoapUI Requests</a></li>
-        <li><a href="#attaching-the-carfile">Attaching the CAR File</a></li>
-        <li><a href="#authentication">Authentication</a></li>
-        <li><a href="#upload-the-carfile">Upload the CAR File</a></li>
+        <li>
+          <ul>
+            <li><a href="#service-definition">Service Definition</a></li>
+            <li><a href="#soapui-requests">SoapUI Requests</a></li>
+            <li><a href="#attaching-the-carfile">Attaching the CAR File</a></li>
+            <li><a href="#authentication">Authentication</a></li>
+            <li><a href="#upload-the-carfile">Upload the CAR File</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p>Carbon Apps, or CAR Files are a deployable package consisting of WSO2 Product related artifacts. These artifacts can range from Synapse Sequences, Proxy Services, Registry items, to Dashboard Server Gadgets, Dashboards, Siddhi Execution Plans, to Tasks like Purging, NTask etc. For example, to group a set of artifacts to be deployed on WSO2 ESB, a CAR file can be used that has some Synapse Sequences, Proxy Services, APIs, and Endpoints. In essence, it’s a compressed Zip file with a different extension.</p>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li><a href="#service-definition">Service Definition</a></li>
+            <li><a href="#soapui-requests">SoapUI Requests</a></li>
+            <li><a href="#attaching-the-carfile">Attaching the CAR File</a></li>
+            <li><a href="#authentication">Authentication</a></li>
+            <li><a href="#upload-the-carfile">Upload the CAR File</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p>Carbon Apps, or CAR Files are a deployable package consisting of WSO2 Product related artifacts. These artifacts can range from Synapse Sequences, Proxy Services, Registry items, to Dashboard Server Gadgets, Dashboards, Siddhi Execution Plans, to Tasks like Purging, NTask etc. For example, to group a set of artifacts to be deployed on WSO2 ESB, a CAR file can be used that has some Synapse Sequences, Proxy Services, APIs, and Endpoints. In essence, it’s a compressed Zip file with a different extension.</p>
 <p>A Carbon App can be deployed on a WSO2 Server using different methods, however all those methods end up copying the CAR file to <strong>&lt;CARBON_HOME&gt;/repository/deployment/server/carbonapps</strong> folder. A continuous watcher that checks for content changes inside this folder would decompress the CAR file and execute respective deployers based on the artifact type (defined in the meta file <strong>artifact.xml</strong>).</p>
 <p>So, if the target server is a <strong>localhost</strong>, it’s just a simple matter of copying the CAR file to the above location. However, things get a little complicated when the target server doesn’t provide shell access.</p>
 <p>WSO2 Carbon exposes a set of administrative services that act as a SOAP based API to interact with the particular WSO2 Server. If the OSGi Console is enabled (by setting <strong>osgiConsole</strong> System Property), the total list of admin services can be displayed by issuing <strong>listAdminServices</strong> command on the OSGi prompt. For example, the list of admin services exposed in an ESB 4.9.0 server can be found out as follows.</p>
@@ -248,7 +299,8 @@ Admin services deployed on this server:
 76. FileUploadService, FileUploadService, https://chamilad-ubuntu:8243/services/FileUploadService 
 77. ClassMediatorAdmin, ClassMediatorAdmin, https://chamilad-ubuntu:8243/services/ClassMediatorAdmin
 </code></pre><blockquote>
-<p>Although all admin services are listed here, some of those are not exposed by default, and some do not have authorization parameters set. Therefore, those are blocked from being accessed. If these need to be desperately accessed follow {future blog post} steps.</p></blockquote>
+<p>Although all admin services are listed here, some of those are not exposed by default, and some do not have authorization parameters set. Therefore, those are blocked from being accessed. If these need to be desperately accessed follow {future blog post} steps.</p>
+</blockquote>
 <p><img src="/blog/img/2016-09-17_how-to-upload-a-carbon-app-car-file-to-a-remote-wso2-server_0.png#layoutTextWidth" alt=""></p>
 <p>Getting back to the topic, one of the admin services in this list is of interest to us. Using the service <strong>CarbonAppUploader,</strong> CAR files can be uploaded to the respective server. Let’s try this scenario using SoapUI for WSO2 ESB 4.9.0.</p>
 <h3 id="service-definition">Service Definition</h3>
@@ -258,7 +310,8 @@ Admin services deployed on this server:
 </code></pre><p>After this you will able to obtain the WSDL of a service by appending <strong>?wsdl</strong> to the end of the Service URL. For example, the WSDL of the CarbonAppUpload service of a locally run ESB server will be at the following location.</p>
 <pre tabindex="0"><code>https://localhost:8243/services/CarbonAppUploader?wsdl
 </code></pre><blockquote>
-<p>Notice the port mentioned in the above URL, <strong>8243</strong>, and in the resulting WSDL, is different from the port that I have included in the <a href="https://gist.github.com/chamilad/7fe796bfa9773496bddeaefaec16c302">WSDL in the Gist above</a>? This is to do with the difference between the <a href="https://docs.wso2.com/display/ESB500/Default+Ports+of+WSO2+Products"><strong>Servlet ports</strong> and the <strong>Synapse Mediation port</strong></a><strong>s</strong>. Because Synapse accepts mediation through (by default) port 8243, the WSDL is shown on it. However the admin services are available through the Servlet port, <strong>9443</strong>.</p></blockquote>
+<p>Notice the port mentioned in the above URL, <strong>8243</strong>, and in the resulting WSDL, is different from the port that I have included in the <a href="https://gist.github.com/chamilad/7fe796bfa9773496bddeaefaec16c302">WSDL in the Gist above</a>? This is to do with the difference between the <a href="https://docs.wso2.com/display/ESB500/Default+Ports+of+WSO2+Products"><strong>Servlet ports</strong> and the <strong>Synapse Mediation port</strong></a><strong>s</strong>. Because Synapse accepts mediation through (by default) port 8243, the WSDL is shown on it. However the admin services are available through the Servlet port, <strong>9443</strong>.</p>
+</blockquote>
 <h3 id="soapui-requests">SoapUI Requests</h3>
 <p>Having obtained the WSDL, let’s proceed to create a SoapUI request from it.</p>
 <p>Open SoapUI and create a new SOAP Project (<strong>File</strong> -&gt; <strong>New SOAP Project</strong>). Provide the WSDL file (or the above <strong>?wsdl</strong> URL). Check <strong>Create Requests</strong> so that SoapUI will create sample requests for the operations in the WSDL.</p>
@@ -272,7 +325,8 @@ Admin services deployed on this server:
 <li><strong>fileType</strong> — File compression, only the value “jar” is supported</li>
 </ol>
 <blockquote>
-<p>The port confusion comes in to play again. If you loaded the WSDL from the remote URL with 8243, you will have to change the port in the request from 8243 to <strong>9443</strong>.</p></blockquote>
+<p>The port confusion comes in to play again. If you loaded the WSDL from the remote URL with 8243, you will have to change the port in the request from 8243 to <strong>9443</strong>.</p>
+</blockquote>
 <h3 id="attaching-the-carfile">Attaching the CAR File</h3>
 <p>We need to serialize the CAR file as a base64 encoded string and add it in the SOAP request. SoapUI provides this functionality as Attachments.</p>
 <p>On the request, click on <strong>Attachments</strong>, and then add CAR file as an attachment. Navigate to the CAR file and select it. Select <strong>No</strong> to cache the attachment, as I found it to sometimes upload the file in an incomplete manner.</p>
@@ -292,45 +346,51 @@ Admin services deployed on this server:
 <p>Written on September 17, 2016 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/how-to-upload-a-carbon-app-car-file-to-a-remote-wso2-server-e323447a99ce">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana/">&lt; Monitoring WSO2 Logs with Elasticsearch, Logstash, and Kibana (or Grafana)</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2017-01-22_thinking-of-moving-your-wso2-deployment-on-to-kubernetes/">Thinking of Moving Your WSO2 Deployment On to Kubernetes? &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana/">Monitoring WSO2 Logs with Elasticsearch, Logstash, and Kibana (or Grafana)</a></li>
-    
-    <li><a href="/blog/2016-02-09_running-wso2-products-on-kubernetes/">Running WSO2 Products on Kubernetes</a></li>
-    
-    <li><a href="/blog/2014-07-19_consuming-a-service-secured-by-wso2-esb/">Consuming a Service Secured by WSO2 ESB</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana/">Monitoring WSO2 Logs with Elasticsearch, Logstash, and Kibana (or Grafana)</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2016-02-09_running-wso2-products-on-kubernetes/">Running WSO2 Products on Kubernetes</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2014-07-19_consuming-a-service-secured-by-wso2-esb/">Consuming a Service Secured by WSO2 ESB</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Monitoring WSO2 Logs with Elasticsearch, Logstash, and Kibana (or Grafana)</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2017-01-22_thinking-of-moving-your-wso2-deployment-on-to-kubernetes/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Thinking of Moving Your WSO2 Deployment On to Kubernetes?</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -345,16 +405,11 @@ Admin services deployed on this server:
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -370,7 +425,6 @@ Admin services deployed on this server:
 </script>
 
   
-
 </body>
 
 </html>

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2018-08-21_primer-on-observability-for-dynamic-organizations-part-1/" />
   <link rel="canonical" href="https://chamila.dev/blog/2018-08-21_primer-on-observability-for-dynamic-organizations-part-1/" /><script type="application/ld+json">
   {
@@ -19,13 +19,13 @@
       "articleSection" : "blog",
       "name" : "A Primer on Observability for Dynamic Organizations — Part 1",
       "headline" : "A Primer on Observability for Dynamic Organizations — Part 1",
-      "description" : "\u003ch4 id=\u0022a-introduction-to-the-buzzword-and-the-rationale-for-implementing-it\u0022\u003eA introduction to the buzzword and the rationale for implementing it\u003c\/h4\u003e\n\u003ch3 id=\u0022what-is-observability\u0022\u003eWhat is Observability?\u003c\/h3\u003e\n\u003cp\u003eBefore we dive in to the waters, we need to define what observability is. Let’s go for some tweets first.\u003c\/p\u003e\n\u003cblockquote class=\u0022twitter-tweet\u0022\u003e\u003cp lang=\u0022en\u0022 dir=\u0022ltr\u0022\u003eMonitoring is for operating software\/systems\u003cbr\u003eInstrumentation is for writing software\u003cbr\u003eObservability is for understanding systems\u003c\/p\u003e\u0026mdash; Charity Majors (@mipsytipsy) \u003ca href=\u0022https:\/\/twitter.com\/mipsytipsy\/status\/911711540008628224?ref_src=twsrc%5Etfw\u0022\u003eSeptember 23, 2017\u003c\/a\u003e\u003c\/blockquote\u003e\n\u003cscript async src=\u0022https:\/\/platform.twitter.com\/widgets.js\u0022 charset=\u0022utf-8\u0022\u003e\u003c\/script\u003e\n\n\n\u003cp\u003eThat’s \u003ca href=\u0022https:\/\/twitter.com\/mipsytipsy\/status\/911711540008628224\u0022\u003eCharity Majors\u003c\/a\u003e, a well known voice on Observability and someone who \u003ca href=\u0022https:\/\/www.honeycomb.io\/\u0022\u003ehas built a business\u003c\/a\u003e doing it well.\u003c\/p\u003e",
+      "description" : "\u003ch4 id=\u0022a-introduction-to-the-buzzword-and-the-rationale-for-implementing-it\u0022\u003eA introduction to the buzzword and the rationale for implementing it\u003c\/h4\u003e\n\u003ch3 id=\u0022what-is-observability\u0022\u003eWhat is Observability?\u003c\/h3\u003e\n\u003cp\u003eBefore we dive in to the waters, we need to define what observability is. Let’s go for some tweets first.\u003c\/p\u003e\n\u003cblockquote class=\u0022twitter-tweet\u0022\u003e\u003cp lang=\u0022en\u0022 dir=\u0022ltr\u0022\u003eMonitoring is for operating software\/systems\u003cbr\u003eInstrumentation is for writing software\u003cbr\u003eObservability is for understanding systems\u003c\/p\u003e\u0026mdash; Charity Majors (@mipsytipsy) \u003ca href=\u0022https:\/\/x.com\/mipsytipsy\/status\/911711540008628224?ref_src=twsrc%5Etfw\u0022\u003eSeptember 23, 2017\u003c\/a\u003e\u003c\/blockquote\u003e\n\u003cscript async src=\u0022https:\/\/platform.x.com\/widgets.js\u0022 charset=\u0022utf-8\u0022\u003e\u003c\/script\u003e\n\n\n\u003cp\u003eThat’s \u003ca href=\u0022https:\/\/twitter.com\/mipsytipsy\/status\/911711540008628224\u0022\u003eCharity Majors\u003c\/a\u003e, a well known voice on Observability and someone who \u003ca href=\u0022https:\/\/www.honeycomb.io\/\u0022\u003ehas built a business\u003c\/a\u003e doing it well.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2018",
       "datePublished": "2018-08-21 04:29:46.933 \u002b0000 UTC",
       "dateModified" : "2018-08-21 04:29:46.933 \u002b0000 UTC",
@@ -49,6 +49,7 @@ That’s Charity Majors, a well known voice on Observability and someone who has
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -72,10 +73,31 @@ That’s Charity Majors, a well known voice on Observability and someone who has
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -86,81 +108,107 @@ That’s Charity Majors, a well known voice on Observability and someone who has
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/cloud-computing/">Cloud Computing</a></li>
+        
+        <li><a href="/tags/observability/">Observability</a></li>
+        
+        <li><a href="/tags/devops/">DevOps</a></li>
+        
+        <li><a href="/tags/microservices/">Microservices</a></li>
+        
+        <li><a href="/tags/monitoring/">Monitoring</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">A Primer on Observability for Dynamic Organizations — Part 1</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2018-08-21 04:29:46 UTC">
-                21 Aug 2018
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~5 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">A Primer on Observability for Dynamic Organizations — Part 1</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2018-08-21">
+          21 August 2018
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>5 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li></li>
-        <li><a href="#what-is-observability">What is Observability?</a></li>
+        <li>
+          <ul>
+            <li></li>
+            <li><a href="#what-is-observability">What is Observability?</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <h4 id="a-introduction-to-the-buzzword-and-the-rationale-for-implementing-it">A introduction to the buzzword and the rationale for implementing it</h4>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li></li>
+            <li><a href="#what-is-observability">What is Observability?</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <h4 id="a-introduction-to-the-buzzword-and-the-rationale-for-implementing-it">A introduction to the buzzword and the rationale for implementing it</h4>
 <h3 id="what-is-observability">What is Observability?</h3>
 <p>Before we dive in to the waters, we need to define what observability is. Let’s go for some tweets first.</p>
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Monitoring is for operating software/systems<br>Instrumentation is for writing software<br>Observability is for understanding systems</p>&mdash; Charity Majors (@mipsytipsy) <a href="https://twitter.com/mipsytipsy/status/911711540008628224?ref_src=twsrc%5Etfw">September 23, 2017</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Monitoring is for operating software/systems<br>Instrumentation is for writing software<br>Observability is for understanding systems</p>&mdash; Charity Majors (@mipsytipsy) <a href="https://x.com/mipsytipsy/status/911711540008628224?ref_src=twsrc%5Etfw">September 23, 2017</a></blockquote>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 
 
 <p>That’s <a href="https://twitter.com/mipsytipsy/status/911711540008628224">Charity Majors</a>, a well known voice on Observability and someone who <a href="https://www.honeycomb.io/">has built a business</a> doing it well.</p>
 <p>What’s interesting though is her <a href="https://twitter.com/mipsytipsy/status/911710962989838336">tweet before that</a>.</p>
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Getting pretty annoyed with the very sloppy use of terms by people who then use them to bludgeon or lecture others.  Here, I&#39;ll help:</p>&mdash; Charity Majors (@mipsytipsy) <a href="https://twitter.com/mipsytipsy/status/911710962989838336?ref_src=twsrc%5Etfw">September 23, 2017</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Getting pretty annoyed with the very sloppy use of terms by people who then use them to bludgeon or lecture others.  Here, I&#39;ll help:</p>&mdash; Charity Majors (@mipsytipsy) <a href="https://x.com/mipsytipsy/status/911710962989838336?ref_src=twsrc%5Etfw">September 23, 2017</a></blockquote>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 
 
 <p>Yes, the term has been thrown around with pretty much any personal meaning you could add during the process. It’s not a rad new word for your existing monitoring setup. It’s not a new way to do tracing. And it’s certainly not that new flashy dashboard someone just designed.</p>
@@ -168,7 +216,8 @@ That’s Charity Majors, a well known voice on Observability and someone who has
 <figure><img src="/blog/img/2018-08-21_primer-on-observability-for-dynamic-organizations-part-1_1.jpeg#layoutTextWidth"><figcaption>Ha!</figcaption></figure>
 <p>So what is Observability then?</p>
 <blockquote>
-<p>Observability is the level of visibility that the system grants to an outside observer. It’s a property of a system, just like usability, availability, and scalability.</p></blockquote>
+<p>Observability is the level of visibility that the system grants to an outside observer. It’s a property of a system, just like usability, availability, and scalability.</p>
+</blockquote>
 <p>We talk about how a system is observable, just like how we talk about how a system is scalable.</p>
 <p>So it’s should be clear from this point onward that we are not talking about just a new technology stack, but how to enable this property for a system successfully.</p>
 <h4 id="why-talk-aboutit">Why talk about it?</h4>
@@ -179,7 +228,8 @@ That’s Charity Majors, a well known voice on Observability and someone who has
 <p>One truth that I have found to be always reliable about systems is that incidents are unavoidable. It’s a part of running a system and you manage incidents to maintain qualities like availability, usability, and fault tolerance at an acceptable level. Sticking to Service Level Agreements (SLAs) is the primary function of any system. This brings out an acceptable rate of errors and downtimes that we measure against a pre-defined set of numbers.</p>
 <p>Having accepted the fact that incidents are part of a system, it’s important to design the level of observability of a system to focus on incident resolution and root cause analysis. A designed system that collects information which when analyzed points to clear root causes of incidents without a doubt is far better (and manageable) than a system that tries to fanatically avoid incidents. Well understood root cause analysis reports improve system SLAs over-time far better than anticipated issues can. Incidents in their nature are hard to anticipate, therefore, even for a cleverly designed system, chances of some issue spiraling out to be a service level interruption is 100% over the course of the uptime. Interestingly this is why the sooner the volatility of a system is accepted, the better it can be designed to withstand it.</p>
 <blockquote>
-<p>Uptime is important. Post-mortems are importanter.</p></blockquote>
+<p>Uptime is important. Post-mortems are importanter.</p>
+</blockquote>
 <p>This is why designed observability of a system is helpful than an accidental one. The quality of the view inside should be a product of the experience running other systems (and their gaps). This however, introduces the familiar vicious cycle of not having enough experience to design a system to gain enough experience. Therefore, a set of guidelines for observable systems can help organizations hit the ground running even with minimum experience of running successful or faulty systems.</p>
 <h4 id="downfall-of-the-monolithic">Downfall of the Monolithic</h4>
 <p>Analyzing a monolithic application deployment is easy. This idea is relatively new because until Container Cluster Management and Microservices laid waste to the then established way of solution designing, we thought otherwise.</p>
@@ -190,45 +240,51 @@ That’s Charity Majors, a well known voice on Observability and someone who has
 <p>Written on August 21, 2018 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/a-primer-on-observability-for-dynamic-organizations-part-1-43c577ded1d3">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2018-07-20_that-tricky-thing-called-automation/">&lt; That Tricky Thing Called Automation</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2018-10-25_primer-on-observability-for-dynamic-organizationspart-2/">A Primer on Observability for Dynamic Organizations — Part 2 &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2018-07-20_that-tricky-thing-called-automation/">That Tricky Thing Called Automation</a></li>
-    
-    <li><a href="/blog/2018-05-17_server-immutability/">Server Immutability</a></li>
-    
-    <li><a href="/blog/2018-05-15_basic-process-metrics-collection-and-visualization-in-linux/">Basic Process Metrics Collection and Visualization in Linux</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2018-07-20_that-tricky-thing-called-automation/">That Tricky Thing Called Automation</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2018-05-17_server-immutability/">Server Immutability</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2018-05-15_basic-process-metrics-collection-and-visualization-in-linux/">Basic Process Metrics Collection and Visualization in Linux</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2018-07-20_that-tricky-thing-called-automation/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">That Tricky Thing Called Automation</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2018-10-25_primer-on-observability-for-dynamic-organizationspart-2/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">A Primer on Observability for Dynamic Organizations — Part 2</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -243,16 +299,11 @@ That’s Charity Majors, a well known voice on Observability and someone who has
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -268,7 +319,6 @@ That’s Charity Majors, a well known voice on Observability and someone who has
 </script>
 
   
-
 </body>
 
 </html>

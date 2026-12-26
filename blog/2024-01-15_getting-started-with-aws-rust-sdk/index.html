@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2024-01-15_getting-started-with-aws-rust-sdk/" />
   <link rel="canonical" href="https://chamila.dev/blog/2024-01-15_getting-started-with-aws-rust-sdk/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Getting Started with AWS Rust SDK",
       "description" : "How to use the new Rust SDK for AWS",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2024",
       "datePublished": "2024-01-15 05:26:45 \u002b1300 NZDT",
       "dateModified" : "2024-01-15 05:26:45 \u002b1300 NZDT",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,77 +101,102 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/aws/">aws</a></li>
+        
+        <li><a href="/tags/rust/">rust</a></li>
+        
+        <li><a href="/tags/cloudtrail/">cloudtrail</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Getting Started with AWS Rust SDK</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2024-01-15 05:26:45 NZDT">
-                15 Jan 2024
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~11 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Getting Started with AWS Rust SDK</h1>
+
+      
+      <p class="post-description">How to use the new Rust SDK for AWS</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2024-01-15">
+          15 January 2024
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>11 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#prerequisites">Prerequisites</a></li>
-    <li><a href="#set-up">Set up</a></li>
-    <li><a href="#simple-client-scenario">Simple Client Scenario</a></li>
-    <li><a href="#simple-config-modification">Simple Config Modification</a></li>
-    <li><a href="#providing-credentials-in-alternative-ways">Providing Credentials in Alternative Ways</a>
+    <li>
       <ul>
-        <li><a href="#writing-a-custom-credentials-provider">Writing a Custom Credentials Provider</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#set-up">Set up</a></li>
+        <li><a href="#simple-client-scenario">Simple Client Scenario</a></li>
+        <li><a href="#simple-config-modification">Simple Config Modification</a></li>
+        <li><a href="#providing-credentials-in-alternative-ways">Providing Credentials in Alternative Ways</a>
+          <ul>
+            <li><a href="#writing-a-custom-credentials-provider">Writing a Custom Credentials Provider</a></li>
+          </ul>
+        </li>
+        <li><a href="#conclusion">Conclusion</a></li>
       </ul>
     </li>
-    <li><a href="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2024-01-15_aws_rust_sdk_header.jpg"><figcaption>
-      <h4>Some building in Washington DC. It&#39;s just pretty, not related to Rust or AWS</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#set-up">Set up</a></li>
+        <li><a href="#simple-client-scenario">Simple Client Scenario</a></li>
+        <li><a href="#simple-config-modification">Simple Config Modification</a></li>
+        <li><a href="#providing-credentials-in-alternative-ways">Providing Credentials in Alternative Ways</a>
+          <ul>
+            <li><a href="#writing-a-custom-credentials-provider">Writing a Custom Credentials Provider</a></li>
+          </ul>
+        </li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2024-01-15_aws_rust_sdk_header.jpg"><figcaption>
+			<h4>Some building in Washington DC. It&#39;s just pretty, not related to Rust or AWS</h4>
+		</figcaption>
 </figure>
 
 <p>AWS re:Invent 2023 announced <a href="https://aws.amazon.com/about-aws/whats-new/2023/11/aws-sdk-rust/">the GA versions of the
@@ -188,21 +235,22 @@ it.</p>
 <h2 id="prerequisites">Prerequisites</h2>
 <blockquote>
 <p>The purpose of this post is to give a somewhat detailed introduction to the
-Rust AWS SDK. Teaching Rust or AWS are non-goals.</p></blockquote>
+Rust AWS SDK. Teaching Rust or AWS are non-goals.</p>
+</blockquote>
 <ol>
 <li>Rust + Cargo + basic Rust knowledge</li>
 <li>basic AWS knowledge</li>
 </ol>
 <p>Let&rsquo;s create a sample project for this scenario.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo new aws-rust-helloworld --bin
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo new aws-rust-helloworld --bin
 </span></span><span style="display:flex;"><span><span style="color:#89dceb">cd</span> aws-rust-helloworld
 </span></span></code></pre></div><h2 id="set-up">Set up</h2>
 <p>Before the SDK can be used, the dependencies have to be added to the project. This
 involves adding the common <code>aws-config</code> crate, the service specific
 <code>aws-sdk-cloudtrail</code> crate (or <code>aws-sdk-&lt;service&gt;</code> for any other service), and
 the async runtime <code>tokio</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo add aws-config aws-sdk-cloudtrail tokio <span style="color:#89b4fa">\
-</span></span></span><span style="display:flex;"><span><span style="color:#89b4fa"></span>  --features aws-config/behavior-version-latest,aws-config/behavior-version-latest,tokio/full
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo add aws-config aws-sdk-cloudtrail tokio <span style="color:#89b4fa">\
+</span></span></span><span style="display:flex;"><span>  --features aws-config/behavior-version-latest,aws-config/behavior-version-latest,tokio/full
 </span></span></code></pre></div><p>Note that we specify <code>behavior-version-latest</code> feature for both <code>aws-config</code> and
 <code>aws-sdk-cloudtrail</code> crates as this would be needed for more customised
 scenarios than the default use case. Behavior version is a concept that helps
@@ -211,7 +259,7 @@ how API communication is done.</p>
 <p>Note that the feature <code>full</code> is also enabled for <code>tokio</code> crate, as otherwise
 the async runtime will not be included.</p>
 <p>The <code>Cargo.toml</code> entries will look something similar to the following.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span>[dependencies]
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span>[dependencies]
 </span></span><span style="display:flex;"><span>aws-config = { version= <span style="color:#a6e3a1">&#34;1.1.1&#34;</span>, features = [<span style="color:#a6e3a1">&#34;behavior-version-latest&#34;</span>] }
 </span></span><span style="display:flex;"><span>aws-sdk-cloudtrail = <span style="color:#a6e3a1">&#34;1.9.0&#34;</span>
 </span></span><span style="display:flex;"><span>tokio = { version = <span style="color:#a6e3a1">&#34;1&#34;</span>, features = [<span style="color:#a6e3a1">&#34;full&#34;</span>] }
@@ -223,12 +271,12 @@ to get the above two tasks done.</p>
 initialise <code>tokio</code> runtime. The return type from this function is going to be
 a <code>std::result::Result</code> enum with error type being <code>aws_sdk_cloudtrail::Error</code>,
 so it has to be imported to the context.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::Error;
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::Error;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#[tokio::main]</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">main</span>() -&gt; <span style="color:#89dceb">Result</span><span style="color:#89dceb;font-weight:bold">&lt;</span>(), Error<span style="color:#89dceb;font-weight:bold">&gt;</span> {
 </span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>}
+</span></span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>As the first step, let&rsquo;s initialise the AWS client with configuration provided
 through environment variables. Environment variables are <a href="https://docs.aws.amazon.com/sdk-for-rust/latest/dg/environment-variables.html">the same ones you&rsquo;d be
 familiar
@@ -242,7 +290,7 @@ to be provided.</p>
 </ol>
 <p>Populate these with the temporary credentials obtained through STS or (less ideally)
 permanent credentials generated in IAM.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#f38ba8">let</span> shared_config <span style="color:#89dceb;font-weight:bold">=</span> aws_config::load_from_env().<span style="color:#cba6f7">await</span>;
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#f38ba8">let</span> shared_config <span style="color:#89dceb;font-weight:bold">=</span> aws_config::load_from_env().<span style="color:#cba6f7">await</span>;
 </span></span></code></pre></div><p>The function <code>load_from_env()</code> available in the <code>aws-config</code> crate goes through
 the default config lookup cycle (environment variables, config file locations
 etc) to determine the effective configuration for the AWS client context and
@@ -263,14 +311,15 @@ can be overridden with environment variables, config file entries, and others
 that are available through the default configuration chain.</p>
 <blockquote>
 <p>How these defaults are configured can be overridden as well. We&rsquo;ll explore a few use
-cases for this later in this post.</p></blockquote>
+cases for this later in this post.</p>
+</blockquote>
 <p>With this configuration struct, we can now build the specific client we want.
 For this, we need to import the appropriate Client implementation to the
 context.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::{Client, Error};
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
+</span></span></span><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::{Client, Error};
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#[tokio::main]</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">main</span>() -&gt; <span style="color:#89dceb">Result</span><span style="color:#89dceb;font-weight:bold">&lt;</span>(), Error<span style="color:#89dceb;font-weight:bold">&gt;</span> {
@@ -279,10 +328,10 @@ context.</p>
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>With the initialised client, let&rsquo;s perform the first step of listing the
 existing Trails in the provided region.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::{Client, Error};
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
+</span></span></span><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::{Client, Error};
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#[tokio::main]</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">main</span>() -&gt; <span style="color:#89dceb">Result</span><span style="color:#89dceb;font-weight:bold">&lt;</span>(), Error<span style="color:#89dceb;font-weight:bold">&gt;</span> {
@@ -301,16 +350,16 @@ existing Trails in the provided region.</p>
 </span></span></code></pre></div><p>Compile and run this snippet in an authenticated AWS context to see the list of
 Trails in the configured region. Credentials can be set through environment
 variables.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo run
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo run
 </span></span></code></pre></div><p>It&rsquo;s as easy as that. This kind of environment variable based configuration
 covers most of the use cases. Let&rsquo;s continue and get the second operation done.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
+</span></span></span><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::{
 </span></span><span style="display:flex;"><span>    types::{LookupAttribute, LookupAttributeKey},
 </span></span><span style="display:flex;"><span>    Client, Error,
 </span></span><span style="display:flex;"><span>};
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>    <span style="color:#f38ba8">let</span> read_only_attrib <span style="color:#89dceb;font-weight:bold">=</span> LookupAttribute::builder()
+</span></span></span><span style="display:flex;"><span>    <span style="color:#f38ba8">let</span> read_only_attrib <span style="color:#89dceb;font-weight:bold">=</span> LookupAttribute::builder()
 </span></span><span style="display:flex;"><span>        .attribute_key(LookupAttributeKey::ReadOnly)
 </span></span><span style="display:flex;"><span>        .attribute_value(<span style="color:#a6e3a1">&#34;false&#34;</span>)
 </span></span><span style="display:flex;"><span>        .build()
@@ -321,21 +370,21 @@ covers most of the use cases. Let&rsquo;s continue and get the second operation 
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
 </span></span></span></code></pre></div><p>The above code is the Rust equivalent of the following CLI command executed in
 an authenticated AWS context.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>aws cloudtrail lookup-events --lookup-attributes <span style="color:#f5e0dc">AttributeKey</span><span style="color:#89dceb;font-weight:bold">=</span>ReadOnly,AttributeValue<span style="color:#89dceb;font-weight:bold">=</span><span style="color:#89dceb">false</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>aws cloudtrail lookup-events --lookup-attributes <span style="color:#f5e0dc">AttributeKey</span><span style="color:#89dceb;font-weight:bold">=</span>ReadOnly,AttributeValue<span style="color:#89dceb;font-weight:bold">=</span><span style="color:#89dceb">false</span>
 </span></span></code></pre></div><p>Note the builder pattern used for building the lookup attribute for the
 operation. Builder pattern is used throughout the SDK to provide an easy API to
 override specific details with minimal code duplication.</p>
 <p>Let&rsquo;s display the returned results of a successful execution
 <code>lookup_events_resp</code> in a tabular manner.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>    <span style="color:#89b4fa">println!</span>(<span style="color:#a6e3a1">&#34;-----------------------------------------------------------------------------------------&#34;</span>);
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
+</span></span></span><span style="display:flex;"><span>    <span style="color:#89b4fa">println!</span>(<span style="color:#a6e3a1">&#34;-----------------------------------------------------------------------------------------&#34;</span>);
 </span></span><span style="display:flex;"><span>    <span style="color:#89b4fa">println!</span>(<span style="color:#a6e3a1">&#34;|</span><span style="color:#a6e3a1">{:^30}</span><span style="color:#a6e3a1">|</span><span style="color:#a6e3a1">{:^35}</span><span style="color:#a6e3a1">|</span><span style="color:#a6e3a1">{:^20}</span><span style="color:#a6e3a1">|&#34;</span>, <span style="color:#a6e3a1">&#34;event_id&#34;</span>, <span style="color:#a6e3a1">&#34;username&#34;</span>, <span style="color:#a6e3a1">&#34;event_time&#34;</span>);
 </span></span><span style="display:flex;"><span>    <span style="color:#89b4fa">println!</span>(<span style="color:#a6e3a1">&#34;-----------------------------------------------------------------------------------------&#34;</span>);
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">for</span> event <span style="color:#cba6f7">in</span> lookup_events_resp.events() {
 </span></span><span style="display:flex;"><span>        <span style="color:#f38ba8">let</span> event_name <span style="color:#89dceb;font-weight:bold">=</span> event.event_name().unwrap();
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>        <span style="color:#6c7086;font-style:italic">// some events do not contain a username
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>        <span style="color:#f38ba8">let</span> username <span style="color:#89dceb;font-weight:bold">=</span> <span style="color:#cba6f7">if</span> event.username() <span style="color:#89dceb;font-weight:bold">!=</span> <span style="color:#89dceb">None</span> {
+</span></span></span><span style="display:flex;"><span>        <span style="color:#f38ba8">let</span> username <span style="color:#89dceb;font-weight:bold">=</span> <span style="color:#cba6f7">if</span> event.username() <span style="color:#89dceb;font-weight:bold">!=</span> <span style="color:#89dceb">None</span> {
 </span></span><span style="display:flex;"><span>            event.username().unwrap()
 </span></span><span style="display:flex;"><span>        } <span style="color:#cba6f7">else</span> {
 </span></span><span style="display:flex;"><span>            <span style="color:#a6e3a1">&#34;-&#34;</span>
@@ -353,7 +402,7 @@ override specific details with minimal code duplication.</p>
 </span></span><span style="display:flex;"><span>    <span style="color:#89b4fa">println!</span>(<span style="color:#a6e3a1">&#34;-----------------------------------------------------------------------------------------&#34;</span>);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>}
+</span></span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>This is a straightforward piece of code all things considered. The result of
 the <code>lookup_events()</code> function is <a href="https://docs.rs/aws-sdk-cloudtrail/latest/aws_sdk_cloudtrail/client/struct.Client.html#method.lookup_events">a
 builder</a>
@@ -377,7 +426,7 @@ provide a sensible default value in the code itself if the default
 configuration chain doesn&rsquo;t provide a suitable value. In that case, we can go
 one step below the function used above <code>load_from_env()</code> and access the
 <code>ConfigLoader</code> struct and its functions.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_config::meta::region::RegionProviderChain;
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_config::meta::region::RegionProviderChain;
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::{
 </span></span><span style="display:flex;"><span>    Client, Error,
 </span></span><span style="display:flex;"><span>};
@@ -385,16 +434,16 @@ one step below the function used above <code>load_from_env()</code> and access t
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#[tokio::main]</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">main</span>() -&gt; <span style="color:#89dceb">Result</span><span style="color:#89dceb;font-weight:bold">&lt;</span>(), Error<span style="color:#89dceb;font-weight:bold">&gt;</span> {
 </span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>    <span style="color:#f38ba8">let</span> shared_config <span style="color:#89dceb;font-weight:bold">=</span> aws_config::from_env()
+</span></span></span><span style="display:flex;"><span>    <span style="color:#f38ba8">let</span> shared_config <span style="color:#89dceb;font-weight:bold">=</span> aws_config::from_env()
 </span></span><span style="display:flex;"><span>        <span style="color:#6c7086;font-style:italic">// hardcoding the region
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>        .region(<span style="color:#a6e3a1">&#34;ap-southeast-2&#34;</span>)
+</span></span></span><span style="display:flex;"><span>        .region(<span style="color:#a6e3a1">&#34;ap-southeast-2&#34;</span>)
 </span></span><span style="display:flex;"><span>        .load()
 </span></span><span style="display:flex;"><span>        .<span style="color:#cba6f7">await</span>;
 </span></span><span style="display:flex;"><span>    <span style="color:#f38ba8">let</span> client <span style="color:#89dceb;font-weight:bold">=</span> Client::new(<span style="color:#89dceb;font-weight:bold">&amp;</span>shared_config);
 </span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>}
+</span></span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>Or for the second case of providing a fallback value,</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_config::meta::region::RegionProviderChain;
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_config::meta::region::RegionProviderChain;
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::{
 </span></span><span style="display:flex;"><span>    Client, Error,
 </span></span><span style="display:flex;"><span>};
@@ -402,14 +451,14 @@ one step below the function used above <code>load_from_env()</code> and access t
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#[tokio::main]</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">main</span>() -&gt; <span style="color:#89dceb">Result</span><span style="color:#89dceb;font-weight:bold">&lt;</span>(), Error<span style="color:#89dceb;font-weight:bold">&gt;</span> {
 </span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>    <span style="color:#f38ba8">let</span> shared_config <span style="color:#89dceb;font-weight:bold">=</span> aws_config::from_env()
+</span></span></span><span style="display:flex;"><span>    <span style="color:#f38ba8">let</span> shared_config <span style="color:#89dceb;font-weight:bold">=</span> aws_config::from_env()
 </span></span><span style="display:flex;"><span>        <span style="color:#6c7086;font-style:italic">// hardcoding if the config isn&#39;t found in the default loading chain
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>        .region(RegionProviderChain::default_provider().or_else(<span style="color:#a6e3a1">&#34;ap-southeast-2&#34;</span>))
+</span></span></span><span style="display:flex;"><span>        .region(RegionProviderChain::default_provider().or_else(<span style="color:#a6e3a1">&#34;ap-southeast-2&#34;</span>))
 </span></span><span style="display:flex;"><span>        .load()
 </span></span><span style="display:flex;"><span>        .<span style="color:#cba6f7">await</span>;
 </span></span><span style="display:flex;"><span>    <span style="color:#f38ba8">let</span> client <span style="color:#89dceb;font-weight:bold">=</span> Client::new(<span style="color:#89dceb;font-weight:bold">&amp;</span>shared_config);
 </span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>}
+</span></span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>In the above example, <code>RegionProviderChain::default_provider()</code> still tries to
 load a value from the default configuration chain. <code>or_else()</code> makes sure a
 fallback value is provided if it fails. This is a good way to work with
@@ -434,26 +483,26 @@ struct.</p>
 <p>The structs and the associated functions for providing alternative credential
 providers are contained in a different crate named <code>aws-credential-types</code>. This
 dependency should be added for the following code snippets to work.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo add aws-credential-types
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo add aws-credential-types
 </span></span></code></pre></div><p>One way of providing credentials is to directly build a <code>Credentials</code> struct using the
 function <code>from_keys()</code>. This allows just hardcoding the credentials in the
 source code. This function is only available if <code>aws-credential-types</code> is added
 with <code>hardcoded-credentials</code> feature.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo add aws-credential-types --features hardcoded-credentials
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//..
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span><span style="color:#cba6f7">use</span> aws_credential_types::Credentials;
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo add aws-credential-types --features hardcoded-credentials
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//..
+</span></span></span><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_credential_types::Credentials;
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::{
 </span></span><span style="display:flex;"><span>    types::{LookupAttribute, LookupAttributeKey},
 </span></span><span style="display:flex;"><span>    Client, Error,
 </span></span><span style="display:flex;"><span>    Config,
 </span></span><span style="display:flex;"><span>};
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//..
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#[tokio::main]</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">main</span>() -&gt; <span style="color:#89dceb">Result</span><span style="color:#89dceb;font-weight:bold">&lt;</span>(), Error<span style="color:#89dceb;font-weight:bold">&gt;</span> {
 </span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">//..
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>    <span style="color:#6c7086;font-style:italic">// IMPORTANT: demo only. DO NOT hardcode credentials!!!
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>    <span style="color:#f38ba8">let</span> credentials: <span style="color:#f9e2af">Credentials</span> <span style="color:#89dceb;font-weight:bold">=</span> Credentials::from_keys(<span style="color:#a6e3a1">&#34;ACCESS_KEY&#34;</span>, <span style="color:#a6e3a1">&#34;SECRET_KEY&#34;</span>, <span style="color:#89dceb">Some</span>(<span style="color:#a6e3a1">&#34;SESSION_TOKEN&#34;</span>.to_string()));
+</span></span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">// IMPORTANT: demo only. DO NOT hardcode credentials!!!
+</span></span></span><span style="display:flex;"><span>    <span style="color:#f38ba8">let</span> credentials: <span style="color:#f9e2af">Credentials</span> <span style="color:#89dceb;font-weight:bold">=</span> Credentials::from_keys(<span style="color:#a6e3a1">&#34;ACCESS_KEY&#34;</span>, <span style="color:#a6e3a1">&#34;SECRET_KEY&#34;</span>, <span style="color:#89dceb">Some</span>(<span style="color:#a6e3a1">&#34;SESSION_TOKEN&#34;</span>.to_string()));
 </span></span><span style="display:flex;"><span>    <span style="color:#f38ba8">let</span> shared_config: <span style="color:#f9e2af">Config</span> <span style="color:#89dceb;font-weight:bold">=</span> Config::builder()
 </span></span><span style="display:flex;"><span>        .credentials_provider(credentials)
 </span></span><span style="display:flex;"><span>        .region(Region::new(<span style="color:#a6e3a1">&#34;ap-southeast-2&#34;</span>))
@@ -461,7 +510,7 @@ with <code>hardcoded-credentials</code> feature.</p>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f38ba8">let</span> client: <span style="color:#f9e2af">Client</span> <span style="color:#89dceb;font-weight:bold">=</span> Client::from_conf(config);
 </span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">//..
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>}
+</span></span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>Note that this example is shown because I can&rsquo;t make up my mind to say &ldquo;never&rdquo;
 use it, although there&rsquo;s about 99.99% chance that you shouldn&rsquo;t use this
 function. Even <a href="https://docs.rs/aws-credential-types/latest/aws_credential_types/struct.Credentials.html">the documentation for <code>Credentials::from_keys()</code>
@@ -486,44 +535,45 @@ the struct, which is ultimately a single function <code>provide_credentials()</c
 which returns a future that returns the credentials.</li>
 </ol>
 <blockquote>
-<p>For this approach, the feature <code>aws-credential-types/hardcoded-credentials</code> is not needed.</p></blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span><span style="color:#cba6f7">use</span> aws_credential_types::{
+<p>For this approach, the feature <code>aws-credential-types/hardcoded-credentials</code> is not needed.</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
+</span></span></span><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_credential_types::{
 </span></span><span style="display:flex;"><span>    provider::{<span style="color:#89dceb">self</span>, future, ProvideCredentials,},
 </span></span><span style="display:flex;"><span>    Credentials,
 </span></span><span style="display:flex;"><span>};
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">// create the type for the custom credentials provider
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span><span style="color:#6c7086;font-style:italic">#[derive(Debug)]</span>
+</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#[derive(Debug)]</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">struct</span> <span style="color:#f9e2af">CustomCredentialsProvider</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">// implement the async logic to generate/retrieve credentials (ex:) from a secret store
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span><span style="color:#cba6f7">impl</span> CustomCredentialsProvider {
+</span></span></span><span style="display:flex;"><span><span style="color:#cba6f7">impl</span> CustomCredentialsProvider {
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">load_credentials</span>(<span style="color:#89dceb;font-weight:bold">&amp;</span><span style="color:#89dceb">self</span>) -&gt; <span style="color:#f9e2af">provider</span>::<span style="color:#89dceb">Result</span> {
 </span></span><span style="display:flex;"><span>        <span style="color:#6c7086;font-style:italic">// IMPORTANT: demo only. DO NOT hardcode credentials!!!
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>        <span style="color:#89dceb">Ok</span>(Credentials::new(<span style="color:#a6e3a1">&#34;ACCESS_KEY&#34;</span>, <span style="color:#a6e3a1">&#34;SECRET_KEY&#34;</span>, <span style="color:#89dceb">Some</span>(<span style="color:#a6e3a1">&#34;SESSION_TOKEN&#34;</span>.to_string()), <span style="color:#89dceb">None</span>, <span style="color:#a6e3a1">&#34;CustomProvider&#34;</span>))
+</span></span></span><span style="display:flex;"><span>        <span style="color:#89dceb">Ok</span>(Credentials::new(<span style="color:#a6e3a1">&#34;ACCESS_KEY&#34;</span>, <span style="color:#a6e3a1">&#34;SECRET_KEY&#34;</span>, <span style="color:#89dceb">Some</span>(<span style="color:#a6e3a1">&#34;SESSION_TOKEN&#34;</span>.to_string()), <span style="color:#89dceb">None</span>, <span style="color:#a6e3a1">&#34;CustomProvider&#34;</span>))
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">// implement ProvideCredentials and return a future for the credentials retrieval logic
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span><span style="color:#cba6f7">impl</span> ProvideCredentials <span style="color:#cba6f7">for</span> CustomCredentialsProvider {
+</span></span></span><span style="display:flex;"><span><span style="color:#cba6f7">impl</span> ProvideCredentials <span style="color:#cba6f7">for</span> CustomCredentialsProvider {
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">provide_credentials</span><span style="color:#89dceb;font-weight:bold">&lt;</span><span style="color:#89b4fa">&#39;a</span><span style="color:#89dceb;font-weight:bold">&gt;</span>(<span style="color:#89dceb;font-weight:bold">&amp;</span><span style="color:#89b4fa">&#39;a</span> <span style="color:#89dceb">self</span>) -&gt; <span style="color:#f9e2af">future</span>::ProvideCredentials<span style="color:#89dceb;font-weight:bold">&lt;</span><span style="color:#89b4fa">&#39;a</span><span style="color:#89dceb;font-weight:bold">&gt;</span> <span style="color:#cba6f7">where</span> <span style="color:#89dceb">Self</span>: <span style="color:#89b4fa">&#39;a</span> {
 </span></span><span style="display:flex;"><span>        future::ProvideCredentials::new(<span style="color:#89dceb">self</span>.load_credentials())
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>Then use this as the Credentials Provider when building the config struct.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//...
+</span></span></span><span style="display:flex;"><span><span style="color:#cba6f7">use</span> aws_sdk_cloudtrail::{
 </span></span><span style="display:flex;"><span>    types::{LookupAttribute, LookupAttributeKey},
 </span></span><span style="display:flex;"><span>    Client, Error,
 </span></span><span style="display:flex;"><span>    Config,
 </span></span><span style="display:flex;"><span>};
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">//..
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span><span style="color:#6c7086;font-style:italic">#[tokio::main]</span>
+</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#[tokio::main]</span>
 </span></span><span style="display:flex;"><span><span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">main</span>() -&gt; <span style="color:#89dceb">Result</span><span style="color:#89dceb;font-weight:bold">&lt;</span>(), Error<span style="color:#89dceb;font-weight:bold">&gt;</span> {
 </span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>    <span style="color:#f38ba8">let</span> shared_config: <span style="color:#f9e2af">Config</span> <span style="color:#89dceb;font-weight:bold">=</span> Config::builder()
+</span></span></span><span style="display:flex;"><span>    <span style="color:#f38ba8">let</span> shared_config: <span style="color:#f9e2af">Config</span> <span style="color:#89dceb;font-weight:bold">=</span> Config::builder()
 </span></span><span style="display:flex;"><span>        .credentials_provider(CustomCredentialsProvider)
 </span></span><span style="display:flex;"><span>        .region(Region::new(<span style="color:#a6e3a1">&#34;ap-southeast-2&#34;</span>))
 </span></span><span style="display:flex;"><span>        .build();
@@ -531,7 +581,7 @@ which returns a future that returns the credentials.</li>
 </span></span><span style="display:flex;"><span>    <span style="color:#f38ba8">let</span> client: <span style="color:#f9e2af">Client</span> <span style="color:#89dceb;font-weight:bold">=</span> Client::from_conf(config);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>}
+</span></span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><h2 id="conclusion">Conclusion</h2>
 <p>Rust SDK for AWS is generated from the <a href="https://github.com/smithy-lang/smithy-rs">Smithy language definitions for the
 AWS API using <code>smithy-rs</code></a>. So
@@ -545,32 +595,29 @@ documentation</a>.</p>
 <p>The working code for the above examples are in
 <a href="https://github.com/chamilad/aws-rust-hello-world">Github</a>.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2023-06-19_pi-hole-restore-cli-tool/">&lt; Pi-hole Restore CLI Tool</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2024-01-16_deploying-rust-on-lambda/">Deploying Rust on Lambda &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
+      
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2023-06-19_pi-hole-restore-cli-tool/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Pi-hole Restore CLI Tool</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2024-01-16_deploying-rust-on-lambda/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Deploying Rust on Lambda</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -585,16 +632,11 @@ documentation</a>.</p>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -610,7 +652,6 @@ documentation</a>.</p>
 </script>
 
   
-
 </body>
 
 </html>

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2014-07-19_consuming-a-service-secured-by-wso2-esb/" />
   <link rel="canonical" href="https://chamila.dev/blog/2014-07-19_consuming-a-service-secured-by-wso2-esb/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Consuming a Service Secured by WSO2 ESB",
       "description" : "\u003cp\u003eIn the \u003ca href=\u0022\/securing-a-web-service-with-wso2-esb-8e0495383f00#.eawqzbwgi\u0022\u003elast post\u003c\/a\u003e I explained the steps needed, although somewhat minimal, to secure an unsecured backend service with WSO2 ESB. In this post I will continue on to the client side of the communication explaining the minimal client needed to communicate with the secure proxy service we created and take a peak at the action going on under the hood.\u003c\/p\u003e\n\u003ch3 id=\u0022usernametoken\u0022\u003eUsernameToken\u003c\/h3\u003e\n\u003cp\u003eBefore we dive in to the client side code let’s take a look at the WS-Policy for the UsernameToken security we applied to our service.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2014",
       "datePublished": "2014-07-19 00:00:00 \u002b0000 UTC",
       "dateModified" : "2014-07-19 00:00:00 \u002b0000 UTC",
@@ -44,6 +44,7 @@ Before we dive in to the client side code let’s take a look at the WS-Policy f
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -67,10 +68,31 @@ Before we dive in to the client side code let’s take a look at the WS-Policy f
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -81,80 +103,106 @@ Before we dive in to the client side code let’s take a look at the WS-Policy f
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/ssl/">Ssl</a></li>
+        
+        <li><a href="/tags/wso2/">Wso2</a></li>
+        
+        <li><a href="/tags/axis2/">Axis2</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Consuming a Service Secured by WSO2 ESB</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2014-07-19 00:00:00 UTC">
-                19 Jul 2014
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~8 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Consuming a Service Secured by WSO2 ESB</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2014-07-19">
+          19 July 2014
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>8 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li><a href="#usernametoken">UsernameToken</a></li>
-        <li><a href="#writing-the-javaclient">Writing the Java Client</a></li>
-        <li><a href="#adding-the-certificate-to-the-truststore">Adding the certificate to the trust store</a></li>
-        <li><a href="#apache-rampart">Apache Rampart</a></li>
-        <li><a href="#client-code">Client Code</a></li>
-        <li><a href="#action-under-thehood">Action Under the Hood</a></li>
+        <li>
+          <ul>
+            <li><a href="#usernametoken">UsernameToken</a></li>
+            <li><a href="#writing-the-javaclient">Writing the Java Client</a></li>
+            <li><a href="#adding-the-certificate-to-the-truststore">Adding the certificate to the trust store</a></li>
+            <li><a href="#apache-rampart">Apache Rampart</a></li>
+            <li><a href="#client-code">Client Code</a></li>
+            <li><a href="#action-under-thehood">Action Under the Hood</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p>In the <a href="/securing-a-web-service-with-wso2-esb-8e0495383f00#.eawqzbwgi">last post</a> I explained the steps needed, although somewhat minimal, to secure an unsecured backend service with WSO2 ESB. In this post I will continue on to the client side of the communication explaining the minimal client needed to communicate with the secure proxy service we created and take a peak at the action going on under the hood.</p>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li><a href="#usernametoken">UsernameToken</a></li>
+            <li><a href="#writing-the-javaclient">Writing the Java Client</a></li>
+            <li><a href="#adding-the-certificate-to-the-truststore">Adding the certificate to the trust store</a></li>
+            <li><a href="#apache-rampart">Apache Rampart</a></li>
+            <li><a href="#client-code">Client Code</a></li>
+            <li><a href="#action-under-thehood">Action Under the Hood</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p>In the <a href="/securing-a-web-service-with-wso2-esb-8e0495383f00#.eawqzbwgi">last post</a> I explained the steps needed, although somewhat minimal, to secure an unsecured backend service with WSO2 ESB. In this post I will continue on to the client side of the communication explaining the minimal client needed to communicate with the secure proxy service we created and take a peak at the action going on under the hood.</p>
 <h3 id="usernametoken">UsernameToken</h3>
 <p>Before we dive in to the client side code let’s take a look at the WS-Policy for the UsernameToken security we applied to our service.</p>
 <p>Login to the WSO2 ESB <a href="https://localhost:9443/carbon">Management console</a> and go to the Proxy service we created. In the “Quality of Service Configuration” section there is a link to “Policies”. Go to it and click in the “Edit Policy” button in front of the SOAP12Binding sub section.</p>
 <p>What we are interested here is the content inside the <strong>&lt;sp:SignedSupportingTokens xmlns:sp=”http://schemas.xmlsoap.org/ws/2005/07/securitypolicy&quot;&gt;</strong> tag. This describes the authentication policy that is applied to the proxy service. Since we applied UsernameToken the content will be similar to the following.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;sp:SignedSupportingTokens</span> <span style="color:#89b4fa">xmlns:sp=</span><span style="color:#a6e3a1">&#34;http://schemas.xmlsoap.org/ws/2005/07/securitypolicy&#34;</span><span style="color:#cba6f7">&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;sp:SignedSupportingTokens</span> <span style="color:#89b4fa">xmlns:sp=</span><span style="color:#a6e3a1">&#34;http://schemas.xmlsoap.org/ws/2005/07/securitypolicy&#34;</span><span style="color:#cba6f7">&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&lt;wsp:Policy&gt;</span>
 </span></span><span style="display:flex;"><span>       <span style="color:#cba6f7">&lt;sp:UsernameToken</span> <span style="color:#89b4fa">sp:IncludeToken=</span><span style="color:#a6e3a1">&#34;http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/AlwaysToRecipient&#34;</span><span style="color:#cba6f7">&gt;&lt;/sp:UsernameToken&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&lt;/wsp:Policy&gt;</span>
@@ -189,7 +237,7 @@ Before we dive in to the client side code let’s take a look at the WS-Policy f
 <h3 id="client-code">Client Code</h3>
 <p>Assuming the service and the operations described in the “<a href="/creating-a-web-service-using-apache-axis2-no-ide-6bfa68bcf4a#.i1ia2bbhi">Creating a Web Service using Apache Axis2</a>” article the following Java client can be used to access the secured proxy service.</p>
 <p>Create the Stub and the CallbackHandler classes using the wsdl2java tool as described in the above mentioned article. You must use the WSDL of the secured proxy service for source generation. Then code the client as follows. Replace ESB_HOME and AXIS2_HOME with your own locations.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#94e2d5">package</span> <span style="color:#fab387">com.chamiladealwis.ws.client</span>;
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#94e2d5">package</span> <span style="color:#fab387">com.chamiladealwis.ws.client</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#94e2d5">import</span> <span style="color:#fab387">java.rmi.RemoteException</span>;
 </span></span><span style="display:flex;"><span>
@@ -249,7 +297,7 @@ secureStub._getServiceClient().engageModule(“rampart”);
 <pre tabindex="0"><code>secureStub._getServiceClient().getOptions().setUserName(“admin”);
 secureStub._getServiceClient().getOptions().setPassword(“admin”);
 </code></pre><p>Note that this code works with SOAP messages and WS-* standards. If you want to use the REST communication method use the following code. This code does not make use of Rampart module since authentication is done using HTTP Authorization header (Basic auth mechanism since we’ve used UsernameToken policy in our proxy service).</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#94e2d5">package</span> <span style="color:#fab387">com.chamiladealwis.ws.client</span>;
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#94e2d5">package</span> <span style="color:#fab387">com.chamiladealwis.ws.client</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#94e2d5">import</span> <span style="color:#fab387">java.rmi.RemoteException</span>;
 </span></span><span style="display:flex;"><span>
@@ -300,7 +348,7 @@ secureStub._getServiceClient().getOptions().setPassword(“admin”);
 <p>Let us investigate the SOAP/REST messages that are used to communicate with the secured proxy service.</p>
 <p>I used <a href="http://www.charlesproxy.com/documentation/proxying/ssl-proxying/">Charles Proxy</a> to capture the encrypted communication between the client and the ESB. For some reason (I’m guessing <a href="http://vincent.bernat.im/en/blog/2011-ssl-perfect-forward-secrecy.html">this</a> to be the reason, but this is still to be verified. The cipher suite mentioned in the Server Hello packet is <strong>TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA</strong>.) Wireshark couldn’t decrypt the captured packets even when the server’s private key was provided. Charles Proxy can make use of SSL Proxying in which it produces its own certificates based on its root certificate to communicate as a man in the middle. Charles’ root certificate should be added to the trust store that is used in our client.</p>
 <p>The SOAP message that is sent from our client consists of the following SOAP header.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;soapenv:Header&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;soapenv:Header&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&lt;wsse:Security</span> <span style="color:#89b4fa">xmlns:wsse=</span><span style="color:#a6e3a1">&#34;http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd&#34;</span> <span style="color:#89b4fa">xmlns:wsu=</span><span style="color:#a6e3a1">&#34;http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd&#34;</span> <span style="color:#89b4fa">soapenv:mustUnderstand=</span><span style="color:#a6e3a1">&#34;true&#34;</span><span style="color:#cba6f7">&gt;</span>
 </span></span><span style="display:flex;"><span>        <span style="color:#cba6f7">&lt;wsu:Timestamp</span> <span style="color:#89b4fa">wsu:Id=</span><span style="color:#a6e3a1">&#34;TS-1&#34;</span><span style="color:#cba6f7">&gt;</span>
 </span></span><span style="display:flex;"><span>            <span style="color:#cba6f7">&lt;wsu:Created&gt;</span>2014-08-02T09:00:56.439Z<span style="color:#cba6f7">&lt;/wsu:Created&gt;</span>
@@ -315,7 +363,7 @@ secureStub._getServiceClient().getOptions().setPassword(“admin”);
 </span></span></code></pre></div><p>Notice the username and the password fields? Yes, the password is sent in plaint text over HTTPS therefore if somehow HTTPS is compromised the password will be visible. To overcome this the WS-Policy for WS-Security can be <a href="http://soasecurity.org/2014/03/19/securing-a-proxy-service-in-wso2-esb-1-1-using-hash-passwords-in-username-token">modified to use a password digest</a> instead of a plain text password.</p>
 <p>The function of <strong><a href="wsu:Timestamp">wsu:Timestamp</a></strong>, which in short is to prevent replay attacks, is best described <a href="http://hasini-gunasinghe.blogspot.com/2012/02/timestamp-in-ws-security-to-mitigate.html">here</a>.</p>
 <p>WSO2 ESB will process and strip the <strong>WSSE:Security</strong> header from the message to forward it to the backend service. When the response comes from the backend service ESB will add the related WS-Security headers to the outgoing message.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;soapenv:Header&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;soapenv:Header&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&lt;wsse:Security</span> <span style="color:#89b4fa">xmlns:wsse=</span><span style="color:#a6e3a1">&#34;http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd&#34;</span> <span style="color:#89b4fa">soapenv:mustUnderstand=</span><span style="color:#a6e3a1">&#34;true&#34;</span><span style="color:#cba6f7">&gt;</span>
 </span></span><span style="display:flex;"><span>        <span style="color:#cba6f7">&lt;wsu:Timestamp</span> <span style="color:#89b4fa">xmlns:wsu=</span><span style="color:#a6e3a1">&#34;http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd&#34;</span> <span style="color:#89b4fa">wsu:Id=</span><span style="color:#a6e3a1">&#34;Timestamp-26&#34;</span><span style="color:#cba6f7">&gt;</span>
 </span></span><span style="display:flex;"><span>            <span style="color:#cba6f7">&lt;wsu:Created&gt;</span>2014-08-02T09:00:56.704Z<span style="color:#cba6f7">&lt;/wsu:Created&gt;</span>
@@ -341,43 +389,46 @@ Content-Length: 101
 <p>Written on July 19, 2014 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/consuming-a-service-secured-by-wso2-esb-efdc91eac8fe">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2014-07-18_securing-a-web-service-with-wso2-esb/">&lt; Securing a Web Service With WSO2 ESB</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2014-08-05_pppoe-on-virtualbox/">PPPOE on VirtualBox &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2014-07-01_creating-a-web-service-using-apache-axis2/">Creating a Web Service Using Apache Axis2</a></li>
-    
-    <li><a href="/blog/2014-07-18_securing-a-web-service-with-wso2-esb/">Securing a Web Service With WSO2 ESB</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2014-07-01_creating-a-web-service-using-apache-axis2/">Creating a Web Service Using Apache Axis2</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2014-07-18_securing-a-web-service-with-wso2-esb/">Securing a Web Service With WSO2 ESB</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2014-07-18_securing-a-web-service-with-wso2-esb/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Securing a Web Service With WSO2 ESB</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2014-08-05_pppoe-on-virtualbox/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">PPPOE on VirtualBox</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -392,16 +443,11 @@ Content-Length: 101
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -417,7 +463,6 @@ Content-Length: 101
 </script>
 
   
-
 </body>
 
 </html>

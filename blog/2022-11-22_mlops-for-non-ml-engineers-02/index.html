@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2022-11-22_mlops-for-non-ml-engineers-02/" />
   <link rel="canonical" href="https://chamila.dev/blog/2022-11-22_mlops-for-non-ml-engineers-02/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev",
       "description" : "An introduction to ML practices from a Software Engineering perspective",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2022",
       "datePublished": "2022-11-22 06:32:18 \u002b1300 NZDT",
       "dateModified" : "2022-11-22 06:32:18 \u002b1300 NZDT",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,75 +101,108 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/machine-learning/">Machine Learning</a></li>
+        
+        <li><a href="/tags/artificial-intelligence/">Artificial Intelligence</a></li>
+        
+        <li><a href="/tags/devops/">DevOps</a></li>
+        
+        <li><a href="/tags/software-engineering/">Software Engineering</a></li>
+        
+        <li><a href="/tags/mlops/">MLOps</a></li>
+        
+        <li><a href="/tags/cloud/">Cloud</a></li>
+        
+        <li><a href="/tags/aws/">AWS</a></li>
+        
+        <li><a href="/tags/sagemaker/">SageMaker</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2022-11-22 06:32:18 NZDT">
-                22 Nov 2022
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~11 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev</h1>
+
+      
+      <p class="post-description">An introduction to ML practices from a Software Engineering perspective</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2022-11-22">
+          22 November 2022
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>11 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#how-is-machine-learning-different">How is Machine Learning Different?</a>
+    <li>
       <ul>
-        <li><a href="#understanding-the-solution">Understanding the solution</a></li>
-        <li><a href="#build-quality-metrics">Build Quality Metrics</a></li>
-        <li><a href="#build-time">Build Time</a></li>
-        <li><a href="#artefact-management">Artefact Management</a></li>
+        <li><a href="#how-is-machine-learning-different">How is Machine Learning Different?</a>
+          <ul>
+            <li><a href="#understanding-the-solution">Understanding the solution</a></li>
+            <li><a href="#build-quality-metrics">Build Quality Metrics</a></li>
+            <li><a href="#build-time">Build Time</a></li>
+            <li><a href="#artefact-management">Artefact Management</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2022-11-22_mlops_02_header.jpeg"><figcaption>
-      <h4>Lighthouse, Galle, Sri Lanka</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#how-is-machine-learning-different">How is Machine Learning Different?</a>
+          <ul>
+            <li><a href="#understanding-the-solution">Understanding the solution</a></li>
+            <li><a href="#build-quality-metrics">Build Quality Metrics</a></li>
+            <li><a href="#build-time">Build Time</a></li>
+            <li><a href="#artefact-management">Artefact Management</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2022-11-22_mlops_02_header.jpeg"><figcaption>
+			<h4>Lighthouse, Galle, Sri Lanka</h4>
+		</figcaption>
 </figure>
 
 <h2 id="how-is-machine-learning-different">How is Machine Learning Different?</h2>
@@ -161,7 +216,8 @@ the <a href="/blog/2022-11-19_mlops-for-non-ml-engineers/">previous article</a> 
 Dev</a></li>
 <li><a href="/blog/2022-11-28_mlops-for-non-ml-engineers-04/">MLOps for Non-ML Engineers 04 - Unique aspects of an ML Project
 Execution</a></li>
-</ol></blockquote>
+</ol>
+</blockquote>
 <h3 id="understanding-the-solution">Understanding the solution</h3>
 <p>Various iterations of design and architecture of a software development
 project usually determines the approach of the solution for a software
@@ -217,12 +273,14 @@ what kind of labelling to be done on the datasets and how accurate labelling
 should be (ex: multiple labelling inputs per a class of objects). As far as I
 understand, Ground Truth is the most in detail service in this area, may be
 surpassed by a handful of other third party services that may not integrate with your
-AWS setup as neatly as Ground Truth does.</p></blockquote>
+AWS setup as neatly as Ground Truth does.</p>
+</blockquote>
 <blockquote>
 <p>In addition to manual labelling, Amazon SageMaker also offers <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html">automatic data
 labelling</a>
 which uses already built Machine Learning Models to do labelling (object
-detection, image classification etc).</p></blockquote>
+detection, image classification etc).</p>
+</blockquote>
 <p>As mentioned above, getting it right in EDA and Experimenting phases is critical
 for a Machine Learning project. Mistakes in these phases can result in the
 entire effort being scrapped and having to start again, which can mean the
@@ -237,7 +295,8 @@ AWS</a>, and the Amazon SageMaker SDK, so
 registering a particular training run as an Experiment is streamlined and easy
 to track afterwards. This is especially helpful if multiple members of the team
 are working on the same problem and are registering experiment runs on the same
-experiment version.</p></blockquote>
+experiment version.</p>
+</blockquote>
 <blockquote>
 <p>As far as training compute goes, Amazon SageMaker makes it easier to scale in and
 out the training process for Experimentation. More data and more compute can
@@ -246,14 +305,16 @@ algorithms</a> or a
 <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-training-algo-dockerfile.html">custom
 one</a>.
 Data can be distributed among multiple nodes or can be replicated fully between
-different training jobs.</p></blockquote>
+different training jobs.</p>
+</blockquote>
 <blockquote>
 <p>When it comes to trying out different solutions, Amazon SageMaker allows picking
 from a list of built-in algorithms or customise your model training to your
 needs by enabling custom container approach. Additionally, <a href="https://aws.amazon.com/blogs/machine-learning/use-the-amazon-sagemaker-local-mode-to-train-on-your-notebook-instance/">&ldquo;Local
 Mode&rdquo;</a>
 in SageMaker allows running containers built from your Docker image locally for
-quicker iterations during experimentation.</p></blockquote>
+quicker iterations during experimentation.</p>
+</blockquote>
 <h3 id="build-quality-metrics">Build Quality Metrics</h3>
 <p>If the result of each iteration of an ML build from the same source code (and the
 same version of the data set) can be different, how would we objectively
@@ -266,7 +327,7 @@ released.</p>
 predictions is not the ultimate metric to perfect. The typical example here is
 Fraud Detection. A Model with 100% accurate predictions is really easy to
 build.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Python" data-lang="Python"><span style="display:flex;"><span><span style="color:#cba6f7">def</span> <span style="color:#89b4fa">is_fraud</span>(t: TransactionMeta) <span style="color:#89dceb;font-weight:bold">-&gt;</span> <span style="color:#89dceb">bool</span>:
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Python" data-lang="Python"><span style="display:flex;"><span><span style="color:#cba6f7">def</span> <span style="color:#89b4fa">is_fraud</span>(t: TransactionMeta) <span style="color:#89dceb;font-weight:bold">-&gt;</span> <span style="color:#89dceb">bool</span>:
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">return</span> <span style="color:#fab387">True</span>
 </span></span></code></pre></div><p>With the above code, 100% all fraudulant transactions can be detected. However,
 100% of legitimate transactions will also be marked as fraud and the bank would
@@ -281,25 +342,25 @@ be out of business by the end of the week.</p>
 <p>For <strong>multi-class classification problems</strong> like these, Machine Learning uses a
 <strong>Confusion Matrix</strong> to better understand the effectiveness of the Model.</p>
 <table>
-  <thead>
-      <tr>
-          <th></th>
-          <th>Actual <code>Yes</code></th>
-          <th>Actual <code>No</code></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Predicted <code>Yes</code></td>
-          <td><strong>True Positive</strong></td>
-          <td>False Positive</td>
-      </tr>
-      <tr>
-          <td>Predicted <code>No</code></td>
-          <td>False Negative</td>
-          <td><strong>True Negative</strong></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th></th>
+					<th>Actual <code>Yes</code></th>
+					<th>Actual <code>No</code></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Predicted <code>Yes</code></td>
+					<td><strong>True Positive</strong></td>
+					<td>False Positive</td>
+			</tr>
+			<tr>
+					<td>Predicted <code>No</code></td>
+					<td>False Negative</td>
+					<td><strong>True Negative</strong></td>
+			</tr>
+	</tbody>
 </table>
 <p>For this specific case, True Positive and True Negative percentage should be
 high and False Positive and False Negative cases should be low.</p>
@@ -394,47 +455,56 @@ available under tight access control.</p>
 <hr>
 <blockquote>
 <p>More comparison between Machine Learning and Software Development continued
-in the next article.</p></blockquote>
+in the next article.</p>
+</blockquote>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2022-11-19_mlops-for-non-ml-engineers/">&lt; MLOps for Non-ML Engineers 01 - Introduction</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2022-11-25_mlops-for-non-ml-engineers-03/">MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2022-11-19_mlops-for-non-ml-engineers/">MLOps for Non-ML Engineers 01 - Introduction</a>
+            
+            <p>An introduction to ML practices from Software Engineering perspective</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2018-05-17_server-immutability/">Server Immutability</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2017-10-17_adding-a-selfsigned-ssl-certificate-to-aws-acm/">Adding a Self-Signed SSL Certificate to AWS ACM</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2022-11-19_mlops-for-non-ml-engineers/">MLOps for Non-ML Engineers 01 - Introduction</a></li>
-    
-    <li><a href="/blog/2018-05-17_server-immutability/">Server Immutability</a></li>
-    
-    <li><a href="/blog/2017-10-17_adding-a-selfsigned-ssl-certificate-to-aws-acm/">Adding a Self-Signed SSL Certificate to AWS ACM</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2022-11-19_mlops-for-non-ml-engineers/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">MLOps for Non-ML Engineers 01 - Introduction</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2022-11-25_mlops-for-non-ml-engineers-03/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev</span>
+      </a>
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -449,16 +519,11 @@ in the next article.</p></blockquote>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -474,7 +539,6 @@ in the next article.</p></blockquote>
 </script>
 
   
-
 </body>
 
 </html>

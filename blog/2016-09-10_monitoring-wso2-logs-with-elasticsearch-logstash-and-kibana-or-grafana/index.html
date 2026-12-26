@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana/" />
   <link rel="canonical" href="https://chamila.dev/blog/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Monitoring WSO2 Logs with Elasticsearch, Logstash, and Kibana (or Grafana)",
       "description" : "\u003cp\u003eI’ve recently been doing some work involving analytics dashboards and the subject proved to be really interesting. It has a wide range starting from Big Data to UX. Starting at a point where you determine what kind of data is collected and what kind information you need to get out of the dashboard, going to data analysis and data processing (probably on top an engine like Apache Spark), it finalizes at the visualization stage which is really fun.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2016",
       "datePublished": "2016-09-10 21:26:48.042 \u002b0000 UTC",
       "dateModified" : "2016-09-10 21:26:48.042 \u002b0000 UTC",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,76 +101,107 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/wso2/">Wso2</a></li>
+        
+        <li><a href="/tags/elasticsearch/">Elasticsearch</a></li>
+        
+        <li><a href="/tags/kibana/">Kibana</a></li>
+        
+        <li><a href="/tags/logstash/">Logstash</a></li>
+        
+        <li><a href="/tags/logging/">Logging</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Monitoring WSO2 Logs with Elasticsearch, Logstash, and Kibana (or Grafana)</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2016-09-10 21:26:48 UTC">
-                10 Sep 2016
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~5 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Monitoring WSO2 Logs with Elasticsearch, Logstash, and Kibana (or Grafana)</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2016-09-10">
+          10 September 2016
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>5 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li><a href="#0hrs">+0hrs</a></li>
-        <li><a href="#-1hrs">+ 1hrs</a></li>
-        <li><a href="#-15hrs">+ 1.5hrs</a></li>
-        <li><a href="#-175hrs">+ 1.75hrs</a></li>
-        <li><a href="#-25hrs">+ 2.5hrs</a></li>
-        <li><a href="#conclusion">Conclusion</a></li>
-        <li><a href="#bonus">Bonus</a></li>
+        <li>
+          <ul>
+            <li><a href="#0hrs">+0hrs</a></li>
+            <li><a href="#-1hrs">+ 1hrs</a></li>
+            <li><a href="#-15hrs">+ 1.5hrs</a></li>
+            <li><a href="#-175hrs">+ 1.75hrs</a></li>
+            <li><a href="#-25hrs">+ 2.5hrs</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+            <li><a href="#bonus">Bonus</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p>I’ve recently been doing some work involving analytics dashboards and the subject proved to be really interesting. It has a wide range starting from Big Data to UX. Starting at a point where you determine what kind of data is collected and what kind information you need to get out of the dashboard, going to data analysis and data processing (probably on top an engine like Apache Spark), it finalizes at the visualization stage which is really fun.</p>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li><a href="#0hrs">+0hrs</a></li>
+            <li><a href="#-1hrs">+ 1hrs</a></li>
+            <li><a href="#-15hrs">+ 1.5hrs</a></li>
+            <li><a href="#-175hrs">+ 1.75hrs</a></li>
+            <li><a href="#-25hrs">+ 2.5hrs</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+            <li><a href="#bonus">Bonus</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p>I’ve recently been doing some work involving analytics dashboards and the subject proved to be really interesting. It has a wide range starting from Big Data to UX. Starting at a point where you determine what kind of data is collected and what kind information you need to get out of the dashboard, going to data analysis and data processing (probably on top an engine like Apache Spark), it finalizes at the visualization stage which is really fun.</p>
 <p>WSO2 recently released the latest version of <a href="http://wso2.com/products/enterprise-service-bus/">WSO2 ESB</a>, with a <a href="https://docs.wso2.com/display/ESB500/WSO2+ESB+Analytics">new analytics solution</a> that integrates seamlessly. Built on <a href="http://wso2.com/products/data-analytics-server/">WSO2 Data Analytics Server</a>, it packs a lot of power in terms of customizability when it comes to large scale data processing and visualization (plus all the benefits that come with <a href="http://wso2.com/products/carbon/">WSO2 Carbon Platform</a>). You just need to download ESB 5 Analytics, <a href="https://docs.wso2.com/display/ESB500/Prerequisites+to+Publish+Statistics">change minimal configuration</a> options in the ESB deployment, and start it up. You’ll come across the following dashboard.</p>
 <figure><img src="/blog/img/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana_0.jpg#layoutOutsetCenter"><figcaption>Dark, mysterious, and cool</figcaption></figure>
 <p>So I wanted to see how easily WSO2 products would integrate with a platform like Elasticsearch. And I followed through to setup log collection and monitoring for WSO2 ESB 5.0.0 with Logstash, Elasticsearch, and Kibana (LEK, preserve the order!).</p>
@@ -210,51 +263,58 @@ log4j.appender.tcp.Application=esb500wso2carbon
 <h3 id="bonus">Bonus</h3>
 <h4 id="-325hrs">+ 3.25hrs</h4>
 <blockquote>
-<p>I just completed a Grafana dashboard with two minimal line charts, that look way cooler than Kibana. The integration with Elasticsearch is <a href="http://docs.grafana.org/datasources/elasticsearch/">simple</a> and works out of the box.</p></blockquote>
+<p>I just completed a Grafana dashboard with two minimal line charts, that look way cooler than Kibana. The integration with Elasticsearch is <a href="http://docs.grafana.org/datasources/elasticsearch/">simple</a> and works out of the box.</p>
+</blockquote>
 <figure><img src="/blog/img/2016-09-10_monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana_7.png#layoutOutsetCenter"><figcaption>Super Spy Dashboard. Dark, mysterious.. you get the idea!</figcaption></figure>
 <hr>
 <p>Written on September 10, 2016 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/monitoring-wso2-logs-with-elasticsearch-logstash-and-kibana-or-grafana-1f880f6ed056">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2016-09-07_extracting-memory-and-thread-dumps-from-a-running-jre-based-jvm/">&lt; Extracting memory and thread dumps from a running JRE based JVM</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2016-09-17_how-to-upload-a-carbon-app-car-file-to-a-remote-wso2-server/">How to Upload a Carbon App (CAR File) to a Remote WSO2 Server &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
-
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2016-02-09_running-wso2-products-on-kubernetes/">Running WSO2 Products on Kubernetes</a></li>
-    
-    <li><a href="/blog/2014-07-19_consuming-a-service-secured-by-wso2-esb/">Consuming a Service Secured by WSO2 ESB</a></li>
-    
-    <li><a href="/blog/2014-07-18_securing-a-web-service-with-wso2-esb/">Securing a Web Service With WSO2 ESB</a></li>
-    
-  </ul>
-</div>
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2016-02-09_running-wso2-products-on-kubernetes/">Running WSO2 Products on Kubernetes</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2014-07-19_consuming-a-service-secured-by-wso2-esb/">Consuming a Service Secured by WSO2 ESB</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2014-07-18_securing-a-web-service-with-wso2-esb/">Securing a Web Service With WSO2 ESB</a>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2016-09-07_extracting-memory-and-thread-dumps-from-a-running-jre-based-jvm/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Extracting memory and thread dumps from a running JRE based JVM</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2016-09-17_how-to-upload-a-carbon-app-car-file-to-a-remote-wso2-server/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">How to Upload a Carbon App (CAR File) to a Remote WSO2 Server</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -269,16 +329,11 @@ log4j.appender.tcp.Application=esb500wso2carbon
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -294,7 +349,6 @@ log4j.appender.tcp.Application=esb500wso2carbon
 </script>
 
   
-
 </body>
 
 </html>

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2021-11-12_automating-snowflake/" />
   <link rel="canonical" href="https://chamila.dev/blog/2021-11-12_automating-snowflake/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Automating Snowflake",
       "description" : "A couple of approaches to automate Snowflake Data Warehousing",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2021",
       "datePublished": "2021-11-12 19:32:16 \u002b1300 NZDT",
       "dateModified" : "2021-11-12 19:32:16 \u002b1300 NZDT",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,91 +101,134 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/snowflake/">snowflake</a></li>
+        
+        <li><a href="/tags/terraform/">terraform</a></li>
+        
+        <li><a href="/tags/automation/">automation</a></li>
+        
+        <li><a href="/tags/database/">database</a></li>
+        
+        <li><a href="/tags/data-warehousing/">data warehousing</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Automating Snowflake</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2021-11-12 19:32:16 NZDT">
-                12 Nov 2021
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~14 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Automating Snowflake</h1>
+
+      
+      <p class="post-description">A couple of approaches to automate Snowflake Data Warehousing</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2021-11-12">
+          12 November 2021
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>14 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#the-story">The Story</a></li>
-    <li><a href="#approach-1---terraform">Approach 1 - Terraform</a>
+    <li>
       <ul>
-        <li><a href="#defining-the-user-interface">Defining the &ldquo;user&rdquo; interface</a></li>
-        <li><a href="#code-structure">Code Structure</a></li>
-        <li><a href="#maintenance-or-not-being-able-to-do-that">Maintenance, or not being able to do that</a></li>
-        <li><a href="#permissions">Permissions</a></li>
-        <li><a href="#pets-not-cattle">Pets, not cattle</a></li>
-        <li><a href="#pros">Pros</a></li>
-        <li><a href="#cons">Cons</a></li>
+        <li><a href="#the-story">The Story</a></li>
+        <li><a href="#approach-1---terraform">Approach 1 - Terraform</a>
+          <ul>
+            <li><a href="#defining-the-user-interface">Defining the &ldquo;user&rdquo; interface</a></li>
+            <li><a href="#code-structure">Code Structure</a></li>
+            <li><a href="#maintenance-or-not-being-able-to-do-that">Maintenance, or not being able to do that</a></li>
+            <li><a href="#permissions">Permissions</a></li>
+            <li><a href="#pets-not-cattle">Pets, not cattle</a></li>
+            <li><a href="#pros">Pros</a></li>
+            <li><a href="#cons">Cons</a></li>
+          </ul>
+        </li>
+        <li><a href="#approach-2---imperative-migrations">Approach 2 - Imperative Migrations</a>
+          <ul>
+            <li><a href="#idempotency">Idempotency</a></li>
+            <li><a href="#tracking-changes">Tracking changes</a></li>
+            <li><a href="#batteries-not-included">Batteries not included</a></li>
+            <li><a href="#reusability">Reusability</a></li>
+            <li><a href="#pros-1">Pros</a></li>
+            <li><a href="#cons-1">Cons</a></li>
+          </ul>
+        </li>
+        <li><a href="#approach-3---excel-sheets">Approach 3 - Excel sheets</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
       </ul>
     </li>
-    <li><a href="#approach-2---imperative-migrations">Approach 2 - Imperative Migrations</a>
-      <ul>
-        <li><a href="#idempotency">Idempotency</a></li>
-        <li><a href="#tracking-changes">Tracking changes</a></li>
-        <li><a href="#batteries-not-included">Batteries not included</a></li>
-        <li><a href="#reusability">Reusability</a></li>
-        <li><a href="#pros-1">Pros</a></li>
-        <li><a href="#cons-1">Cons</a></li>
-      </ul>
-    </li>
-    <li><a href="#approach-3---excel-sheets">Approach 3 - Excel sheets</a></li>
-    <li><a href="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2021_11_12_header.jpeg"><figcaption>
-      <h4>Only photo with me for now that&#39;s closest to the theme</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#the-story">The Story</a></li>
+        <li><a href="#approach-1---terraform">Approach 1 - Terraform</a>
+          <ul>
+            <li><a href="#defining-the-user-interface">Defining the &ldquo;user&rdquo; interface</a></li>
+            <li><a href="#code-structure">Code Structure</a></li>
+            <li><a href="#maintenance-or-not-being-able-to-do-that">Maintenance, or not being able to do that</a></li>
+            <li><a href="#permissions">Permissions</a></li>
+            <li><a href="#pets-not-cattle">Pets, not cattle</a></li>
+            <li><a href="#pros">Pros</a></li>
+            <li><a href="#cons">Cons</a></li>
+          </ul>
+        </li>
+        <li><a href="#approach-2---imperative-migrations">Approach 2 - Imperative Migrations</a>
+          <ul>
+            <li><a href="#idempotency">Idempotency</a></li>
+            <li><a href="#tracking-changes">Tracking changes</a></li>
+            <li><a href="#batteries-not-included">Batteries not included</a></li>
+            <li><a href="#reusability">Reusability</a></li>
+            <li><a href="#pros-1">Pros</a></li>
+            <li><a href="#cons-1">Cons</a></li>
+          </ul>
+        </li>
+        <li><a href="#approach-3---excel-sheets">Approach 3 - Excel sheets</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2021_11_12_header.jpeg"><figcaption>
+			<h4>Only photo with me for now that&#39;s closest to the theme</h4>
+		</figcaption>
 </figure>
 
 <p>I had an opportunity to work on automating a Snowflake workflow last year. The scenario involved a typical Snowflake based setup for a Data Warehouse where data would be ingested from an Azure Blob Storage or AWS S3 and stored on multiple databases. I&rsquo;m not going to dive into intricate details, but I&rsquo;d like to write down some of the approaches I wanted to take during this exercise. And yes, that makes this blog post way overdue.</p>
@@ -179,7 +244,7 @@
 <p>Therefore, a stable but flexible <code>variables.tf</code> was needed to be defined. This would need to allow for changing number of data warehouses, databases, schemas and other resources, while not forcing the business logic to duplicate for differences in the resource counts. At the same time, it should allow for different combinations of inputs to end up with the same state where possible (ex: it should be possible to define database role grants when defining a database structure, and it should also be possible to define new role grants and database attachments to the role grants later).</p>
 <p>Terraform Variables allow complex scenarios to be defined like this through the use of <code>list</code>, <code>map</code>, and <code>object</code> types. With the <code>object</code> type, we can define a structure for a single entity (a database), and then make use of <code>map</code> to add some flexibility into the variable structure.</p>
 <h5 id="single-database-object">Single <code>database</code> object</h5>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-hcl" data-lang="hcl"><span style="display:flex;"><span><span style="color:#cba6f7">variable</span> <span style="color:#a6e3a1">&#34;database&#34;</span> {
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-hcl" data-lang="hcl"><span style="display:flex;"><span><span style="color:#cba6f7">variable</span> <span style="color:#a6e3a1">&#34;database&#34;</span> {
 </span></span><span style="display:flex;"><span>  type <span style="color:#89dceb;font-weight:bold">=</span> <span style="color:#cba6f7">object</span>({
 </span></span><span style="display:flex;"><span>    comment        <span style="color:#89dceb;font-weight:bold">=</span> <span style="color:#cba6f7">string</span>,
 </span></span><span style="display:flex;"><span>    retention_days <span style="color:#89dceb;font-weight:bold">=</span> <span style="color:#cba6f7">number</span>,
@@ -198,7 +263,7 @@
 </span></span><span style="display:flex;"><span>  })
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><h5 id="flexible-databases-input">Flexible <code>databases</code> input</h5>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-hcl" data-lang="hcl"><span style="display:flex;"><span><span style="color:#cba6f7">variable</span> <span style="color:#a6e3a1">&#34;databases&#34;</span> {
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-hcl" data-lang="hcl"><span style="display:flex;"><span><span style="color:#cba6f7">variable</span> <span style="color:#a6e3a1">&#34;databases&#34;</span> {
 </span></span><span style="display:flex;"><span>  type <span style="color:#89dceb;font-weight:bold">=</span> <span style="color:#cba6f7">map</span>(<span style="color:#cba6f7">object</span>({
 </span></span><span style="display:flex;"><span>    comment        <span style="color:#89dceb;font-weight:bold">=</span> <span style="color:#cba6f7">string</span>,
 </span></span><span style="display:flex;"><span>    retention_days <span style="color:#89dceb;font-weight:bold">=</span> <span style="color:#cba6f7">number</span>,
@@ -302,32 +367,29 @@
 <h2 id="conclusion">Conclusion</h2>
 <p>Some details might have changed since I worked with these tools. <code>snowchange</code> is now <code>schemachange</code>. The Terraform provider for Snowflake seems to have improved, and Snowflake has also moved into new areas. In any case, hope the above learnings help you if you find yourself having to automate Snowflake operations.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2021-07-18_ci-cd-for-apache-nifi-02-automation-with-nipyapi/">&lt; CI/CD for Apache Nifi 02: Automation with NipyAPI</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2022-11-01_rotating-aws-secrets-manager-secrets-with-lambda/">Rotating AWS Secrets Manager Secrets with Lambda &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
+      
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2021-07-18_ci-cd-for-apache-nifi-02-automation-with-nipyapi/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">CI/CD for Apache Nifi 02: Automation with NipyAPI</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2022-11-01_rotating-aws-secrets-manager-secrets-with-lambda/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Rotating AWS Secrets Manager Secrets with Lambda</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -342,16 +404,11 @@
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -367,7 +424,6 @@
 </script>
 
   
-
 </body>
 
 </html>

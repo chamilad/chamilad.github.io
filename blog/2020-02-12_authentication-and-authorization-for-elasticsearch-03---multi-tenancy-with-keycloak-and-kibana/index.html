@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2020-02-12_authentication-and-authorization-for-elasticsearch-03---multi-tenancy-with-keycloak-and-kibana/" />
   <link rel="canonical" href="https://chamila.dev/blog/2020-02-12_authentication-and-authorization-for-elasticsearch-03---multi-tenancy-with-keycloak-and-kibana/" /><script type="application/ld+json">
   {
@@ -19,13 +19,13 @@
       "articleSection" : "blog",
       "name" : "Authentication and Authorization for ElasticSearch: 03 - Multi-Tenancy with KeyCloak and Kibana",
       "headline" : "Authentication and Authorization for ElasticSearch: 03 - Multi-Tenancy with KeyCloak and Kibana",
-      "description" : "\u003cfigure\u003e\u003cimg src=\u0022\/blog\/img\/2020-02-12_multitenant_sso_header.jpg\u0022\u003e\u003cfigcaption\u003e\n      \u003ch4\u003eHorton Plains at sunrise, Sri Lanka\u003c\/h4\u003e\n    \u003c\/figcaption\u003e\n\u003c\/figure\u003e\n\n\u003cblockquote\u003e\n\u003cp\u003eThis is a continuation of the addendum to a series of articles on ELK on K8s.\u003c\/p\u003e\u003c\/blockquote\u003e\n\u003col\u003e\n\u003cli\u003e\u003ca href=\u0022\/elasticsearch-on-k8s-01-basic-design-ecfdaccbb63a\u0022\u003eElasticSearch on K8s: 01 — Basic Design\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-09-21_elasticsearch-on-k8s-02log-collection-with-filebeat\/\u0022\u003eElasticSearch on K8s: 02 — Log Collection with Filebeat\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-11-22_elasticsearch-on-k8s-03-log-enrichment-with-logstash\/\u0022\u003eElasticSearch on K8s: 03 - Log Enrichment with Logstash\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-11-23_elasticsearch-on-k8s-04-log-storage-and-search-with-elasticsearch\/\u0022\u003eElasticSearch on K8s: 04 - Log Storage and Search with ElasticSearch\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-11-25_elasticsearch-on-k8s-05-visualization-and-production-readying\/\u0022\u003eElasticSearch on K8s: 05 - Visualization and Production Readying\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-11-26_elasticsearch-index-management\/\u0022\u003eElasticSearch Index Management\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-11-27_authentication-and-authorization-for-elasticsearch-01-a-blueprint-for-multi-tenant-sso\/\u0022\u003eAuthentication and Authorization for ElasticSearch: 01 - A Blueprint for Multi-tenant SSO\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2020-02-10_authentication-and-authorization-for-elasticsearch-02-basic-sso-with-role-assignment\/\u0022\u003eAuthentication and Authorization for ElasticSearch: 02 - Basic SSO with Role Assignment\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003eAuthentication and Authorization for ElasticSearch: 03 - Multi-Tenancy with KeyCloak and Kibana\u003c\/li\u003e\n\u003c\/ol\u003e\n\u003cp\u003e\u003ca href=\u0022\/post\/2020-02-10_authentication-and-authorization-for-elasticsearch-02-basic-sso-with-role-assignment\/\u0022\u003eThe previous post on this series\u003c\/a\u003e was about enabling SSO between Kibana and KeyCloak. However, it did not address any concerns about multi-tenancy with SSO. This article aims to come up with a design for a multi-tenant SSO solution for Kibana with KeyCloak.\u003c\/p\u003e",
+      "description" : "\u003cfigure\u003e\u003cimg src=\u0022\/blog\/img\/2020-02-12_multitenant_sso_header.jpg\u0022\u003e\u003cfigcaption\u003e\n\t\t\t\u003ch4\u003eHorton Plains at sunrise, Sri Lanka\u003c\/h4\u003e\n\t\t\u003c\/figcaption\u003e\n\u003c\/figure\u003e\n\n\u003cblockquote\u003e\n\u003cp\u003eThis is a continuation of the addendum to a series of articles on ELK on K8s.\u003c\/p\u003e\n\u003c\/blockquote\u003e\n\u003col\u003e\n\u003cli\u003e\u003ca href=\u0022\/elasticsearch-on-k8s-01-basic-design-ecfdaccbb63a\u0022\u003eElasticSearch on K8s: 01 — Basic Design\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-09-21_elasticsearch-on-k8s-02log-collection-with-filebeat\/\u0022\u003eElasticSearch on K8s: 02 — Log Collection with Filebeat\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-11-22_elasticsearch-on-k8s-03-log-enrichment-with-logstash\/\u0022\u003eElasticSearch on K8s: 03 - Log Enrichment with Logstash\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-11-23_elasticsearch-on-k8s-04-log-storage-and-search-with-elasticsearch\/\u0022\u003eElasticSearch on K8s: 04 - Log Storage and Search with ElasticSearch\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-11-25_elasticsearch-on-k8s-05-visualization-and-production-readying\/\u0022\u003eElasticSearch on K8s: 05 - Visualization and Production Readying\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-11-26_elasticsearch-index-management\/\u0022\u003eElasticSearch Index Management\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2019-11-27_authentication-and-authorization-for-elasticsearch-01-a-blueprint-for-multi-tenant-sso\/\u0022\u003eAuthentication and Authorization for ElasticSearch: 01 - A Blueprint for Multi-tenant SSO\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003e\u003ca href=\u0022\/post\/2020-02-10_authentication-and-authorization-for-elasticsearch-02-basic-sso-with-role-assignment\/\u0022\u003eAuthentication and Authorization for ElasticSearch: 02 - Basic SSO with Role Assignment\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003eAuthentication and Authorization for ElasticSearch: 03 - Multi-Tenancy with KeyCloak and Kibana\u003c\/li\u003e\n\u003c\/ol\u003e\n\u003cp\u003e\u003ca href=\u0022\/post\/2020-02-10_authentication-and-authorization-for-elasticsearch-02-basic-sso-with-role-assignment\/\u0022\u003eThe previous post on this series\u003c\/a\u003e was about enabling SSO between Kibana and KeyCloak. However, it did not address any concerns about multi-tenancy with SSO. This article aims to come up with a design for a multi-tenant SSO solution for Kibana with KeyCloak.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2020",
       "datePublished": "2020-02-12 07:07:35 \u002b1300 NZDT",
       "dateModified" : "2020-02-12 07:07:35 \u002b1300 NZDT",
@@ -37,12 +37,13 @@
   <meta property="og:title" content="Authentication and Authorization for ElasticSearch: 03 - Multi-Tenancy with KeyCloak and Kibana - chamila.dev" />
   <meta property="og:type" content="article" />
   <meta name="description" content="
-      Horton Plains at sunrise, Sri Lanka
-    
+			Horton Plains at sunrise, Sri Lanka
+		
 
 
 
 This is a continuation of the addendum to a series of articles on ELK on K8s.
+
 
 ElasticSearch on K8s: 01 — Basic Design
 ElasticSearch on K8s: 02 — Log Collection with Filebeat
@@ -60,6 +61,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -83,10 +85,31 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -97,87 +120,139 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/k8s/">K8s</a></li>
+        
+        <li><a href="/tags/logging/">Logging</a></li>
+        
+        <li><a href="/tags/elasticsearch/">ElasticSearch</a></li>
+        
+        <li><a href="/tags/logstash/">Logstash</a></li>
+        
+        <li><a href="/tags/log-aggregation/">Log aggregation</a></li>
+        
+        <li><a href="/tags/authentication/">Authentication</a></li>
+        
+        <li><a href="/tags/authorization/">Authorization</a></li>
+        
+        <li><a href="/tags/keycloak/">KeyCloak</a></li>
+        
+        <li><a href="/tags/single-sign-on/">Single Sign On</a></li>
+        
+        <li><a href="/tags/multitenancy/">Multitenancy</a></li>
+        
+        <li><a href="/tags/roles/">Roles</a></li>
+        
+        <li><a href="/tags/federation/">Federation</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Authentication and Authorization for ElasticSearch: 03 - Multi-Tenancy with KeyCloak and Kibana</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2020-02-12 07:07:35 NZDT">
-                12 Feb 2020
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~23 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Authentication and Authorization for ElasticSearch: 03 - Multi-Tenancy with KeyCloak and Kibana</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2020-02-12">
+          12 February 2020
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>23 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#support-from-sp-and-idp">Support from SP and IDP</a></li>
-    <li><a href="#tenant-discovery-and-the-lack-of-it">Tenant Discovery and the Lack of it</a></li>
-  </ul>
-
-  <ul>
-    <li><a href="#handling-tenant-discovery">Handling Tenant Discovery</a>
+    <li><a href="#the-problem-of-multi-tenancy">The Problem of Multi-Tenancy</a>
       <ul>
-        <li><a href="#implementation">Implementation</a></li>
+        <li><a href="#support-from-sp-and-idp">Support from SP and IDP</a></li>
+        <li><a href="#tenant-discovery-and-the-lack-of-it">Tenant Discovery and the Lack of it</a></li>
       </ul>
     </li>
-    <li><a href="#handling-authorization">Handling Authorization</a>
+    <li><a href="#a-solution-with-federation">A Solution with Federation</a>
       <ul>
-        <li><a href="#propagating-user-information-through-idp-federation">Propagating User Information Through IDP Federation</a></li>
-        <li><a href="#tenant-separation">Tenant Separation</a></li>
+        <li><a href="#handling-tenant-discovery">Handling Tenant Discovery</a>
+          <ul>
+            <li><a href="#implementation">Implementation</a></li>
+          </ul>
+        </li>
+        <li><a href="#handling-authorization">Handling Authorization</a>
+          <ul>
+            <li><a href="#propagating-user-information-through-idp-federation">Propagating User Information Through IDP Federation</a></li>
+            <li><a href="#tenant-separation">Tenant Separation</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
+    <li><a href="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2020-02-12_multitenant_sso_header.jpg"><figcaption>
-      <h4>Horton Plains at sunrise, Sri Lanka</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-problem-of-multi-tenancy">The Problem of Multi-Tenancy</a>
+      <ul>
+        <li><a href="#support-from-sp-and-idp">Support from SP and IDP</a></li>
+        <li><a href="#tenant-discovery-and-the-lack-of-it">Tenant Discovery and the Lack of it</a></li>
+      </ul>
+    </li>
+    <li><a href="#a-solution-with-federation">A Solution with Federation</a>
+      <ul>
+        <li><a href="#handling-tenant-discovery">Handling Tenant Discovery</a>
+          <ul>
+            <li><a href="#implementation">Implementation</a></li>
+          </ul>
+        </li>
+        <li><a href="#handling-authorization">Handling Authorization</a>
+          <ul>
+            <li><a href="#propagating-user-information-through-idp-federation">Propagating User Information Through IDP Federation</a></li>
+            <li><a href="#tenant-separation">Tenant Separation</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2020-02-12_multitenant_sso_header.jpg"><figcaption>
+			<h4>Horton Plains at sunrise, Sri Lanka</h4>
+		</figcaption>
 </figure>
 
 <blockquote>
-<p>This is a continuation of the addendum to a series of articles on ELK on K8s.</p></blockquote>
+<p>This is a continuation of the addendum to a series of articles on ELK on K8s.</p>
+</blockquote>
 <ol>
 <li><a href="/elasticsearch-on-k8s-01-basic-design-ecfdaccbb63a">ElasticSearch on K8s: 01 — Basic Design</a></li>
 <li><a href="/post/2019-09-21_elasticsearch-on-k8s-02log-collection-with-filebeat/">ElasticSearch on K8s: 02 — Log Collection with Filebeat</a></li>
@@ -213,11 +288,13 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 <p>A simpler approach for this may be the easiest one to implement. If the burden of the decision during tenant discovery can be pushed off to the end-user, the impact from the lack of software features can be mitigated. Therefore, when the user is redirected to KeyCloak, they should be able to decide which tenant to authenticate against. Kibana on the other hand, should also have a single point of contact for KeyCloak to send the users for authentication. In other words, an SSO facade that speaks SAML should be present between Kibana and KeyCloak. With KeyCloak&rsquo;s support for IDP Federation, this SAML facade can be another KeyCloak realm that acts as a proxy for the rest of the actual tenant realms.</p>
 <p>For an example, for a list of tenant realms named <code>org1</code>, <code>org2</code>, <code>org3</code>, KeyCloak can have another realm (let&rsquo;s call it the <code>federator realm</code>) to act as a facade, named <code>federator</code>. The realm <code>federator</code> will have the realms <code>org</code>, <code>org2</code>, and <code>org3</code> as pseudo-external IDPs, using OIDC as the communication protocol between <code>federator</code> and the tenant realms. For the <code>federator</code> realm, the external IDP configured to point to <code>org1</code> becomes a completely separate KeyCloak instance, even though the two realms act on the same CPU cycles on the same VM.</p>
 <blockquote>
-<p>IDP Federation is feature typically used to enable social authentication with public providers like Google, Twitter, or Facebook. However, because of standardized protocols like OIDC (on which the typical social providers usually build upon and end up with their custom protocols), any compliant provider could be an externally federated IDP. Since any KeyCloak realm is OIDC compliant, a self-referencing federation is like any other integration.</p></blockquote>
+<p>IDP Federation is feature typically used to enable social authentication with public providers like Google, Twitter, or Facebook. However, because of standardized protocols like OIDC (on which the typical social providers usually build upon and end up with their custom protocols), any compliant provider could be an externally federated IDP. Since any KeyCloak realm is OIDC compliant, a self-referencing federation is like any other integration.</p>
+</blockquote>
 <p>When a user visits a Client configuration on the <code>federator</code> realm to authenticate, they will be provided with a list of external IDPs to select. If the user is from <strong>organization1</strong> they can then select <code>org1</code> option from the list, after which they will be redirected again to a Client on the <code>org1</code> realm to be authenticated. After successful authentication, the user details will be sent back to the <code>federator</code> realm, which can send them again to the Service Provider that initiated the SSO flow.</p>
 <p><img src="/blog/img/2020-02-12_multitenant_sso_05.png" alt=""></p>
 <blockquote>
-<p>The user interface provided to a user when visiting a Client for authentication is part of a KeyCloak Theme. With the default theme, the federated IDPs are rendered as selectable options. However a customized theme can easily modify this to be an additional textual input for the user to enter, if exposure of other realm names is a security concern.</p></blockquote>
+<p>The user interface provided to a user when visiting a Client for authentication is part of a KeyCloak Theme. With the default theme, the federated IDPs are rendered as selectable options. However a customized theme can easily modify this to be an additional textual input for the user to enter, if exposure of other realm names is a security concern.</p>
+</blockquote>
 <p>We have solved the problem of tenant discovery by essentially not choosing to do it programmatically.</p>
 <h3 id="implementation">Implementation</h3>
 <p>KeyCloak IDP federation is <a href="https://www.keycloak.org/docs/6.0/server_admin/#_identity_broker">a well documented feature</a>. The essence of implementing this is,</p>
@@ -265,7 +342,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 <h5 id="elasticsearch-roles">ElasticSearch Roles</h5>
 <p>The following two roles, <code>roaccess</code> and <code>writeaccess</code> could be created in ElasticSearch to encapsulate the two levels of permissions the users would get.</p>
 <p><strong><code>roaccess</code></strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;applications&#34;</span>: [],
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;transient_metadata&#34;</span>: {
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&#34;enabled&#34;</span>: <span style="color:#fab387">true</span>
@@ -296,7 +373,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;metadata&#34;</span>: {}
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p><strong><code>writeaccess</code></strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;applications&#34;</span>: [
 </span></span><span style="display:flex;"><span>      {
 </span></span><span style="display:flex;"><span>        <span style="color:#cba6f7">&#34;application&#34;</span>: <span style="color:#a6e3a1">&#34;*&#34;</span>,
@@ -335,11 +412,12 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;metadata&#34;</span>: {}
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><blockquote>
-<p>Note that due to frequent ElasticSearch and Kibana API changes, these definitions could slightly change.</p></blockquote>
+<p>Note that due to frequent ElasticSearch and Kibana API changes, these definitions could slightly change.</p>
+</blockquote>
 <h5 id="elasticsearch-role-mappings">ElasticSearch Role Mappings</h5>
 <p>With the name of the SAML attribute decided, we can create the following two role mappings, <code>roaccessmapping</code> and <code>writeaccessmapping</code> to map the above two roles to the authenticating users.</p>
 <p><strong><code>writeaccessmapping</code></strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;rules&#34;</span>: {
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&#34;all&#34;</span>: [
 </span></span><span style="display:flex;"><span>      {
@@ -363,7 +441,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p><strong><code>roaccessmapping</code></strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;rules&#34;</span>: {
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&#34;all&#34;</span>: [
 </span></span><span style="display:flex;"><span>      {
@@ -387,7 +465,8 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><blockquote>
-<p>Note the use of field name matching for the field <code>metadata.saml_kibanaAdmin</code>. This will result in the lookup of a SAML attribute in the SAML response with the friendly name of <code>kibanaAdmin</code>.</p></blockquote>
+<p>Note the use of field name matching for the field <code>metadata.saml_kibanaAdmin</code>. This will result in the lookup of a SAML attribute in the SAML response with the friendly name of <code>kibanaAdmin</code>.</p>
+</blockquote>
 <p>With the client side of the process complete, let&rsquo;s explore how to setup the user information so that the details that we are looking for end up in the SAML response.</p>
 <h5 id="keycloak-tenant-oidc-client-mapper">KeyCloak Tenant OIDC Client Mapper</h5>
 <p>As the source of truth, the tenant realm <code>org1</code> should start embedding the data needed to derive the information at the ElasticSearch side.</p>
@@ -395,7 +474,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 <p>We can start embedding all the client roles in the JWT in the OIDC Client, however for the sake of simplicity we can also embed another Claim that has the values <code>true</code> and <code>false</code> under the Claim name <code>kibanaAdmin</code>. For this we can use the Script Mapper, a feature in KeyCloak that lets us extend the functionality a bit.</p>
 <p>With a Script Mapper, we can use JavaScript to programmatically create or modify the Claims in the JWT. The JavaScript is executed using Nashorn runtime inside the JVM so there are certain changes from the common JavaScript dialect on how to access certain data embedded from the JVM runtime, however, including a custom boolean type Claim is a simple code.</p>
 <p>The Script Mapper attached to the OIDC Client for federation would look like the following.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">/**
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">/**
 </span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"> * Available variables: 
 </span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"> * user - the current user
 </span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"> * realm - the current realm
@@ -407,7 +486,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </span></span><span style="display:flex;"><span>kibana_admin <span style="color:#89dceb;font-weight:bold">=</span> <span style="color:#fab387">false</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">// get all client roles for this client
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span><span style="color:#f38ba8">var</span> ArrayList <span style="color:#89dceb;font-weight:bold">=</span> Java.type(<span style="color:#a6e3a1">&#34;java.util.ArrayList&#34;</span>);
+</span></span></span><span style="display:flex;"><span><span style="color:#f38ba8">var</span> ArrayList <span style="color:#89dceb;font-weight:bold">=</span> Java.type(<span style="color:#a6e3a1">&#34;java.util.ArrayList&#34;</span>);
 </span></span><span style="display:flex;"><span><span style="color:#f38ba8">var</span> roles <span style="color:#89dceb;font-weight:bold">=</span> <span style="color:#cba6f7">new</span> ArrayList();
 </span></span><span style="display:flex;"><span><span style="color:#f38ba8">var</span> client <span style="color:#89dceb;font-weight:bold">=</span> keycloakSession.getContext().getClient();
 </span></span><span style="display:flex;"><span><span style="color:#f38ba8">var</span> forEach <span style="color:#89dceb;font-weight:bold">=</span> <span style="color:#89dceb">Array</span>.prototype.forEach;
@@ -418,7 +497,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </span></span><span style="display:flex;"><span>});
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">// set Claim 
-</span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"></span>token.setOtherClaims(<span style="color:#a6e3a1">&#34;kibanaAdmin&#34;</span>, kibana_admin);
+</span></span></span><span style="display:flex;"><span>token.setOtherClaims(<span style="color:#a6e3a1">&#34;kibanaAdmin&#34;</span>, kibana_admin);
 </span></span></code></pre></div><p>After this Mapper gets evaluated, the JWT will contain a Claim named <code>kibanaAdmin</code> with either <code>true</code> or <code>false</code> set to the value.</p>
 <h5 id="keycloak-idp-and-saml-client-mappers">KeyCloak IDP and SAML Client Mappers</h5>
 <p>With the proper values in the incoming JWT, we can now programme the rest of the process to propagate it through federation into the SAML document.</p>
@@ -428,7 +507,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 <p><img src="/blog/img/2020-02-12_multitenant_sso_02.png" alt=""></p>
 <p>With all these in place, the final SAML response from KeyCloak should contain the following SAML Attribute, that can be evaluated by ElasticSearch.</p>
 <p>The value of <code>Response.Assertion.AttributeStatement[.FriendlyName == 'kibanaAdmin'].AttributeValue</code> will be what the above created ElasticSearch Role Mappings would be evaluating.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;samlp:Response</span> <span style="color:#89b4fa">xmlns:samlp=</span><span style="color:#a6e3a1">&#34;urn:oasis:names:tc:SAML:2.0:protocol&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;samlp:Response</span> <span style="color:#89b4fa">xmlns:samlp=</span><span style="color:#a6e3a1">&#34;urn:oasis:names:tc:SAML:2.0:protocol&#34;</span>
 </span></span><span style="display:flex;"><span>                <span style="color:#89b4fa">xmlns:saml=</span><span style="color:#a6e3a1">&#34;urn:oasis:names:tc:SAML:2.0:assertion&#34;</span>
 </span></span><span style="display:flex;"><span>                <span style="color:#89b4fa">Destination=</span><span style="color:#a6e3a1">&#34;https://kibana.my.org:443/api/security/v1/saml&#34;</span>
 </span></span><span style="display:flex;"><span>                <span style="color:#f38ba8">...</span>
@@ -476,7 +555,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </ol>
 <h4 id="keycloak-mappers-for-tenant-name">KeyCloak Mappers for Tenant Name</h4>
 <p>As we dynamically added a Claim in the JWT and propagated that through to the SAML document, we can dynamically add the original realm name. Another Script Mapper can be made use in this case too. This mapper would be far simpler than the earlier one, since we have access to the information we need as JavaScript variables injected by the JVM runtime.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">/**
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">/**
 </span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"> * Available variables: 
 </span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"> * user - the current user
 </span></span></span><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic"> * realm - the current realm
@@ -490,7 +569,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 <p><img src="/blog/img/2020-02-12_multitenant_sso_03.png" alt="">
 <img src="/blog/img/2020-02-12_multitenant_sso_04.png" alt=""></p>
 <p>This should result in an additional SAML Attribute in the Attribute Statement section of the SAML response.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;saml:Attribute</span> <span style="color:#89b4fa">FriendlyName=</span><span style="color:#a6e3a1">&#34;tenant&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#cba6f7">&lt;saml:Attribute</span> <span style="color:#89b4fa">FriendlyName=</span><span style="color:#a6e3a1">&#34;tenant&#34;</span>
 </span></span><span style="display:flex;"><span>                <span style="color:#89b4fa">Name=</span><span style="color:#a6e3a1">&#34;tenant&#34;</span>
 </span></span><span style="display:flex;"><span>                <span style="color:#89b4fa">NameFormat=</span><span style="color:#a6e3a1">&#34;urn:oasis:names:tc:SAML:2.0:attrname-format:basic&#34;</span>
 </span></span><span style="display:flex;"><span>                <span style="color:#cba6f7">&gt;</span>
@@ -502,7 +581,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </span></span></code></pre></div><h4 id="elasticsearch-changes-to-lookup-the-new-saml-attribute">ElasticSearch Changes to Lookup the New SAML Attribute</h4>
 <p>To read this SAML Attribute at the ElasticSearch side of things, we could follow the same approach as the earlier one. However, we can make use of an ElasticSearch SAML configuration, that let&rsquo;s us specify what should be translated as the <code>group</code> variable for a particular subject (i.e. authenticating user). Doing this instead of treating <code>tenant</code> as just another SAML Attribute makes certain sense, since it is the actual grouping factor for a KeyCloak user.</p>
 <p>To do this, we should edit the ElasticSearch SAML configuration that was added in the previous post, with a slight modification to the field <code>xpack.security.authc.realms.saml.cloud-saml.attributes.groups</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#cba6f7">xpack</span>:
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#cba6f7">xpack</span>:
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">security</span>:
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">authc</span>:
 </span></span><span style="display:flex;"><span>      <span style="color:#cba6f7">realms</span>:
@@ -523,7 +602,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 <li>whether the user should be able to do write operations on the tenant <code>org1</code></li>
 </ol>
 <p><strong>Write Access</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;rules&#34;</span>: {
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&#34;all&#34;</span>: [
 </span></span><span style="display:flex;"><span>      {
@@ -552,7 +631,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p><strong>Read-only Access</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;rules&#34;</span>: {
 </span></span><span style="display:flex;"><span>    <span style="color:#cba6f7">&#34;all&#34;</span>: [
 </span></span><span style="display:flex;"><span>      {
@@ -582,7 +661,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>These evaluations will result in either of the following roles being assigned to the user.</p>
 <p><strong><code>org1writeaccess</code></strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;applications&#34;</span>: [
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>      <span style="color:#cba6f7">&#34;application&#34;</span>: <span style="color:#a6e3a1">&#34;kibana-.kibana&#34;</span>,
@@ -624,7 +703,7 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;metadata&#34;</span>: {}
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p><strong><code>org1roaccess</code></strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;applications&#34;</span>: [
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>      <span style="color:#cba6f7">&#34;application&#34;</span>: <span style="color:#a6e3a1">&#34;kibana-.kibana&#34;</span>,
@@ -667,7 +746,8 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;metadata&#34;</span>: {}
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><blockquote>
-<p>Note how the roles restrict access to one Space named <code>org1</code> and only Indices that match the name pattern <code>logstash*org1*</code>.</p></blockquote>
+<p>Note how the roles restrict access to one Space named <code>org1</code> and only Indices that match the name pattern <code>logstash*org1*</code>.</p>
+</blockquote>
 <h1 id="conclusion">Conclusion</h1>
 <p>With the topics covered in the articles in this series so far, it should be a fairly straight forward exercise to design a custom multi-tenant SSO solution that doesn&rsquo;t require complex organization specific customizations. KeyCloak was used as a reference IDP in this scenario, however any IDP that</p>
 <ol>
@@ -697,45 +777,55 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 <hr>
 <p>I have been writing about ELK for sometime, and this would hopefully be my last post on the series. Hope this series would help you to navigate around this interesting stack that works 100% of the time sometimes.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2020-02-10_authentication-and-authorization-for-elasticsearch-02---basic-sso-with-role-assignment/">&lt; Authentication and Authorization for ElasticSearch: 02 - Basic SSO with Role Assignment</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2020-03-14_a-standalone-prometheus-exporter-for-kibana/">A Standalone Prometheus Exporter for Kibana &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2020-02-10_authentication-and-authorization-for-elasticsearch-02---basic-sso-with-role-assignment/">Authentication and Authorization for ElasticSearch: 02 - Basic SSO with Role Assignment</a>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2019-11-27_authentication-and-authorization-for-elasticsearch-01---a-blueprint-for-multi-tenant-sso/">Authentication and Authorization for ElasticSearch: 01 - A Blueprint for Multi-tenant SSO</a>
+            
+            <p>A design to enable multi-tenancy with SSO for an ELK Stack</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2019-11-26_elasticsearch-index-management/">ElasticSearch Index Management</a>
+            
+            <p>A few tricks to manage data in an ElasticSearch cluster</p>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2020-02-10_authentication-and-authorization-for-elasticsearch-02---basic-sso-with-role-assignment/">Authentication and Authorization for ElasticSearch: 02 - Basic SSO with Role Assignment</a></li>
-    
-    <li><a href="/blog/2019-11-27_authentication-and-authorization-for-elasticsearch-01---a-blueprint-for-multi-tenant-sso/">Authentication and Authorization for ElasticSearch: 01 - A Blueprint for Multi-tenant SSO</a></li>
-    
-    <li><a href="/blog/2019-11-26_elasticsearch-index-management/">ElasticSearch Index Management</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2020-02-10_authentication-and-authorization-for-elasticsearch-02---basic-sso-with-role-assignment/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">Authentication and Authorization for ElasticSearch: 02 - Basic SSO with Role Assignment</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2020-03-14_a-standalone-prometheus-exporter-for-kibana/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">A Standalone Prometheus Exporter for Kibana</span>
+      </a>
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -750,16 +840,11 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -775,7 +860,6 @@ The previous post on this series was about enabling SSO between Kibana and KeyCl
 </script>
 
   
-
 </body>
 
 </html>

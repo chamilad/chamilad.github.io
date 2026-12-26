@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2023-02-13_aws-backup-cross-account-backups/" />
   <link rel="canonical" href="https://chamila.dev/blog/2023-02-13_aws-backup-cross-account-backups/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "AWS Backup: Cross-Account Backups",
       "description" : "How to implement Offsite Backups with AWS",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2023",
       "datePublished": "2023-02-13 23:29:05 \u002b1300 NZDT",
       "dateModified" : "2023-02-13 23:29:05 \u002b1300 NZDT",
@@ -42,6 +42,7 @@
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -65,10 +66,31 @@
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -79,85 +101,122 @@
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/aws/">AWS</a></li>
+        
+        <li><a href="/tags/backup/">Backup</a></li>
+        
+        <li><a href="/tags/restore/">Restore</a></li>
+        
+        <li><a href="/tags/encryption/">Encryption</a></li>
+        
+        <li><a href="/tags/kms/">KMS</a></li>
+        
+        <li><a href="/tags/cmk/">CMK</a></li>
+        
+        <li><a href="/tags/disaster-recovery/">Disaster Recovery</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">AWS Backup: Cross-Account Backups</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2023-02-13 23:29:05 NZDT">
-                13 Feb 2023
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~9 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">AWS Backup: Cross-Account Backups</h1>
+
+      
+      <p class="post-description">How to implement Offsite Backups with AWS</p>
+      
+
+      <div class="post-meta">
+        <time datetime="2023-02-13">
+          13 February 2023
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>9 min read</span>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
-    <li><a href="#offsite-backups">Offsite Backups</a>
+    <li>
       <ul>
-        <li><a href="#offsite-backups-with-aws-cross-account-vaults">Offsite Backups with AWS Cross-Account Vaults</a></li>
+        <li><a href="#offsite-backups">Offsite Backups</a>
+          <ul>
+            <li><a href="#offsite-backups-with-aws-cross-account-vaults">Offsite Backups with AWS Cross-Account Vaults</a></li>
+          </ul>
+        </li>
+        <li><a href="#encryption-in-backups">Encryption in Backups</a>
+          <ul>
+            <li><a href="#aws-backup-independant-encryption">AWS Backup Independant Encryption</a></li>
+            <li><a href="#resource-based-backup-encryption">Resource Based Backup Encryption</a></li>
+          </ul>
+        </li>
+        <li><a href="#restore-testing">Restore Testing</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
       </ul>
     </li>
-    <li><a href="#encryption-in-backups">Encryption in Backups</a>
-      <ul>
-        <li><a href="#aws-backup-independant-encryption">AWS Backup Independant Encryption</a></li>
-        <li><a href="#resource-based-backup-encryption">Resource Based Backup Encryption</a></li>
-      </ul>
-    </li>
-    <li><a href="#restore-testing">Restore Testing</a></li>
-    <li><a href="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <figure><img src="/blog/img/2023-02-13_backups02_header.jpeg"><figcaption>
-      <h4>Mount Kaukau</h4>
-    </figcaption>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#offsite-backups">Offsite Backups</a>
+          <ul>
+            <li><a href="#offsite-backups-with-aws-cross-account-vaults">Offsite Backups with AWS Cross-Account Vaults</a></li>
+          </ul>
+        </li>
+        <li><a href="#encryption-in-backups">Encryption in Backups</a>
+          <ul>
+            <li><a href="#aws-backup-independant-encryption">AWS Backup Independant Encryption</a></li>
+            <li><a href="#resource-based-backup-encryption">Resource Based Backup Encryption</a></li>
+          </ul>
+        </li>
+        <li><a href="#restore-testing">Restore Testing</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <figure><img src="/blog/img/2023-02-13_backups02_header.jpeg"><figcaption>
+			<h4>Mount Kaukau</h4>
+		</figcaption>
 </figure>
 
 <blockquote>
 <p>Continuing from the previous article on <a href="/blog/2023-01-18_aws-backup-intro/">introduction to AWS
-Backup</a></p></blockquote>
+Backup</a></p>
+</blockquote>
 <h2 id="offsite-backups">Offsite Backups</h2>
 <p>Let&rsquo;s talk theory for a bit.</p>
 <p>Data protection in a given solution depends on how thoughtful the backup
@@ -247,7 +306,8 @@ cross-account backups needs to be supplemented with a fallback deployment for
 it to be considered a Disaster Recovery strategy. This
 can be a pilot light deployment in the secondary region, refreshed with each
 recovery point, or a passive (yet ready to be hydrated) database restored from the
-latest recovery point.</p></blockquote>
+latest recovery point.</p>
+</blockquote>
 <h2 id="encryption-in-backups">Encryption in Backups</h2>
 <p>As mentioned above, AWS Backup Vaults are encrypted with AWS KMS keys. The AWS
 managed <code>aws/backup</code> key will be useful for simple use cases, however for
@@ -292,8 +352,9 @@ that performs the copy operation.</p>
 DynamoDB table in the source account.</p>
 <blockquote>
 <p><code>yyyyyyyyyyyy</code> - source account number,
-<code>xxxxxxxxxxxx</code> - destination account number</p></blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<code>xxxxxxxxxxxx</code> - destination account number</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;Version&#34;</span>: <span style="color:#a6e3a1">&#34;2012-10-17&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="color:#cba6f7">&#34;Statement&#34;</span>: [
 </span></span><span style="display:flex;"><span>    {
@@ -364,45 +425,57 @@ technical implementation. APIs provided by Backup allow for low-intervention
 restore testing to be added into the mix for a complete backup/restore
 strategy.</p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2023-01-18_aws-backup-intro/">&lt; AWS Backup: Introduction</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2023-02-20_aws-backup-implementing-a-simple-cross-account-backup-strategy/">AWS Backup: Implementing a Simple Cross-Account Backup Strategy &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
+      
+      
+      <aside class="post-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related articles</h2>
+        <ul>
+          
+          <li>
+            <a href="/blog/2023-01-18_aws-backup-intro/">AWS Backup: Introduction</a>
+            
+            <p>How AWS Backup is designed</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2022-11-25_mlops-for-non-ml-engineers-03/">MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev</a>
+            
+            <p>An introduction to ML practices from a Software Engineering perspective</p>
+            
+          </li>
+          
+          <li>
+            <a href="/blog/2022-11-22_mlops-for-non-ml-engineers-02/">MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev</a>
+            
+            <p>An introduction to ML practices from a Software Engineering perspective</p>
+            
+          </li>
+          
+        </ul>
+      </aside>
+      
+    </div>
 
-        
 
-<div class="releated-content">
-  <h3>Related Posts</h3>
-  <ul>
-    
-    <li><a href="/blog/2023-01-18_aws-backup-intro/">AWS Backup: Introduction</a></li>
-    
-    <li><a href="/blog/2022-11-25_mlops-for-non-ml-engineers-03/">MLOps for Non-ML Engineers 03 - More Differences Between ML and SW Dev</a></li>
-    
-    <li><a href="/blog/2022-11-22_mlops-for-non-ml-engineers-02/">MLOps for Non-ML Engineers 02 - Differences Between ML and SW Dev</a></li>
-    
-  </ul>
-</div>
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2023-01-18_aws-backup-intro/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">AWS Backup: Introduction</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2023-02-20_aws-backup-implementing-a-simple-cross-account-backup-strategy/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">AWS Backup: Implementing a Simple Cross-Account Backup Strategy</span>
+      </a>
+      
+    </nav>
 
-
-        
-        
-        
-        
-        
-
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -417,16 +490,11 @@ strategy.</p>
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -442,7 +510,6 @@ strategy.</p>
 </script>
 
   
-
 </body>
 
 </html>

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.151.0">
+  <meta name="generator" content="Hugo 0.165.0">
 
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="" />
+  <meta name="author" content="Chamila" />
   <meta property="og:url" content="https://chamila.dev/blog/2014-10-10_thrift-communication-in-apache-stratos/" />
   <link rel="canonical" href="https://chamila.dev/blog/2014-10-10_thrift-communication-in-apache-stratos/" /><script type="application/ld+json">
   {
@@ -21,11 +21,11 @@
       "headline" : "Thrift Communication in Apache Stratos",
       "description" : "\u003cp\u003eIn Apache Stratos, data publishing over Thrift is done via streaming. It uses WSO2 Carbon’s Data Bridge to serialize data in to a stream and publish to a given IP address and a Port. The use of DataBridge is explained \u003ca href=\u0022http:\/\/wso2.com\/library\/articles\/2012\/07\/creating-custom-agents-publish-events-bamcep\/\u0022\u003ehere\u003c\/a\u003e.\u003c\/p\u003e\n\u003ch3 id=\u0022stream-definition\u0022\u003eStream Definition\u003c\/h3\u003e\n\u003cp\u003eIn order to publish data as a stream, the definition of the particular stream should be defined first. This is achieved using the \u003cstrong\u003eorg.wso2.carbon.databridge.commons.StreamDefinition\u003c\/strong\u003e class. The list of attributes that will be written to the stream is defined using a StreamDefinition object to be assigned to a particular DataPublisher.\u003c\/p\u003e",
       "inLanguage" : "en-US",
-      "author" : "",
-      "creator" : "",
-      "publisher": "",
-      "accountablePerson" : "",
-      "copyrightHolder" : "",
+      "author" : "Chamila",
+      "creator" : "Chamila",
+      "publisher": "Chamila",
+      "accountablePerson" : "Chamila",
+      "copyrightHolder" : "Chamila",
       "copyrightYear" : "2014",
       "datePublished": "2014-10-10 00:00:00 \u002b0000 UTC",
       "dateModified" : "2014-10-10 00:00:00 \u002b0000 UTC",
@@ -44,6 +44,7 @@ In order to publish data as a stream, the definition of the particular stream sh
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
+  <link rel="stylesheet" href="/css/post.css">
   <link rel="stylesheet" href="/css/index.css">
   <link rel="stylesheet" href="/css/light.css">
   <link rel="stylesheet" href="/css/dark.css">
@@ -67,10 +68,31 @@ In order to publish data as a stream, the definition of the particular stream sh
 
 
 <body class="theme-light">
-  <article class="post " id="article">
-    <div class="row">
-      <div class="container col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div id="floating-menu-wrapper">
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-logo" href="/%20/" aria-label="Home">
+      
+      <span>chamila.dev</span>
+    </a>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/%20/">Home</a>
+      <a href="/%20/blog/">Blog</a>
+      <a href="/%20/about/">About</a>
+    </nav>
+
+    <div class="site-header-theme">
+      <div id="floating-menu-wrapper">
   <div id="floating-menu">
     <button id="switch-to-dark">
       <i class="fas fa-moon"></i>
@@ -81,73 +103,97 @@ In order to publish data as a stream, the definition of the particular stream sh
   </div>
 </div>
 
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <span class="breadcrumbs">
-      <a href="https://chamila.dev/">chamila.dev</a> >
-      <a href="https://chamila.dev//blog"> journal </a> >
-    </span>
-    <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
+    </div>
   </div>
 </header>
-<div class="row end-xs">
-   
-</div>
 
+  <header class="post-header">
+    <div class="post-header-content">
+      
+      <ul class="post-tags" aria-label="Article topics">
+        
+        <li><a href="/tags/apache-stratos/">Apache Stratos</a></li>
+        
+        <li><a href="/tags/thrift/">Thrift</a></li>
+        
+        <li><a href="/tags/cep/">Cep</a></li>
+        
+      </ul>
+      
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">Thrift Communication in Apache Stratos</h1>
-          
-          <div class="row post-desc">
-            <div class="pub-date col-xs-6">
-              
-              <time class="post-date" datetime=" 2014-10-10 00:00:00 UTC">
-                10 Oct 2014
-              </time>
-              
-            </div>
-            <div class="reading-time col-xs-6" title="approximate read time">
-              ~6 minutes
-            </div>
-            
-            
-            
-          </div>
-          
-          <div class="toc">
-            
-            <h4>Table of Contents:</h4>
-            <nav id="TableOfContents">
+      <h1 class="post-title">Thrift Communication in Apache Stratos</h1>
+
+      
+
+      <div class="post-meta">
+        <time datetime="2014-10-10">
+          10 October 2014
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>6 min read</span>
+        
+        
+        <span aria-hidden="true">·</span>
+        <span>Updated 19 October 2019</span>
+        
+        
+      </div>
+    </div>
+  </header>
+  <main class="post-shell">
+
+    
+    <details class="mobile-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
+        <nav id="TableOfContents">
   <ul>
     <li>
       <ul>
-        <li><a href="#stream-definition">Stream Definition</a></li>
-        <li><a href="#data">Data</a></li>
-        <li><a href="#health-statistics-publishing">Health Statistics Publishing</a></li>
-        <li><a href="#log-publishing">Log Publishing</a></li>
+        <li>
+          <ul>
+            <li><a href="#stream-definition">Stream Definition</a></li>
+            <li><a href="#data">Data</a></li>
+            <li><a href="#health-statistics-publishing">Health Statistics Publishing</a></li>
+            <li><a href="#log-publishing">Log Publishing</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
 </nav>
-            
-          </div>
-        </header>
-        <div class="post-content markdown-body">
-          <p>In Apache Stratos, data publishing over Thrift is done via streaming. It uses WSO2 Carbon’s Data Bridge to serialize data in to a stream and publish to a given IP address and a Port. The use of DataBridge is explained <a href="http://wso2.com/library/articles/2012/07/creating-custom-agents-publish-events-bamcep/">here</a>.</p>
+      </nav>
+    </details>
+    
+
+
+    <div class="post-layout">
+      
+      <aside class="post-toc" aria-label="Article navigation">
+        <p class="toc-heading">On this page</p>
+        <nav>
+          <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li>
+          <ul>
+            <li><a href="#stream-definition">Stream Definition</a></li>
+            <li><a href="#data">Data</a></li>
+            <li><a href="#health-statistics-publishing">Health Statistics Publishing</a></li>
+            <li><a href="#log-publishing">Log Publishing</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+        </nav>
+      </aside>
+      
+
+      <article class="post-content">
+        <p>In Apache Stratos, data publishing over Thrift is done via streaming. It uses WSO2 Carbon’s Data Bridge to serialize data in to a stream and publish to a given IP address and a Port. The use of DataBridge is explained <a href="http://wso2.com/library/articles/2012/07/creating-custom-agents-publish-events-bamcep/">here</a>.</p>
 <h3 id="stream-definition">Stream Definition</h3>
 <p>In order to publish data as a stream, the definition of the particular stream should be defined first. This is achieved using the <strong>org.wso2.carbon.databridge.commons.StreamDefinition</strong> class. The list of attributes that will be written to the stream is defined using a StreamDefinition object to be assigned to a particular DataPublisher.</p>
 <p>One notable aspect of the StreamDefinition class is the three separate attribute list for <strong>metaData</strong>, <strong>correlationData</strong> and <strong>payloadData</strong> in that order. This separation of the attributes is a logical divide which doesn’t have any significant meaning on the server side when it comes to WSO2 CEP and WSO2 BAM. It is available for the publisher to make sense of the various types of data that are being published and then later analyzed. This scenario in the WSO2 CEP context is explained <a href="http://stackoverflow.com/questions/26033755/what-is-meta-data-correlation-data-and-payload-data-in-wso2-cep">here</a>.</p>
@@ -216,32 +262,29 @@ In order to publish data as a stream, the definition of the particular stream sh
 <p>Written on October 10, 2014 by chamila de alwis.</p>
 <p>Originally published on <a href="https://medium.com/@chamilad/thrift-communication-in-apache-stratos-e9518f2dedb5">Medium</a></p>
 
-        </div>
-        <div class="prev-next row">
-  <div class="prev col-sm">
-    
-    <a href="https://chamila.dev/blog/2014-08-05_pppoe-on-virtualbox/">&lt; PPPOE on VirtualBox</a>
-    
-  </div>
-  <div class="next col-sm">
-    
-    <a href="https://chamila.dev/blog/2015-03-17_apache-stratos-cartridge-agent-instance-configuration-by-puppet-1/">Apache Stratos Cartridge Agent: Instance Configuration by Puppet 1 &gt;</a>
-    
-  </div>
-</div>
+      </article>
 
-        
-
-        
+      
+      
+    </div>
 
 
-        
-        
-        
-        
-        
+    <nav class="post-pagination" aria-label="Post navigation">
+      
+      <a class="pagination-link pagination-prev" href="/blog/2014-08-05_pppoe-on-virtualbox/">
+        <span class="pagination-label">← Previous article</span>
+        <span class="pagination-title">PPPOE on VirtualBox</span>
+      </a>
+      
+      
+      <a class="pagination-link pagination-next" href="/blog/2015-03-17_apache-stratos-cartridge-agent-instance-configuration-by-puppet-1/">
+        <span class="pagination-label">Next article →</span>
+        <span class="pagination-title">Apache Stratos Cartridge Agent: Instance Configuration by Puppet 1</span>
+      </a>
+      
+    </nav>
 
-        <div class="site-footer">
+    <div class="site-footer">
   <div class="sm-icons">
   <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
     <i class="fas fa-rss sm-icon"></i>
@@ -256,16 +299,11 @@ In order to publish data as a stream, the definition of the particular stream sh
 
   <span> All photos published on this site are copyrighted. </span>
   <div class="site-footer-item">
-    Modified
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">YinYang</a>
-    theme
+
   </div>
 </div>
 
-      </div>
-    </div>
-  </article>
-
+  </main>
   <script src="/js/highlight.pack.js"></script>
 <script src="/js/theme.js"></script>
 
@@ -281,7 +319,6 @@ In order to publish data as a stream, the definition of the particular stream sh
 </script>
 
   
-
 </body>
 
 </html>
