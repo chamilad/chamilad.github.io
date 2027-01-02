@@ -1,213 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.165.0">
-
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Chamila" />
-  <meta property="og:url" content="https://chamila.dev/talks/aws-finops/" />
-  <link rel="canonical" href="https://chamila.dev/talks/aws-finops/" /><script type="application/ld+json">
-  {
-      "@context" : "http://schema.org",
-      "@type" : "BlogPosting",
-      "mainEntityOfPage": {
-           "@type": "WebPage",
-           "@id": "https:\/\/chamila.dev\/"
-      },
-      "articleSection" : "talks",
-      "name" : "Hit the Ground \u0022Running\u0022 with FinOps in AWS",
-      "headline" : "Hit the Ground \u0022Running\u0022 with FinOps in AWS",
-      "description" : "How to establish baseline FinOps practices for AWS",
-      "inLanguage" : "en-US",
-      "author" : "Chamila",
-      "creator" : "Chamila",
-      "publisher": "Chamila",
-      "accountablePerson" : "Chamila",
-      "copyrightHolder" : "Chamila",
-      "copyrightYear" : "2024",
-      "datePublished": "2024-08-15 00:00:00 \u002b0000 UTC",
-      "dateModified" : "2024-08-15 00:00:00 \u002b0000 UTC",
-      "url" : "https:\/\/chamila.dev\/talks\/aws-finops\/",
-      "keywords" : [  ]
-  }
-</script>
-<title>Hit the Ground &#34;Running&#34; with FinOps in AWS - chamila.dev</title>
-  <meta property="og:title" content="Hit the Ground &#34;Running&#34; with FinOps in AWS - chamila.dev" />
-  <meta property="og:type" content="article" />
-  <meta name="description" content="How to establish baseline FinOps practices for AWS" />
-
-  <link rel="stylesheet" href="https://unpkg.com/flexboxgrid@6.3.1/dist/flexboxgrid.min.css" />
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
-  <link rel="stylesheet" href="/css/post.css">
-  <link rel="stylesheet" href="/css/index.css">
-  <link rel="stylesheet" href="/css/light.css">
-  <link rel="stylesheet" href="/css/dark.css">
-  <link href="/blog/index.xml" rel="alternate" type="application/rss+xml" title="chamila.dev">
-
-  <link href="/fa/css/all.css" rel="stylesheet">
-
-  
-  
-  
-  
-  <script>
-    
-
-    (function (undefined) { }).call('object' === typeof window && window || 'object' === typeof self && self || 'object' === typeof global && global || {});
-  </script>
-
-  
-
-</head>
-
-
-<body class="theme-light">
-  <header class="site-header">
-  <div class="site-header-inner">
-    <a class="site-logo" href="/%20/" aria-label="Home">
-      
-      <span>chamila.dev</span>
-    </a>
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="/%20/">Home</a>
-      <a href="/%20/blog/">Blog</a>
-      <a href="/%20/about/">About</a>
-    </nav>
-
-    <div class="site-header-theme">
-      <div id="floating-menu-wrapper">
-  <div id="floating-menu">
-    <button id="switch-to-dark">
-      <i class="fas fa-moon"></i>
-    </button>
-    <button id="switch-to-light" class="current-theme">
-      <i class="fas fa-sun"></i>
-    </button>
-  </div>
-</div>
-
-    </div>
-  </div>
-</header>
-
-  <header class="post-header">
-    <div class="post-header-content">
-      
-
-      <h1 class="post-title">Hit the Ground &#34;Running&#34; with FinOps in AWS</h1>
-
-      
-      <p class="post-description">How to establish baseline FinOps practices for AWS</p>
-      
-
-      <div class="post-meta">
-        <time datetime="2024-08-15">
-          15 August 2024
-        </time>
-        <span aria-hidden="true">·</span>
-        <span>0 min read</span>
-        
-        
-        
-      </div>
-    </div>
-  </header>
-  <main class="post-shell">
-
-    
-    <details class="mobile-toc">
-      <summary>On this page</summary>
-      <nav aria-label="Table of contents">
-        <nav id="TableOfContents"></nav>
-      </nav>
-    </details>
-    
-
-
-    <div class="post-layout">
-      
-      <aside class="post-toc" aria-label="Article navigation">
-        <p class="toc-heading">On this page</p>
-        <nav>
-          <nav id="TableOfContents"></nav>
-        </nav>
-      </aside>
-      
-
-      <article class="post-content">
-        
-      </article>
-
-      
-      
-    </div>
-
-
-    <nav class="post-pagination" aria-label="Post navigation">
-      
-      <a class="pagination-link pagination-prev" href="/talks/aws-backup-strategies/">
-        <span class="pagination-label">← Previous article</span>
-        <span class="pagination-title">3-2-1 on AWS with AWS Backup</span>
-      </a>
-      
-      
-      <a class="pagination-link pagination-next" href="/talks/aws-compliance/">
-        <span class="pagination-label">Next article →</span>
-        <span class="pagination-title">Reducing your AWS Compliance Workload</span>
-      </a>
-      
-    </nav>
-
-    <div class="site-footer">
-  <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
-  <span> All photos published on this site are copyrighted. </span>
-  <div class="site-footer-item">
-
-  </div>
-</div>
-
-  </main>
-  <script src="/js/highlight.pack.js"></script>
-<script src="/js/theme.js"></script>
-
-
-<script>
-  hljs.initHighlightingOnLoad();
-
-  var posts = document.getElementById('posts-list');
-  posts && quicklink({
-    el: posts,
-    priority: true,
-  });
-</script>
-
-  
-</body>
-
-</html>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=generator content="Hugo 0.174.0"><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=author content="Chamila"><meta property="og:url" content="https://chamila.dev/talks/aws-finops/"><link rel=canonical href=https://chamila.dev/talks/aws-finops/><script type=application/ld+json>{"@context":"http://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/chamila.dev\/"},"articleSection":"talks","name":"Hit the Ground Running with FinOps in AWS","headline":"Hit the Ground Running with FinOps in AWS","description":"How to establish baseline FinOps practices for AWS","inLanguage":"en-US","author":"Chamila","creator":"Chamila","publisher":"Chamila","accountablePerson":"Chamila","copyrightHolder":"Chamila","copyrightYear":"2024","datePublished":"2024-08-15 00:00:00 \u002b0000 UTC","dateModified":"2024-08-15 00:00:00 \u002b0000 UTC","url":"https:\/\/chamila.dev\/talks\/aws-finops\/","keywords":[]}</script><title>Hit the Ground Running with FinOps in AWS - chamila.dev</title><meta property="og:title" content="Hit the Ground Running with FinOps in AWS - chamila.dev"><meta property="og:type" content="article"><meta name=description content="How to establish baseline FinOps practices for AWS"><link rel=stylesheet href=https://unpkg.com/flexboxgrid@6.3.1/dist/flexboxgrid.min.css><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css><link rel=stylesheet href=/css/post.css><link rel=stylesheet href=/css/index.css><link rel=stylesheet href=/css/light.css><link rel=stylesheet href=/css/dark.css><link href=/blog/index.xml rel=alternate type=application/rss+xml title=chamila.dev><link href=/fa/css/all.css rel=stylesheet><script>(function(){}).call("object"==typeof window&&window||"object"==typeof self&&self||"object"==typeof global&&global||{})</script></head><body class=theme-light><header class=site-header><div class=site-header-inner><a class=site-logo href=/ aria-label=Home><img src=/img/logo.svg alt=Logo></a><div class=site-search><div class=pagefind-search-wrapper><link rel=stylesheet href=/pagefind/pagefind-ui.css><script src=/pagefind/pagefind-ui.js is:inline></script><div id=search></div><script>window.addEventListener("DOMContentLoaded",()=>{new PagefindUI({element:"#search",showEmptyFilters:!1});const e=document.querySelector(".pagefind-search-wrapper");document.addEventListener("mousedown",t=>{if(e.contains(t.target))return;const n=e.querySelector(".pagefind-ui__drawer");if(!n||n.classList.contains("pagefind-ui__hidden"))return;const s=e.querySelector(".pagefind-ui__search-clear");s&&s.click()})})</script></div></div><nav class=site-nav aria-label="Main navigation"><a href=/>Home</a>
+<a href=/blog/>Blog</a>
+<a href=/about/>About</a></nav><div class=site-header-theme><div id=floating-menu-wrapper><div id=floating-menu><button id=switch-to-dark>
+<i class="fas fa-moon"></i>
+</button>
+<button id=switch-to-light class=current-theme>
+<i class="fas fa-sun"></i></button></div></div></div></div></header><header class=post-header><div class=post-header-content><h1 class=post-title>Hit the Ground Running with FinOps in AWS</h1><p class=post-description>How to establish baseline FinOps practices for AWS</p><div class="post-meta talk-meta"><div class="talk-detail talk-event"><span class=talk-label>Event</span>
+<span class=talk-value>AWS Community Day Aotearoa 2024</span></div><div class="talk-detail talk-date"><span class=talk-label>Date</span>
+<time datetime=2024-08-15 class=talk-value>15 August 2024</time></div><div class="talk-detail talk-location"><span class=talk-label>Location</span>
+<span class=talk-value>Wellington, New Zealand</span></div></div></div></header><main class=post-shell><details class=mobile-toc><summary>On this page</summary><nav aria-label="Table of contents"><nav id=TableOfContents><ul><li><ul><li><a href=#slides>Slides</a></li><li><a href=#related-blog-posts>Related Blog Posts</a></li></ul></li></ul></nav></nav></details><div class=post-layout><aside class=post-toc aria-label="Article navigation"><p class=toc-heading>On this page</p><nav><nav id=TableOfContents><ul><li><ul><li><a href=#slides>Slides</a></li><li><a href=#related-blog-posts>Related Blog Posts</a></li></ul></li></ul></nav></nav></aside><article class=post-content><p>Managing Cloud Costs is a major part of a streamlined Cloud Adaption and Usage
+strategy for modern organisations. FinOps as a buzz word and as a useful
+framework has evolved to address this specific need.</p><p>But after the initial workshops, and conferences, what can you actually do to
+make sure you are in control of your Cloud costs (other than paying for a new
+tool to manage Cloud costs)?</p><p>This talk aims to provide a basic line of thinking approach coupled with everyday
+AWS services to build FinOps capabilities into AWS adaption in an organisation.
+It addresses the need for FinOps as a framework, and demonstrates the use of
+simple AWS services to build cost visibility and proactive management in the
+AWS organisation.</p><h2 id=slides>Slides</h2><iframe src=/talks/slides/aws-finops.pdf width=100% height=600px></iframe><p>You can also <a href=/talks/slides/aws-finops.pdf>view the slides in full screen</a>.</p><h2 id=related-blog-posts>Related Blog Posts</h2><ul><li><a href=/blog/aws-finops-basics/>Hit the ground Running with FinOps in AWS</a></li></ul></article></div><nav class=post-pagination aria-label="Post navigation"><a class="pagination-link pagination-prev" href=/talks/aws-backup-strategies/><span class=pagination-label>← Previous article</span>
+<span class=pagination-title>3-2-1 on AWS with AWS Backup</span>
+</a><a class="pagination-link pagination-next" href=/talks/aws-k8s-authentication-methods/><span class=pagination-label>Next article →</span>
+<span class=pagination-title>AWS Authentication Strategies for K8s Workloads</span></a></nav><div class=site-footer><div class=sm-icons><a href=https://chamila.dev//blog/index.xml target=_blank title=rss><i class="fas fa-rss sm-icon"></i>
+</a><a href=https://github.com/chamilad target=_blank title=github><i class="fab fa-github sm-icon"></i>
+</a><a href=https://fosstodon.org/@chamilad target=_blank title=fosstodon rel=me><i class="fab fa-mastodon sm-icon"></i></a></div><span>All photos published on this site are copyrighted.</span><div class=site-footer-item></div></div></main><script src=/js/highlight.pack.js></script><script src=/js/theme.js></script><script>hljs.initHighlightingOnLoad();var posts=document.getElementById("posts-list");posts&&quicklink({el:posts,priority:!0})</script></body></html>

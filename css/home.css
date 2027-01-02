@@ -330,6 +330,7 @@ body.theme-dark .side-nav-item.active span {
   padding: 0.75rem 1.05rem;
   border: 1px solid var(--landing-border);
   border-radius: 4px;
+  background: var(--landing-bg);
   color: var(--landing-muted);
   font-size: 0.85rem;
   text-decoration: none;
@@ -396,6 +397,7 @@ body.theme-dark .side-nav-item.active span {
   padding: 0.4rem 0.75rem;
   border: 1px solid var(--landing-border);
   border-radius: 30px;
+  background: color-mix(in srgb, var(--landing-text) 8%, var(--landing-bg));
   color: var(--landing-muted);
   font-size: 0.78rem;
   white-space: nowrap;
@@ -600,8 +602,8 @@ body.theme-dark .side-nav-item.active span {
 .nz-map-background {
   position: absolute;
   z-index: 0;
-  top: 0;
-  left: 42%;
+  top: 5%;
+  left: 60%;
   width: min(72vw, 900px);
   height: 650px;
 
@@ -645,9 +647,9 @@ body.theme-dark .side-nav-item.active span {
 
 /* Distant background contours */
 .sl-map-background {
-  top: 350px;
-  left: 40%;
-  width: 90%;
+  top: 2%;
+  left: 10%;
+  width: 100px;
   height: 200px;
 
   background-image: url("/img/lk-wireframe.svg");
@@ -718,6 +720,13 @@ body.theme-dark .side-nav-item.active span {
   transform: translate3d(var(--cloud-x, 0px), 0, 0);
 }
 
+.cloud-drift {
+  width: 100%;
+  height: 100%;
+  animation: cloud-drift var(--cloud-drift-duration, 28s) ease-in-out infinite;
+  animation-delay: var(--cloud-drift-delay, 0s);
+}
+
 .cloud-bob {
   width: 100%;
   height: 100%;
@@ -741,8 +750,22 @@ body.theme-dark .side-nav-item.active span {
   }
 }
 
+@keyframes cloud-drift {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(var(--cloud-drift, 36px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cloud-bob {
+
+  .cloud-bob,
+  .cloud-drift {
     animation: none;
   }
 }
@@ -893,7 +916,7 @@ body.theme-light .portrait-backdrop {
 
 .talk-details h3 {
   margin: 0 0 7px;
-  font-size: 19px;
+  font-size: 1.4rem;
   font-weight: 400;
 }
 
@@ -994,8 +1017,8 @@ body.theme-light .portrait-backdrop {
 
 .latest-post {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) 20px;
-  gap: 15px;
+  grid-template-columns: 85px minmax(0, 1fr) 25px;
+  gap: 25px;
   padding: 10px 0;
   border-bottom: 1px solid var(--landing-border);
   transition: padding 0.3s ease;
@@ -1007,10 +1030,13 @@ body.theme-light .portrait-backdrop {
 }
 
 .post-index {
+  display: flex;
+  flex-direction: column;
   padding-top: 5px;
   color: var(--landing-muted);
   font-size: 10px;
   opacity: 0.7;
+  gap: 5px;
 }
 
 .post-content {
@@ -1019,7 +1045,7 @@ body.theme-light .portrait-backdrop {
 
 .post-content h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 1.4rem;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -1045,7 +1071,7 @@ body.theme-light .portrait-backdrop {
 .post-content p {
   margin: 10px 0 0;
   color: var(--landing-muted);
-  font-size: 12px;
+  font-size: 10px;
   line-height: 1.7;
 }
 
@@ -1278,7 +1304,7 @@ body.theme-light .background-detail {
 
 .hero-meta p {
   /* max-width: 390px; */
-  margin: 0;
+  margin: 0 0 1rem;
   color: var(--landing-muted);
   font-size: 1em;
   line-height: 1.85;
@@ -1286,6 +1312,26 @@ body.theme-light .background-detail {
 
 .hero-meta p:last-child {
   margin-bottom: 0;
+}
+
+.landing-page .hero-meta a {
+  color: var(--landing-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--landing-subtle);
+  text-underline-offset: 0.18em;
+}
+
+/* Beat the site-wide link hover, which forces a red color and removes underlines. */
+.landing-page .hero-meta a:hover {
+  color: var(--landing-text) !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--landing-text);
+}
+
+.landing-page .hero-meta strong {
+  color: var(--landing-text);
+  font-weight: 600;
 }
 
 @media (max-width: 600px) {

@@ -1,42 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="Hugo 0.165.0">
-
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Chamila" />
-  <meta property="og:url" content="https://chamila.dev/blog/2024-01-16_deploying-rust-on-lambda/" />
-  <link rel="canonical" href="https://chamila.dev/blog/2024-01-16_deploying-rust-on-lambda/" /><script type="application/ld+json">
-  {
-      "@context" : "http://schema.org",
-      "@type" : "BlogPosting",
-      "mainEntityOfPage": {
-           "@type": "WebPage",
-           "@id": "https:\/\/chamila.dev\/"
-      },
-      "articleSection" : "blog",
-      "name" : "Deploying Rust on Lambda",
-      "headline" : "Deploying Rust on Lambda",
-      "description" : "\u003cfigure\u003e\u003cimg src=\u0022\/blog\/img\/2024-01-16_header.jpeg\u0022\u003e\u003cfigcaption\u003e\n\t\t\t\u003ch4\u003eDead (not a professional opinion) Pine tree on the coastal California\u003c\/h4\u003e\n\t\t\u003c\/figcaption\u003e\n\u003c\/figure\u003e\n\n\u003cp\u003eFollowing up from the \u003ca href=\u0022\/blog\/2024-01-15_getting-started-with-aws-rust-sdk\/\u0022\u003elast post\u003c\/a\u003e\nlet\u0026rsquo;s explore how to use Rust in Lambda functions.\u003c\/p\u003e\n\u003cp\u003eAWS has introduced a neat \u003ccode\u003ecargo\u003c\/code\u003e command to make life easier and focus on\nbuilding the business logic rather than get bogged down in deployment details.\nThis is the \u003ca href=\u0022https:\/\/www.cargo-lambda.info\/guide\/getting-started.html\u0022\u003e\u003ccode\u003ecargo lambda\u003c\/code\u003e\ncommand\u003c\/a\u003e. Installing\nthe command is pretty straightforward on a linux environment.\u003c\/p\u003e\n\u003cdiv class=\u0022highlight\u0022\u003e\u003cpre tabindex=\u00220\u0022 style=\u0022color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;\u0022\u003e\u003ccode class=\u0022language-bash\u0022 data-lang=\u0022bash\u0022\u003e\u003cspan style=\u0022display:flex;\u0022\u003e\u003cspan\u003epip3 install cargo-lambda\n\u003c\/span\u003e\u003c\/span\u003e\u003c\/code\u003e\u003c\/pre\u003e\u003c\/div\u003e\u003cp\u003eOne detail to note is that \u003ccode\u003ecargo lambda\u003c\/code\u003e command uses \u003ccode\u003ezig\u003c\/code\u003e toolchain to\nfacilitate cross compiling the Rust code. This is important because Rust in\nLambda runs on the OS only runtimes which run on \u003ca href=\u0022https:\/\/docs.aws.amazon.com\/lambda\/latest\/dg\/runtimes-provided.html\u0022\u003eAmazon Linux\nversions\u003c\/a\u003e.\nSo, unless you\u0026rsquo;re developing on a Linux workstation, chances are you\u0026rsquo;d probably\nbe cross compiling your code. \u003ccode\u003ezig\u003c\/code\u003e toolchain is used because it comes built in\nwith the \u003ccode\u003ecargo-zigbuild\u003c\/code\u003e crate. More information on cross-compiling and known\nissues can be found \u003ca href=\u0022https:\/\/www.cargo-lambda.info\/guide\/cross-compiling.html\u0022\u003eon the\ndocumentation\u003c\/a\u003e.\u003c\/p\u003e",
-      "inLanguage" : "en-US",
-      "author" : "Chamila",
-      "creator" : "Chamila",
-      "publisher": "Chamila",
-      "accountablePerson" : "Chamila",
-      "copyrightHolder" : "Chamila",
-      "copyrightYear" : "2024",
-      "datePublished": "2024-01-16 12:57:07 \u002b1300 NZDT",
-      "dateModified" : "2024-01-16 12:57:07 \u002b1300 NZDT",
-      "url" : "https:\/\/chamila.dev\/blog\/2024-01-16_deploying-rust-on-lambda\/",
-      "keywords" : [ "aws","rust","lambda","cargo", ]
-  }
-</script>
-<title>Deploying Rust on Lambda - chamila.dev</title>
-  <meta property="og:title" content="Deploying Rust on Lambda - chamila.dev" />
-  <meta property="og:type" content="article" />
-  <meta name="description" content="
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=generator content="Hugo 0.174.0"><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=author content="Chamila"><meta property="og:url" content="https://chamila.dev/blog/2024-01-16_deploying-rust-on-lambda/"><link rel=canonical href=https://chamila.dev/blog/2024-01-16_deploying-rust-on-lambda/><script type=application/ld+json>{"@context":"http://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/chamila.dev\/"},"articleSection":"blog","name":"Deploying Rust on Lambda","headline":"Deploying Rust on Lambda","description":"\u003cfigure\u003e\u003cimg src=\u0022\/blog\/img\/2024-01-16_header.jpeg\u0022\u003e\u003cfigcaption\u003e\n\t\t\t\u003ch4\u003eDead (not a professional opinion) Pine tree on the coastal California\u003c\/h4\u003e\n\t\t\u003c\/figcaption\u003e\n\u003c\/figure\u003e\n\n\u003cp\u003eFollowing up from the \u003ca href=\u0022\/blog\/2024-01-15_getting-started-with-aws-rust-sdk\/\u0022\u003elast post\u003c\/a\u003e\nlet\u0026rsquo;s explore how to use Rust in Lambda functions.\u003c\/p\u003e\n\u003cp\u003eAWS has introduced a neat \u003ccode\u003ecargo\u003c\/code\u003e command to make life easier and focus on\nbuilding the business logic rather than get bogged down in deployment details.\nThis is the \u003ca href=\u0022https:\/\/www.cargo-lambda.info\/guide\/getting-started.html\u0022\u003e\u003ccode\u003ecargo lambda\u003c\/code\u003e\ncommand\u003c\/a\u003e. Installing\nthe command is pretty straightforward on a linux environment.\u003c\/p\u003e\n\u003cdiv class=\u0022highlight\u0022\u003e\u003cpre tabindex=\u00220\u0022 style=\u0022color:#cdd6f4;background-color:#1e1e2e;tab-size:4;-webkit-text-size-adjust:none\u0022\u003e\u003ccode class=\u0022language-bash\u0022 data-lang=\u0022bash\u0022\u003e\u003cspan style=\u0022display:flex\u0022\u003e\u003cspan\u003epip3 install cargo-lambda\n\u003c\/span\u003e\u003c\/span\u003e\u003c\/code\u003e\u003c\/pre\u003e\u003c\/div\u003e\u003cp\u003eOne detail to note is that \u003ccode\u003ecargo lambda\u003c\/code\u003e command uses \u003ccode\u003ezig\u003c\/code\u003e toolchain to\nfacilitate cross compiling the Rust code. This is important because Rust in\nLambda runs on the OS only runtimes which run on \u003ca href=\u0022https:\/\/docs.aws.amazon.com\/lambda\/latest\/dg\/runtimes-provided.html\u0022\u003eAmazon Linux\nversions\u003c\/a\u003e.\nSo, unless you\u0026rsquo;re developing on a Linux workstation, chances are you\u0026rsquo;d probably\nbe cross compiling your code. \u003ccode\u003ezig\u003c\/code\u003e toolchain is used because it comes built in\nwith the \u003ccode\u003ecargo-zigbuild\u003c\/code\u003e crate. More information on cross-compiling and known\nissues can be found \u003ca href=\u0022https:\/\/www.cargo-lambda.info\/guide\/cross-compiling.html\u0022\u003eon the\ndocumentation\u003c\/a\u003e.\u003c\/p\u003e","inLanguage":"en-US","author":"Chamila","creator":"Chamila","publisher":"Chamila","accountablePerson":"Chamila","copyrightHolder":"Chamila","copyrightYear":"2024","datePublished":"2024-01-16 12:57:07 \u002b1300 \u002b1300","dateModified":"2024-01-16 12:57:07 \u002b1300 \u002b1300","url":"https:\/\/chamila.dev\/blog\/2024-01-16_deploying-rust-on-lambda\/","keywords":["aws","rust","lambda","cargo"]}</script><title>Deploying Rust on Lambda - chamila.dev</title><meta property="og:title" content="Deploying Rust on Lambda - chamila.dev"><meta property="og:type" content="article"><meta name=description content="
 			Dead (not a professional opinion) Pine tree on the coastal California
 		
 
@@ -57,230 +19,62 @@ So, unless you&rsquo;re developing on a Linux workstation, chances are you&rsquo
 be cross compiling your code. zig toolchain is used because it comes built in
 with the cargo-zigbuild crate. More information on cross-compiling and known
 issues can be found on the
-documentation." />
-
-  <link rel="stylesheet" href="https://unpkg.com/flexboxgrid@6.3.1/dist/flexboxgrid.min.css" />
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css" />
-  <link rel="stylesheet" href="/css/post.css">
-  <link rel="stylesheet" href="/css/index.css">
-  <link rel="stylesheet" href="/css/light.css">
-  <link rel="stylesheet" href="/css/dark.css">
-  <link href="/blog/index.xml" rel="alternate" type="application/rss+xml" title="chamila.dev">
-
-  <link href="/fa/css/all.css" rel="stylesheet">
-
-  
-  
-  
-  
-  <script>
-    
-
-    (function (undefined) { }).call('object' === typeof window && window || 'object' === typeof self && self || 'object' === typeof global && global || {});
-  </script>
-
-  
-
-</head>
-
-
-<body class="theme-light">
-  <header class="site-header">
-  <div class="site-header-inner">
-    <a class="site-logo" href="/%20/" aria-label="Home">
-      
-      <span>chamila.dev</span>
-    </a>
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="/%20/">Home</a>
-      <a href="/%20/blog/">Blog</a>
-      <a href="/%20/about/">About</a>
-    </nav>
-
-    <div class="site-header-theme">
-      <div id="floating-menu-wrapper">
-  <div id="floating-menu">
-    <button id="switch-to-dark">
-      <i class="fas fa-moon"></i>
-    </button>
-    <button id="switch-to-light" class="current-theme">
-      <i class="fas fa-sun"></i>
-    </button>
-  </div>
-</div>
-
-    </div>
-  </div>
-</header>
-
-  <header class="post-header">
-    <div class="post-header-content">
-      
-      <ul class="post-tags" aria-label="Article topics">
-        
-        <li><a href="/tags/aws/">aws</a></li>
-        
-        <li><a href="/tags/rust/">rust</a></li>
-        
-        <li><a href="/tags/lambda/">lambda</a></li>
-        
-        <li><a href="/tags/cargo/">cargo</a></li>
-        
-      </ul>
-      
-
-      <h1 class="post-title">Deploying Rust on Lambda</h1>
-
-      
-
-      <div class="post-meta">
-        <time datetime="2024-01-16">
-          16 January 2024
-        </time>
-        <span aria-hidden="true">·</span>
-        <span>7 min read</span>
-        
-        
-        
-      </div>
-    </div>
-  </header>
-  <main class="post-shell">
-
-    
-    <details class="mobile-toc">
-      <summary>On this page</summary>
-      <nav aria-label="Table of contents">
-        <nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#creating-a-lambda-function">Creating a Lambda Function</a></li>
-        <li><a href="#watch-and-invoke-commands">Watch and Invoke Commands</a></li>
-        <li><a href="#deploying-the-function">Deploying the Function</a></li>
-        <li><a href="#conclusion">Conclusion</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-      </nav>
-    </details>
-    
-
-
-    <div class="post-layout">
-      
-      <aside class="post-toc" aria-label="Article navigation">
-        <p class="toc-heading">On this page</p>
-        <nav>
-          <nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#creating-a-lambda-function">Creating a Lambda Function</a></li>
-        <li><a href="#watch-and-invoke-commands">Watch and Invoke Commands</a></li>
-        <li><a href="#deploying-the-function">Deploying the Function</a></li>
-        <li><a href="#conclusion">Conclusion</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-        </nav>
-      </aside>
-      
-
-      <article class="post-content">
-        <figure><img src="/blog/img/2024-01-16_header.jpeg"><figcaption>
-			<h4>Dead (not a professional opinion) Pine tree on the coastal California</h4>
-		</figcaption>
-</figure>
-
-<p>Following up from the <a href="/blog/2024-01-15_getting-started-with-aws-rust-sdk/">last post</a>
-let&rsquo;s explore how to use Rust in Lambda functions.</p>
-<p>AWS has introduced a neat <code>cargo</code> command to make life easier and focus on
+documentation."><link rel=stylesheet href=https://unpkg.com/flexboxgrid@6.3.1/dist/flexboxgrid.min.css><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/tomorrow.min.css><link rel=stylesheet href=/css/post.css><link rel=stylesheet href=/css/index.css><link rel=stylesheet href=/css/light.css><link rel=stylesheet href=/css/dark.css><link href=/blog/index.xml rel=alternate type=application/rss+xml title=chamila.dev><link href=/fa/css/all.css rel=stylesheet><script>(function(){}).call("object"==typeof window&&window||"object"==typeof self&&self||"object"==typeof global&&global||{})</script></head><body class=theme-light><header class=site-header><div class=site-header-inner><a class=site-logo href=/ aria-label=Home><img src=/img/logo.svg alt=Logo></a><div class=site-search><div class=pagefind-search-wrapper><link rel=stylesheet href=/pagefind/pagefind-ui.css><script src=/pagefind/pagefind-ui.js is:inline></script><div id=search></div><script>window.addEventListener("DOMContentLoaded",()=>{new PagefindUI({element:"#search",showEmptyFilters:!1});const e=document.querySelector(".pagefind-search-wrapper");document.addEventListener("mousedown",t=>{if(e.contains(t.target))return;const n=e.querySelector(".pagefind-ui__drawer");if(!n||n.classList.contains("pagefind-ui__hidden"))return;const s=e.querySelector(".pagefind-ui__search-clear");s&&s.click()})})</script></div></div><nav class=site-nav aria-label="Main navigation"><a href=/>Home</a>
+<a href=/blog/>Blog</a>
+<a href=/about/>About</a></nav><div class=site-header-theme><div id=floating-menu-wrapper><div id=floating-menu><button id=switch-to-dark>
+<i class="fas fa-moon"></i>
+</button>
+<button id=switch-to-light class=current-theme>
+<i class="fas fa-sun"></i></button></div></div></div></div></header><header class=post-header><div class=post-header-content><ul class=post-tags aria-label="Article topics"><li><a href=/tags/aws/>aws</a></li><li><a href=/tags/rust/>rust</a></li><li><a href=/tags/lambda/>lambda</a></li><li><a href=/tags/cargo/>cargo</a></li></ul><h1 class=post-title>Deploying Rust on Lambda</h1><div class=post-meta><time datetime=2024-01-16>16 January 2024
+</time><span aria-hidden=true>·</span>
+<span>7 min read</span></div></div></header><main class=post-shell><details class=mobile-toc><summary>On this page</summary><nav aria-label="Table of contents"><nav id=TableOfContents><ul><li><ul><li><a href=#prerequisites>Prerequisites</a></li><li><a href=#creating-a-lambda-function>Creating a Lambda Function</a></li><li><a href=#watch-and-invoke-commands>Watch and Invoke Commands</a></li><li><a href=#deploying-the-function>Deploying the Function</a></li><li><a href=#conclusion>Conclusion</a></li></ul></li></ul></nav></nav></details><div class=post-layout><aside class=post-toc aria-label="Article navigation"><p class=toc-heading>On this page</p><nav><nav id=TableOfContents><ul><li><ul><li><a href=#prerequisites>Prerequisites</a></li><li><a href=#creating-a-lambda-function>Creating a Lambda Function</a></li><li><a href=#watch-and-invoke-commands>Watch and Invoke Commands</a></li><li><a href=#deploying-the-function>Deploying the Function</a></li><li><a href=#conclusion>Conclusion</a></li></ul></li></ul></nav></nav></aside><article class=post-content><figure><img src=/blog/img/2024-01-16_header.jpeg><figcaption><h4>Dead (not a professional opinion) Pine tree on the coastal California</h4></figcaption></figure><p>Following up from the <a href=/blog/2024-01-15_getting-started-with-aws-rust-sdk/>last post</a>
+let&rsquo;s explore how to use Rust in Lambda functions.</p><p>AWS has introduced a neat <code>cargo</code> command to make life easier and focus on
 building the business logic rather than get bogged down in deployment details.
-This is the <a href="https://www.cargo-lambda.info/guide/getting-started.html"><code>cargo lambda</code>
+This is the <a href=https://www.cargo-lambda.info/guide/getting-started.html><code>cargo lambda</code>
 command</a>. Installing
-the command is pretty straightforward on a linux environment.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pip3 install cargo-lambda
+the command is pretty straightforward on a linux environment.</p><div class=highlight><pre tabindex=0 style=color:#cdd6f4;background-color:#1e1e2e;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>pip3 install cargo-lambda
 </span></span></code></pre></div><p>One detail to note is that <code>cargo lambda</code> command uses <code>zig</code> toolchain to
 facilitate cross compiling the Rust code. This is important because Rust in
-Lambda runs on the OS only runtimes which run on <a href="https://docs.aws.amazon.com/lambda/latest/dg/runtimes-provided.html">Amazon Linux
+Lambda runs on the OS only runtimes which run on <a href=https://docs.aws.amazon.com/lambda/latest/dg/runtimes-provided.html>Amazon Linux
 versions</a>.
 So, unless you&rsquo;re developing on a Linux workstation, chances are you&rsquo;d probably
 be cross compiling your code. <code>zig</code> toolchain is used because it comes built in
 with the <code>cargo-zigbuild</code> crate. More information on cross-compiling and known
-issues can be found <a href="https://www.cargo-lambda.info/guide/cross-compiling.html">on the
-documentation</a>.</p>
-<p>With that detail aside (and wondering why you should install <code>zig</code> for a Rust
+issues can be found <a href=https://www.cargo-lambda.info/guide/cross-compiling.html>on the
+documentation</a>.</p><p>With that detail aside (and wondering why you should install <code>zig</code> for a Rust
 project (which you don&rsquo;t have to manually do if you use <code>pip</code> to install the
-<code>cargo lambda</code> command)), let&rsquo;s dive into the code.</p>
-<h2 id="prerequisites">Prerequisites</h2>
-<ol>
-<li>Rust + basic knowledge on Rust</li>
-<li><code>cargo lambda</code> command</li>
-<li>AWS access</li>
-</ol>
-<h2 id="creating-a-lambda-function">Creating a Lambda Function</h2>
-<p>Like we use <code>cargo new</code> to create a new Rust project, <code>cargo lambda new</code>
-command can be used to create a new Rust Lambda project.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo lambda new lambda-hello-world
+<code>cargo lambda</code> command)), let&rsquo;s dive into the code.</p><h2 id=prerequisites>Prerequisites</h2><ol><li>Rust + basic knowledge on Rust</li><li><code>cargo lambda</code> command</li><li>AWS access</li></ol><h2 id=creating-a-lambda-function>Creating a Lambda Function</h2><p>Like we use <code>cargo new</code> to create a new Rust project, <code>cargo lambda new</code>
+command can be used to create a new Rust Lambda project.</p><div class=highlight><pre tabindex=0 style=color:#cdd6f4;background-color:#1e1e2e;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>cargo lambda new lambda-hello-world
 </span></span></code></pre></div><p>This requires a couple of questions that would then generate the boilerplate
 code needed for a bare minimum Lambda function. The first question is about how
 the function is triggered. If the function is triggered by an AWS service
 related event, the second question will be to select the service that will
-trigger the Lambda function.</p>
-<p><img src="/blog/img/2024-01-16_cargo_lambda_new.png" alt="cargo lambda new"></p>
-<p>For either type, the skeletal code that is generated consists of the following
-structure.</p>
-<ol>
-<li>async main function that enables tracing and invokes the function handler</li>
-<li>the function handler code that gets passed the incoming event</li>
-</ol>
-<p>This is similar to what the other supported languages (like with managed
+trigger the Lambda function.</p><p><img src=/blog/img/2024-01-16_cargo_lambda_new.png alt="cargo lambda new"></p><p>For either type, the skeletal code that is generated consists of the following
+structure.</p><ol><li>async main function that enables tracing and invokes the function handler</li><li>the function handler code that gets passed the incoming event</li></ol><p>This is similar to what the other supported languages (like with managed
 runtimes such as Python) but without the main function entrypoint. Since Rust
 on Lambda runs on the OS only runtimes, the main function entrypoint is
-required.</p>
-<p>A detail of interest is the use of the <code>tracing_subscriber</code> which enables
+required.</p><p>A detail of interest is the use of the <code>tracing_subscriber</code> which enables
 outputting trace information from the code. Lambda function execution runtime
 gathers the output from <code>stdout</code> and <code>tracing_subscriber</code> to CloudWatch logs.
 Furthermore, <code>tracing_subscriber</code>&rsquo;s <code>instrument</code> feature can be used to inject
-the request ID for each log line generated this way to make debugging easier.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#[tokio::main]</span>
-</span></span><span style="display:flex;"><span><span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">main</span>() -&gt; <span style="color:#89dceb">Result</span><span style="color:#89dceb;font-weight:bold">&lt;</span>(), Error<span style="color:#89dceb;font-weight:bold">&gt;</span> {
-</span></span><span style="display:flex;"><span>    tracing_subscriber::fmt()
-</span></span><span style="display:flex;"><span>        .with_max_level(tracing::Level::<span style="color:#f9e2af">INFO</span>)
-</span></span><span style="display:flex;"><span>        <span style="color:#6c7086;font-style:italic">// disable printing the name of the module in every log line.
-</span></span></span><span style="display:flex;"><span>        .with_target(<span style="color:#fab387">false</span>)
-</span></span><span style="display:flex;"><span>        <span style="color:#6c7086;font-style:italic">// disabling time is handy because CloudWatch will add the ingestion time.
-</span></span></span><span style="display:flex;"><span>        .without_time()
-</span></span><span style="display:flex;"><span>        .init();
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    run(service_fn(function_handler)).<span style="color:#cba6f7">await</span>
-</span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>More information on the Lambda function logging for Rust can be found <a href="https://docs.aws.amazon.com/lambda/latest/dg/rust-logging.html">in the
-documentation</a>.</p>
-<p>For HTTP requests, the type of the struct passed to the function handler
+the request ID for each log line generated this way to make debugging easier.</p><div class=highlight><pre tabindex=0 style=color:#cdd6f4;background-color:#1e1e2e;tab-size:4;-webkit-text-size-adjust:none><code class=language-rust data-lang=rust><span style=display:flex><span><span style=color:#f5c2e7;font-style:italic>#[tokio::main]</span>
+</span></span><span style=display:flex><span><span style=color:#cba6f7>async</span> <span style=color:#cba6f7>fn</span> <span style=color:#89b4fa>main</span>() -&gt; <span style=color:#f38ba8;font-style:italic>Result</span><span style=color:#89dceb;font-weight:700>&lt;</span>(), Error<span style=color:#89dceb;font-weight:700>&gt;</span> {
+</span></span><span style=display:flex><span>    tracing_subscriber::fmt()
+</span></span><span style=display:flex><span>        .with_max_level(tracing::Level::INFO)
+</span></span><span style=display:flex><span>        <span style=color:#9399b2;font-style:italic>// disable printing the name of the module in every log line.
+</span></span></span><span style=display:flex><span>        .with_target(<span style=color:#cba6f7>false</span>)
+</span></span><span style=display:flex><span>        <span style=color:#9399b2;font-style:italic>// disabling time is handy because CloudWatch will add the ingestion time.
+</span></span></span><span style=display:flex><span>        .without_time()
+</span></span><span style=display:flex><span>        .init();
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    run(service_fn(function_handler)).<span style=color:#cba6f7>await</span>
+</span></span><span style=display:flex><span>}
+</span></span></code></pre></div><p>More information on the Lambda function logging for Rust can be found <a href=https://docs.aws.amazon.com/lambda/latest/dg/rust-logging.html>in the
+documentation</a>.</p><p>For HTTP requests, the type of the struct passed to the function handler
 function is <code>lambda_http::Request</code>. The crate <code>lambda_http</code> provides the type
 definitions for the HTTP functions. You&rsquo;ll notice that this is already in
 <code>Cargo.toml</code> along with <code>lambda_runtime</code>. This is what is made convenient by
-the <code>cargo lambda</code> command, and it is just getting started.</p>
-<p>For Event trigger based functions, the type definitions are provided by
+the <code>cargo lambda</code> command, and it is just getting started.</p><p>For Event trigger based functions, the type definitions are provided by
 <code>aws_lambda_events</code> crate (with somewhat inconsistent naming convention as I
 noticed). This dependency is added if the type of the function is selected to
 be an Event trigger (answered with <code>n</code> for the first question during <code>cargo lambda new</code> command). Unlike the code generated for an HTTP triggered function,
@@ -290,180 +84,88 @@ function that is triggered by S3 Events, the type of the parameter is
 <code>aws_lambda_events::events::s3::S3Event</code>. Note that <code>cargo lambda new</code> adds the
 <code>aws_lambda_events</code> dependency with the specific service feature only. So if
 your Lambda function code deals with multiple services and needs to use those
-type definitions, you&rsquo;ll have to manually add <a href="https://docs.rs/crate/aws_lambda_events/latest/features">the features for the additional
+type definitions, you&rsquo;ll have to manually add <a href=https://docs.rs/crate/aws_lambda_events/latest/features>the features for the additional
 services</a> through
-<code>cargo add</code> command.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">function_handler</span>(event: <span style="color:#f9e2af">LambdaEvent</span><span style="color:#89dceb;font-weight:bold">&lt;</span>S3Event<span style="color:#89dceb;font-weight:bold">&gt;</span>) -&gt; <span style="color:#89dceb">Result</span><span style="color:#89dceb;font-weight:bold">&lt;</span>(), Error<span style="color:#89dceb;font-weight:bold">&gt;</span> {
-</span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">// Extract some useful information from the request
-</span></span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#89dceb">Ok</span>(())
-</span></span><span style="display:flex;"><span>}
+<code>cargo add</code> command.</p><div class=highlight><pre tabindex=0 style=color:#cdd6f4;background-color:#1e1e2e;tab-size:4;-webkit-text-size-adjust:none><code class=language-rust data-lang=rust><span style=display:flex><span><span style=color:#cba6f7>async</span> <span style=color:#cba6f7>fn</span> <span style=color:#89b4fa>function_handler</span>(event: <span style=color:#f9e2af>LambdaEvent</span><span style=color:#89dceb;font-weight:700>&lt;</span>S3Event<span style=color:#89dceb;font-weight:700>&gt;</span>) -&gt; <span style=color:#f38ba8;font-style:italic>Result</span><span style=color:#89dceb;font-weight:700>&lt;</span>(), Error<span style=color:#89dceb;font-weight:700>&gt;</span> {
+</span></span><span style=display:flex><span>    <span style=color:#9399b2;font-style:italic>// Extract some useful information from the request
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#f38ba8;font-style:italic>Ok</span>(())
+</span></span><span style=display:flex><span>}
 </span></span></code></pre></div><p>Each Event type&rsquo;s
-<a href="https://docs.rs/aws_lambda_events/latest/aws_lambda_events/event/s3/struct.S3Event.html">documentation</a>
-can help on understading the fields available after deserialisation.</p>
-<h2 id="watch-and-invoke-commands">Watch and Invoke Commands</h2>
-<p>The true beauty of <code>cargo lambda</code> starts after the code generation part. <code>cargo lambda watch</code> and <code>cargo lambda invoke</code> commands help iteratively develop and
+<a href=https://docs.rs/aws_lambda_events/latest/aws_lambda_events/event/s3/struct.S3Event.html>documentation</a>
+can help on understading the fields available after deserialisation.</p><h2 id=watch-and-invoke-commands>Watch and Invoke Commands</h2><p>The true beauty of <code>cargo lambda</code> starts after the code generation part. <code>cargo lambda watch</code> and <code>cargo lambda invoke</code> commands help iteratively develop and
 test the Lambda function code with minimal round trip time for a test cycle.
 While at a certain point, the function will have to be uploaded and run on
 actual AWS environment (or if you have something like <code>localstack</code>, there),
 initial development rounds can benefit a lot from a hot reload <code>npm start</code> like
-process.</p>
-<p><code>cargo lambda watch</code> keeps watching the source code files and recompiles and
+process.</p><p><code>cargo lambda watch</code> keeps watching the source code files and recompiles and
 runs the function code. For HTTP triggered functions this makes the function
 available on <code>http://localhost:9000</code>. For Event triggered lambda functions, the
-command <code>cargo lambda invoke</code> can be used. This can use <a href="https://github.com/awslabs/aws-lambda-rust-runtime/tree/main/lambda-events">the sample request
+command <code>cargo lambda invoke</code> can be used. This can use <a href=https://github.com/awslabs/aws-lambda-rust-runtime/tree/main/lambda-events>the sample request
 repository</a>
 that contains sample JSON requests for most of the services supported by Lambda
 functions as triggeres. For an example, for a Lambda function that is triggered
-by an S3 Event, the following command can be used to test function trigger.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cargo lambda invoke --data-example s3-event
+by an S3 Event, the following command can be used to test function trigger.</p><div class=highlight><pre tabindex=0 style=color:#cdd6f4;background-color:#1e1e2e;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>cargo lambda invoke --data-example s3-event
 </span></span></code></pre></div><p>The flag <code>--data-example</code> refers to the file name without the prefix <code>example-</code>
-in <a href="https://github.com/awslabs/aws-lambda-rust-runtime/blob/main/lambda-events/src/fixtures/example-s3-event.json">the <code>lambda-events</code> directory in the <code>aws-lambda-rust-runtime</code>
-repository</a>.</p>
-<p>If this sample request needs to be customised, it can be downloaded,
-customised, and used with the <a href="https://www.cargo-lambda.info/commands/invoke.html#file-data"><code>--data-file</code>
-flag</a>.</p>
-<h2 id="deploying-the-function">Deploying the Function</h2>
-<p>After a few rounds of iterative development you&rsquo;d finally want to deploy the
-function to an actual AWS account. For this the easiest way is to use <code>cargo lambda build</code> and <code>cargo lambda deploy</code> commands together.</p>
-<p><code>cargo lambda build</code> compiles (or cross-compiles if you&rsquo;re in a non Linux
+in <a href=https://github.com/awslabs/aws-lambda-rust-runtime/blob/main/lambda-events/src/fixtures/example-s3-event.json>the <code>lambda-events</code> directory in the <code>aws-lambda-rust-runtime</code>
+repository</a>.</p><p>If this sample request needs to be customised, it can be downloaded,
+customised, and used with the <a href=https://www.cargo-lambda.info/commands/invoke.html#file-data><code>--data-file</code>
+flag</a>.</p><h2 id=deploying-the-function>Deploying the Function</h2><p>After a few rounds of iterative development you&rsquo;d finally want to deploy the
+function to an actual AWS account. For this the easiest way is to use <code>cargo lambda build</code> and <code>cargo lambda deploy</code> commands together.</p><p><code>cargo lambda build</code> compiles (or cross-compiles if you&rsquo;re in a non Linux
 environment) the function code and builds the bootstrap binary file. It can be
 used to build an optimised binary with minimal file size and optimised for the
 Lambda runtime by using the <code>--release</code> flag. Additionally, it can also
 cross-compile for target architecture <code>arm64</code>, the result of which can be run on
 Lambda Graviton2 processors, enabling more price performance on top of what you
-would already get by using Rust (instead of the obvious underdog, Java).</p>
-<p><code>cargo lambda invoke</code> is used to create/update the function with the code built
+would already get by using Rust (instead of the obvious underdog, Java).</p><p><code>cargo lambda invoke</code> is used to create/update the function with the code built
 by the above <code>build</code> command. Something to note about this command is the use
 of appropriate AWS credentials. When deploying as a new function, <code>cargo lambda</code>
 will create the IAM role to be used as the function execution role. If your
 credentials cannot do this for some reason (lack of permissions or MFA), the
 <code>invoke</code> command will fail to deploy the function. If your credentials have the
-necessary permissions but still fail at the above command, check that</p>
-<ol>
-<li>the credentials are not generated at AWS IAM Identity Center
+necessary permissions but still fail at the above command, check that</p><ol><li>the credentials are not generated at AWS IAM Identity Center
 (previously known as AWS SSO - which was a <em><strong>perfectly suitable name</strong></em>).
-Rust SDK does not still support credentials generated by AWS SSO.</li>
-<li>credentials aren&rsquo;t temporary ones generated by STS without an MFA. STS
-credentials generated without an MFA cannot perform IAM API operations.</li>
-</ol>
-<p>Also note that the <code>invoke</code> command does not create the peripheral
+Rust SDK does not still support credentials generated by AWS SSO.</li><li>credentials aren&rsquo;t temporary ones generated by STS without an MFA. STS
+credentials generated without an MFA cannot perform IAM API operations.</li></ol><p>Also note that the <code>invoke</code> command does not create the peripheral
 configuration such as the actual trigger for the function. Those details still
-have to be created, either manually or by the IaC run you&rsquo;ll probably execute.</p>
-<p>With the <code>tracing_subscriber</code> modified to output structured JSON logging, and
+have to be created, either manually or by the IaC run you&rsquo;ll probably execute.</p><p>With the <code>tracing_subscriber</code> modified to output structured JSON logging, and
 with a trace log added with <code>info</code> level, the following line can be seen in
 CloudWatch logs when the trigger is appropriately configured and the function
-executed.</p>
-<div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#6c7086;font-style:italic">#[tokio::main]</span>
-</span></span><span style="display:flex;"><span><span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">main</span>() -&gt; <span style="color:#89dceb">Result</span><span style="color:#89dceb;font-weight:bold">&lt;</span>(), Error<span style="color:#89dceb;font-weight:bold">&gt;</span> {
-</span></span><span style="display:flex;"><span>    tracing_subscriber::fmt()
-</span></span><span style="display:flex;"><span>        <span style="color:#6c7086;font-style:italic">// setting structured JSON output
-</span></span></span><span style="display:flex;"><span>        .json()
-</span></span><span style="display:flex;"><span>        .with_max_level(tracing::Level::<span style="color:#f9e2af">INFO</span>)
-</span></span><span style="display:flex;"><span>        <span style="color:#6c7086;font-style:italic">// disable printing the name of the module in every log line.
-</span></span></span><span style="display:flex;"><span>        .with_target(<span style="color:#fab387">false</span>)
-</span></span><span style="display:flex;"><span>        <span style="color:#6c7086;font-style:italic">// disabling time is handy because CloudWatch will add the ingestion time.
-</span></span></span><span style="display:flex;"><span>        .without_time()
-</span></span><span style="display:flex;"><span>        .init();
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    run(service_fn(function_handler)).<span style="color:#cba6f7">await</span>
-</span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#cdd6f4;background-color:#1e1e2e;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#cba6f7">async</span> <span style="color:#cba6f7">fn</span> <span style="color:#89b4fa">function_handler</span>(event: <span style="color:#f9e2af">LambdaEvent</span><span style="color:#89dceb;font-weight:bold">&lt;</span>S3Event<span style="color:#89dceb;font-weight:bold">&gt;</span>) -&gt; <span style="color:#89dceb">Result</span><span style="color:#89dceb;font-weight:bold">&lt;</span>(), Error<span style="color:#89dceb;font-weight:bold">&gt;</span> {
-</span></span><span style="display:flex;"><span>    <span style="color:#6c7086;font-style:italic">// Extract some useful information from the request
-</span></span></span><span style="display:flex;"><span>    tracing::<span style="color:#89b4fa">info!</span>(<span style="color:#a6e3a1">&#34;s3 event received: [principal] {}&#34;</span>, event.payload.records[<span style="color:#fab387">0</span>].principal_id.principal_id.as_ref().unwrap());
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#89dceb">Ok</span>(())
-</span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p><img src="/blog/img/2024-01-16_cloudwatch_logs.png" alt="CloudWatch logs for the function
-execution"></p>
-<p>More configuration options for the function such as the environment variables
-and resources can be configured either through the command flags or <a href="https://www.cargo-lambda.info/commands/deploy.html#deploy-configuration-in-cargo-s-metadata">entries in
+executed.</p><div class=highlight><pre tabindex=0 style=color:#cdd6f4;background-color:#1e1e2e;tab-size:4;-webkit-text-size-adjust:none><code class=language-rust data-lang=rust><span style=display:flex><span><span style=color:#f5c2e7;font-style:italic>#[tokio::main]</span>
+</span></span><span style=display:flex><span><span style=color:#cba6f7>async</span> <span style=color:#cba6f7>fn</span> <span style=color:#89b4fa>main</span>() -&gt; <span style=color:#f38ba8;font-style:italic>Result</span><span style=color:#89dceb;font-weight:700>&lt;</span>(), Error<span style=color:#89dceb;font-weight:700>&gt;</span> {
+</span></span><span style=display:flex><span>    tracing_subscriber::fmt()
+</span></span><span style=display:flex><span>        <span style=color:#9399b2;font-style:italic>// setting structured JSON output
+</span></span></span><span style=display:flex><span>        .json()
+</span></span><span style=display:flex><span>        .with_max_level(tracing::Level::INFO)
+</span></span><span style=display:flex><span>        <span style=color:#9399b2;font-style:italic>// disable printing the name of the module in every log line.
+</span></span></span><span style=display:flex><span>        .with_target(<span style=color:#cba6f7>false</span>)
+</span></span><span style=display:flex><span>        <span style=color:#9399b2;font-style:italic>// disabling time is handy because CloudWatch will add the ingestion time.
+</span></span></span><span style=display:flex><span>        .without_time()
+</span></span><span style=display:flex><span>        .init();
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    run(service_fn(function_handler)).<span style=color:#cba6f7>await</span>
+</span></span><span style=display:flex><span>}
+</span></span></code></pre></div><div class=highlight><pre tabindex=0 style=color:#cdd6f4;background-color:#1e1e2e;tab-size:4;-webkit-text-size-adjust:none><code class=language-rust data-lang=rust><span style=display:flex><span><span style=color:#cba6f7>async</span> <span style=color:#cba6f7>fn</span> <span style=color:#89b4fa>function_handler</span>(event: <span style=color:#f9e2af>LambdaEvent</span><span style=color:#89dceb;font-weight:700>&lt;</span>S3Event<span style=color:#89dceb;font-weight:700>&gt;</span>) -&gt; <span style=color:#f38ba8;font-style:italic>Result</span><span style=color:#89dceb;font-weight:700>&lt;</span>(), Error<span style=color:#89dceb;font-weight:700>&gt;</span> {
+</span></span><span style=display:flex><span>    <span style=color:#9399b2;font-style:italic>// Extract some useful information from the request
+</span></span></span><span style=display:flex><span>    tracing::<span style=color:#89b4fa>info!</span>(<span style=color:#a6e3a1>&#34;s3 event received: [principal] {}&#34;</span>, event.payload.records[<span style=color:#fab387>0</span>].principal_id.principal_id.as_ref().unwrap());
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#f38ba8;font-style:italic>Ok</span>(())
+</span></span><span style=display:flex><span>}
+</span></span></code></pre></div><p><img src=/blog/img/2024-01-16_cloudwatch_logs.png alt="CloudWatch logs for the function
+execution"></p><p>More configuration options for the function such as the environment variables
+and resources can be configured either through the command flags or <a href=https://www.cargo-lambda.info/commands/deploy.html#deploy-configuration-in-cargo-s-metadata>entries in
 the <code>Cargo.toml</code> file under the section
-<code>package.metadata.lambda.deploy</code></a>.</p>
-<p>With the configuration in <code>Cargo.toml</code>, and with additional support from <a href="https://github.com/cargo-lambda/cargo-lambda-cdk">the
+<code>package.metadata.lambda.deploy</code></a>.</p><p>With the configuration in <code>Cargo.toml</code>, and with additional support from <a href=https://github.com/cargo-lambda/cargo-lambda-cdk>the
 AWS construct for Rust for
 Lambda</a>, CDK can be used to
-deploy and manage the state for the Lambda function.</p>
-<h2 id="conclusion">Conclusion</h2>
-<p>There are a lot of discussions around the runtime efficiency of Rust compared
+deploy and manage the state for the Lambda function.</p><h2 id=conclusion>Conclusion</h2><p>There are a lot of discussions around the runtime efficiency of Rust compared
 to managed runtimes or other contendors when running Lambda functions. Whatever
 the reasons, the toolkit provided by AWS provides a comfortable bridge for
-getting started with Rust for Lambda functions.</p>
-<p>The same toolkit can also be used to develop <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.html">Lambda function
+getting started with Rust for Lambda functions.</p><p>The same toolkit can also be used to develop <a href=https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.html>Lambda function
 extensions</a>
-, although this is out of scope for this post for now.</p>
-
-      </article>
-
-      
-      
-      <aside class="post-related" aria-labelledby="related-heading">
-        <h2 id="related-heading">Related articles</h2>
-        <ul>
-          
-          <li>
-            <a href="/blog/2024-01-15_getting-started-with-aws-rust-sdk/">Getting Started with AWS Rust SDK</a>
-            
-            <p>How to use the new Rust SDK for AWS</p>
-            
-          </li>
-          
-        </ul>
-      </aside>
-      
-    </div>
-
-
-    <nav class="post-pagination" aria-label="Post navigation">
-      
-      <a class="pagination-link pagination-prev" href="/blog/2024-01-15_getting-started-with-aws-rust-sdk/">
-        <span class="pagination-label">← Previous article</span>
-        <span class="pagination-title">Getting Started with AWS Rust SDK</span>
-      </a>
-      
-      
-      <a class="pagination-link pagination-next" href="/blog/2024-01-18_setting-yubikey-mfa-for-aws-cli-temporary-credentials/">
-        <span class="pagination-label">Next article →</span>
-        <span class="pagination-title">Setting Yubikey MFA for AWS CLI temporary credentials</span>
-      </a>
-      
-    </nav>
-
-    <div class="site-footer">
-  <div class="sm-icons">
-  <a href="https://chamila.dev//blog/index.xml" target="_blank" title="rss">
-    <i class="fas fa-rss sm-icon"></i>
-  </a>
-  <a href="https://github.com/chamilad" target="_blank" title="github">
-    <i class="fab fa-github sm-icon"></i>
-  </a>
-  <a href="https://fosstodon.org/@chamilad" target="_blank" title="fosstodon" rel="me">
-    <i class="fab fa-mastodon sm-icon"></i>
-  </a>
-</div>
-
-  <span> All photos published on this site are copyrighted. </span>
-  <div class="site-footer-item">
-
-  </div>
-</div>
-
-  </main>
-  <script src="/js/highlight.pack.js"></script>
-<script src="/js/theme.js"></script>
-
-
-<script>
-  hljs.initHighlightingOnLoad();
-
-  var posts = document.getElementById('posts-list');
-  posts && quicklink({
-    el: posts,
-    priority: true,
-  });
-</script>
-
-  
-</body>
-
-</html>
+, although this is out of scope for this post for now.</p></article><aside class=post-related aria-labelledby=related-heading><h2 id=related-heading>Related articles</h2><ul><li><a href=/blog/2024-01-15_getting-started-with-aws-rust-sdk/>Getting Started with AWS Rust SDK</a><p>How to use the new Rust SDK for AWS</p></li></ul></aside></div><nav class=post-pagination aria-label="Post navigation"><a class="pagination-link pagination-prev" href=/blog/2024-01-15_getting-started-with-aws-rust-sdk/><span class=pagination-label>← Previous article</span>
+<span class=pagination-title>Getting Started with AWS Rust SDK</span>
+</a><a class="pagination-link pagination-next" href=/blog/2024-01-18_setting-yubikey-mfa-for-aws-cli-temporary-credentials/><span class=pagination-label>Next article →</span>
+<span class=pagination-title>Setting Yubikey MFA for AWS CLI temporary credentials</span></a></nav><div class=site-footer><div class=sm-icons><a href=https://chamila.dev//blog/index.xml target=_blank title=rss><i class="fas fa-rss sm-icon"></i>
+</a><a href=https://github.com/chamilad target=_blank title=github><i class="fab fa-github sm-icon"></i>
+</a><a href=https://fosstodon.org/@chamilad target=_blank title=fosstodon rel=me><i class="fab fa-mastodon sm-icon"></i></a></div><span>All photos published on this site are copyrighted.</span><div class=site-footer-item></div></div></main><script src=/js/highlight.pack.js></script><script src=/js/theme.js></script><script>hljs.initHighlightingOnLoad();var posts=document.getElementById("posts-list");posts&&quicklink({el:posts,priority:!0})</script></body></html>

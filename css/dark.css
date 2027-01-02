@@ -7,10 +7,12 @@
   --dark-link-hover: #e63946;
   --dark-captions: #abc2e3;
   /* --dark-background: #313543; */
-  --dark-background: #111318;
+  --dark-background: #090909;
   /* --dark-blockquote: #313543; */
   --dark-blockquote: #1b1e26;
   --dark-blockquote-text: #a4aab8;
+  --dark-inline-code-background: #1b1e26;
+  --dark-inline-code-border: #333;
   --dark-background-contrast: #20232c;
   --dark-post-background: #282c37;
   --dark-theme: #e63946;
@@ -28,6 +30,10 @@
 * Light theme container
 *
 */
+html:has(body.theme-dark) {
+  background: var(--dark-background);
+}
+
 .theme-dark {
   font-family: "Droid Sans", "Montserrat", "Arvo", "Helvetica Neue", Helvetica,
     "Nimbus Sans L", Arial, "Liberation Sans", "PingFang SC", "Hiragino Sans GB",
@@ -231,7 +237,7 @@
 */
 .theme-dark .markdown-body code {
   border: 1px solid var(--dark-background);
-  background: var(--dark-background-contrast);
+  /* background: var(--dark-background-contrast); */
   border-radius: 1px;
   padding-top: 1px;
   padding-bottom: 1px;
@@ -242,12 +248,12 @@
   background-color: unset;
 }
 
-pre {
-  background: var(--light-background-contrast) !important;
+.theme-dark pre {
+  background: var(--dark-background-contrast) !important;
 }
 
-pre code {
-  background: var(--light-background-contrast) !important;
+.theme-dark pre code {
+  background: var(--dark-background-contrast) !important;
   border: 0px solid var(--light-background) !important;
 }
 
@@ -255,6 +261,11 @@ pre code {
 .theme-dark .markdown-body pre {
   border-radius: 0px !important;
   box-shadow: 0 4px 8px 3px var(--dark-background);
+}
+
+.theme-dark .post-content :not(pre)>code {
+  background: var(--dark-inline-code-background);
+  border: 1px solid var(--dark-inline-code-border);
 }
 
 /*
@@ -423,7 +434,7 @@ pre code {
   width: 100%;
   min-height: 54px;
   overflow: hidden;
-  background: var(--dark-post-background);
+  background: var(--dark-background);
   border: 1px solid var(--dark-blockquote);
   border-radius: 0.75rem;
   box-sizing: border-box;
@@ -845,4 +856,73 @@ pre code {
   outline: 2px solid var(--dark-theme);
   outline-offset: 3px;
   border-radius: 3px;
+}
+
+/* Talk-specific styling - Dark theme */
+.theme-dark .talk-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: initial;
+}
+
+.theme-dark .talk-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem;
+  background: var(--dark-blockquote);
+  border-radius: 0.5rem;
+  border-left: 3px solid var(--dark-theme);
+}
+
+.theme-dark .talk-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dark-blockquote-text);
+}
+
+.theme-dark .talk-value {
+  font-size: 1rem;
+  color: var(--dark-text);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .theme-dark .talk-meta {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+
+/* Pagefind modal dropdown - Dark theme */
+.theme-dark .pagefind-ui__drawer {
+  background-color: var(--dark-background) !important;
+  border: 1px solid var(--dark-blockquote) !important;
+  border-top: none !important;
+}
+
+.theme-dark .pagefind-ui__result {
+  background-color: var(--dark-background) !important;
+  border-bottom-color: var(--dark-blockquote) !important;
+}
+
+.theme-dark .pagefind-ui__result-link {
+  color: var(--dark-links) !important;
+}
+
+.theme-dark .pagefind-ui__result-link:hover {
+  color: var(--dark-link-hover) !important;
+}
+
+.theme-dark .pagefind-ui__result-title {
+  color: var(--dark-text) !important;
+}
+
+.theme-dark .pagefind-ui__result-excerpt {
+  color: var(--dark-blockquote-text) !important;
 }

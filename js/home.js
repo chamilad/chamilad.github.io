@@ -150,12 +150,15 @@ initBackgroundParallax();
 
     for (let i = 0; i < count; i++) {
       const cloud = document.createElement("div");
+      const drift = document.createElement("div");
       const bob = document.createElement("div");
 
       cloud.className = "parallax-cloud";
+      drift.className = "cloud-drift";
       bob.className = "cloud-bob";
 
-      cloud.appendChild(bob);
+      drift.appendChild(bob);
+      cloud.appendChild(drift);
       layer.appendChild(cloud);
 
       // First 75% are concentrated in the landing viewport.
@@ -201,6 +204,9 @@ initBackgroundParallax();
         `url("${randomCloudSvg}")`
       );
 
+      const driftDistance = (80 + Math.random() * 200) * (Math.random() < 0.5 ? -1 : 1);
+      const driftDuration = 22 + Math.random() * 18;
+
       cloud.style.setProperty("--cloud-opacity", opacity);
       cloud.style.setProperty("--cloud-width", `${width}px`);
       // cloud.style.setProperty("--cloud-duration", `${duration}s`);
@@ -208,6 +214,12 @@ initBackgroundParallax();
       cloud.style.setProperty(
         "--cloud-delay",
         `${-Math.random() * duration}s`
+      );
+      drift.style.setProperty("--cloud-drift", `${driftDistance}px`);
+      drift.style.setProperty("--cloud-drift-duration", `${driftDuration}s`);
+      drift.style.setProperty(
+        "--cloud-drift-delay",
+        `${-Math.random() * driftDuration}s`
       );
 
       if (side === "left") {

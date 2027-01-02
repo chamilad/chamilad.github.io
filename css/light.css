@@ -8,9 +8,11 @@
   --light-link-hover: #e63946;
   --light-captions: #1d3557;
   /* --light-background: #e5e5e5; */
-  --light-background: #fafaf9;
+  --light-background: #f7f7f7;
   --light-blockquote: #e5e5e5;
   --light-blockquote-text: #999;
+  --light-inline-code-background: #e5e5e5;
+  --light-inline-code-border: #bbb;
   --light-background-contrast: #f5f5f5;
   --light-post-background: #fafaf9;
   --light-theme: #e63946;
@@ -28,6 +30,10 @@
 * Light theme container
 *
 */
+html:has(body.theme-light) {
+  background: var(--light-background);
+}
+
 .theme-light {
   font-family: "Droid Sans", "Montserrat", "Arvo", "Helvetica Neue", Helvetica,
     "Nimbus Sans L", Arial, "Liberation Sans", "PingFang SC", "Hiragino Sans GB",
@@ -245,12 +251,12 @@
 }
 
 
-pre {
-  background: var(--dark-background-contrast) !important;
+.theme-light pre {
+  background: var(--light-background-contrast) !important;
 }
 
-pre code {
-  background: var(--dark-background-contrast) !important;
+.theme-light pre code {
+  background: var(--light-background-contrast) !important;
   border: 0px solid var(--dark-background) !important;
 }
 
@@ -258,6 +264,11 @@ pre code {
 .theme-light .markdown-body pre {
   border-radius: 0px !important;
   box-shadow: 0 4px 8px 3px var(--light-background);
+}
+
+.theme-light .post-content :not(pre)>code {
+  background: var(--light-inline-code-background);
+  border: 1px solid var(--light-inline-code-border);
 }
 
 /*
@@ -421,7 +432,7 @@ pre code {
   width: 100%;
   min-height: 54px;
   overflow: hidden;
-  background: var(--light-post-background);
+  background: var(--light-background);
   border: 1px solid var(--light-blockquote);
   border-radius: 0.75rem;
   box-sizing: border-box;
@@ -843,4 +854,73 @@ pre code {
   outline: 2px solid var(--light-theme);
   outline-offset: 3px;
   border-radius: 3px;
+}
+
+/* Talk-specific styling - Light theme */
+.theme-light .talk-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: initial;
+}
+
+.theme-light .talk-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem;
+  background: var(--light-blockquote);
+  border-radius: 0.5rem;
+  border-left: 3px solid var(--light-theme);
+}
+
+.theme-light .talk-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--light-blockquote-text);
+}
+
+.theme-light .talk-value {
+  font-size: 1rem;
+  color: var(--light-text);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .theme-light .talk-meta {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+
+/* Pagefind modal dropdown - Light theme */
+.theme-light .pagefind-ui__drawer {
+  background-color: var(--light-background) !important;
+  border: 1px solid var(--light-blockquote) !important;
+  border-top: none !important;
+}
+
+.theme-light .pagefind-ui__result {
+  background-color: var(--light-background) !important;
+  border-bottom-color: var(--light-blockquote) !important;
+}
+
+.theme-light .pagefind-ui__result-link {
+  color: var(--light-links) !important;
+}
+
+.theme-light .pagefind-ui__result-link:hover {
+  color: var(--light-link-hover) !important;
+}
+
+.theme-light .pagefind-ui__result-title {
+  color: var(--light-text) !important;
+}
+
+.theme-light .pagefind-ui__result-excerpt {
+  color: var(--light-blockquote-text) !important;
 }
